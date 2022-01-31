@@ -8,11 +8,11 @@ const AppNavigator = () => {
   const isAuth = useSelector((state) => !!state.auth.token);
   const didTryAutoLogin = useSelector((state) => state.auth.didTryAutoLogin);
 
-  // <IndexNavigator />;
   return (
     <NavigationContainer>
-      {isAuth && <HomeNavigator />}
-      {!isAuth && didTryAutoLogin && <AuthNavigator />}
+      {/* {isAuth && <HomeNavigator />} */}
+      {/* {!isAuth && didTryAutoLogin && <AuthNavigator />} */}
+      {!isAuth && didTryAutoLogin && <IndexNavigator />}
       {!isAuth && !didTryAutoLogin && <StartupScreen />}
     </NavigationContainer>
   );

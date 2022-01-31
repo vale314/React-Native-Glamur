@@ -1,5 +1,6 @@
 import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import {
   createDrawerNavigator,
   DrawerItemList,
@@ -10,13 +11,27 @@ import { useDispatch } from "react-redux";
 import { View, SafeAreaView, Button, Platform } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
-import Home from "../screens/Users/Home";
+import Home, {
+  screenOptions as screenOptionsHome,
+} from "../screens/Users/Home";
 import Login, {
   screenOptions as screenOptionsLogin,
 } from "../screens/Users/Login";
 import SignUp, {
   screenOptions as screenOptionsSignUp,
 } from "../screens/Users/SignUp";
+import Busqueda, {
+  screenOptions as screenOptionsBusqueda,
+} from "../screens/Users/Busqueda";
+import Inbox, {
+  screenOptions as screenOptionsInbox,
+} from "../screens/Users/Inbox";
+import ShoppingCart, {
+  screenOptions as screenOptionsShoppingCart,
+} from "../screens/Users/ShoppingCart";
+import Stores, {
+  screenOptions as screenOptionsStores,
+} from "../screens/Users/Stores";
 
 import Colors from "../constants/Colors";
 
@@ -39,23 +54,50 @@ export const AuthNavigator = () => {
   );
 };
 
-const HomeStackNavigator = createNativeStackNavigator();
+const HomeStackNavigator = createBottomTabNavigator();
 
 export const HomeNavigator = () => {
   return (
     <HomeStackNavigator.Navigator>
-      <HomeStackNavigator.Screen name="HomeOverview" component={Home} />
+      <HomeStackNavigator.Screen
+        name="StoresOverview"
+        component={Stores}
+        options={screenOptionsStores}
+      />
+      <HomeStackNavigator.Screen
+        name="BusquedaOverview"
+        component={Busqueda}
+        options={screenOptionsBusqueda}
+      />
+
+      <HomeStackNavigator.Screen
+        name="HomeOverview"
+        component={Home}
+        options={screenOptionsHome}
+      />
+
+      <HomeStackNavigator.Screen
+        name="InboxOverview"
+        component={Inbox}
+        options={screenOptionsBusqueda}
+      />
+
+      <HomeStackNavigator.Screen
+        name="ShoppingCartOverview"
+        component={ShoppingCart}
+        options={screenOptionsShoppingCart}
+      />
     </HomeStackNavigator.Navigator>
   );
 };
 
-const ShopDrawerNavigator = createDrawerNavigator();
+const IndexDrawerNavigator = createDrawerNavigator();
 
 export const IndexNavigator = () => {
   const dispatch = useDispatch();
 
   return (
-    <ShopDrawerNavigator.Navigator
+    <IndexDrawerNavigator.Navigator
       initialRouteName="Home"
       drawerContent={(props) => {
         return (
@@ -76,9 +118,11 @@ export const IndexNavigator = () => {
       }}
       screenOptions={{
         drawerActiveTintColor: Colors.primary,
+        headerTitle: "GLAMUR",
+        inactiveBackgroundColor: true,
       }}
     >
-      <ShopDrawerNavigator.Screen
+      <IndexDrawerNavigator.Screen
         name="Home"
         component={HomeNavigator}
         options={{
@@ -91,6 +135,6 @@ export const IndexNavigator = () => {
           ),
         }}
       />
-    </ShopDrawerNavigator.Navigator>
+    </IndexDrawerNavigator.Navigator>
   );
 };

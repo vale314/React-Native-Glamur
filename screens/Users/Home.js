@@ -9,4 +9,10 @@ const Home = () => {
   );
 };
 
+export const screenOptions = {
+  // headerBackTitleVisible: false,
+  headerShown: false,
+  headerTitle: "HomeOverview",
+};
+
 export default Home;
