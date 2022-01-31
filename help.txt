@@ -1,0 +1,29 @@
+rm -rf node_modules && yarn
+
+expo r -c
+
+// 
+    rremove line 386 node_modules/react-native-reanimated/src/reanimated2/core.ts
+
+    remove this:
+
+    global.performance = {
+        now: global._chronoNow,
+    }:
+
+    Add:
+    
+    if (global.performance == null) {
+        global.performance = {
+          now: global._chronoNow,
+        };
+      }
+//
+
+npm cache clean --force
+
+
+Close react-native-debugger and restart app completly
+
+
+yarn add react-native-reanimated@next react-native-gesture-handler

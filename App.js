@@ -1,20 +1,62 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState } from "react";
+import "react-native-gesture-handler";
+import AppNavigator from "./navigation/AppNavigator";
+import ReduxThunk from "redux-thunk";
+import { Provider } from "react-redux";
+import { createStore, combineReducers, applyMiddleware } from "redux";
+import AppLoading from "expo-app-loading";
+import { composeWithDevTools } from "redux-devtools-extension";
+import * as Font from "expo-font";
+import { LogBox } from "react-native";
+
+import authReducer from "./store/reducers/auth";
+
+const rootReducer = combineReducers({
+  auth: authReducer,
+});
+
+// console.log(window);
+
+const composeEnhancer = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__;
+
+// const composeEnhancer = (window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ != null) || compose;
+
+const store = createStore(rootReducer, applyMiddleware(ReduxThunk));
+
+const fetchFonts = () => {
+  try {
+    return Font.loadAsync({
+      "open-sans": require("./assets/fonts/OpenSans-Regular.ttf"),
+      "open-sans-bold": require("./assets/fonts/OpenSans-Bold.ttf"),
+    });
+  } catch (e) {
+    // Safari FontObserver timeout after 3000ms, this will fail silently
+    console.log(e);
+  }
+};
 
 export default function App() {
+  const [fontLoaded, setFontLoaded] = useState(false);
+
+  LogBox.ignoreLogs([
+    "[react-native-gesture-handler] Seems like you're using an old API with gesture components, check out new Gestures system!",
+  ]);
+
+  if (!fontLoaded) {
+    return (
+      <AppLoading
+        startAsync={fetchFonts}
+        onFinish={() => {
+          setFontLoaded(true);
+        }}
+        onError={console.warn}
+      />
+    );
+  }
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <Provider store={store}>
+      <AppNavigator />
+    </Provider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
