@@ -67,6 +67,8 @@ export const login = (email, password) => {
 
     let result = await USERS.find((user) => user.email == email);
 
+    // let result = true;
+
     // console.log("result:" + result);
 
     if (!result) {

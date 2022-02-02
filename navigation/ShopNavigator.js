@@ -16,10 +16,10 @@ import Home, {
 } from "../screens/Users/Home";
 import Login, {
   screenOptions as screenOptionsLogin,
-} from "../screens/Users/Login";
+} from "../screens/auth/Login";
 import SignUp, {
   screenOptions as screenOptionsSignUp,
-} from "../screens/Users/SignUp";
+} from "../screens/auth/SignUp";
 import Busqueda, {
   screenOptions as screenOptionsBusqueda,
 } from "../screens/Users/Busqueda";
@@ -32,6 +32,15 @@ import ShoppingCart, {
 import Stores, {
   screenOptions as screenOptionsStores,
 } from "../screens/Users/Stores";
+import Settings, {
+  screenOptions as screenOptionsSettings,
+} from "../screens/Settings/SettingsHome";
+import Pedidos, {
+  screenOptions as screenOptionsPedidos,
+} from "../screens/Settings/Pedidos";
+import * as authActions from "../store/actions/auth";
+
+import { Dimensions } from "react-native";
 
 import Colors from "../constants/Colors";
 
@@ -58,7 +67,7 @@ const HomeStackNavigator = createBottomTabNavigator();
 
 export const HomeNavigator = () => {
   return (
-    <HomeStackNavigator.Navigator>
+    <HomeStackNavigator.Navigator initialRouteName={"HomeOverview"}>
       <HomeStackNavigator.Screen
         name="StoresOverview"
         component={Stores}
@@ -79,7 +88,7 @@ export const HomeNavigator = () => {
       <HomeStackNavigator.Screen
         name="InboxOverview"
         component={Inbox}
-        options={screenOptionsBusqueda}
+        options={screenOptionsInbox}
       />
 
       <HomeStackNavigator.Screen
@@ -88,6 +97,25 @@ export const HomeNavigator = () => {
         options={screenOptionsShoppingCart}
       />
     </HomeStackNavigator.Navigator>
+  );
+};
+
+const SettingsStackNavigator = createNativeStackNavigator();
+
+export const SettingsNavigator = () => {
+  return (
+    <SettingsStackNavigator.Navigator>
+      <SettingsStackNavigator.Screen
+        name="SettingsOverview"
+        component={Settings}
+        options={screenOptionsSettings}
+      />
+      <SettingsStackNavigator.Screen
+        name="PedidosOverview"
+        component={Pedidos}
+        options={screenOptionsPedidos}
+      />
+    </SettingsStackNavigator.Navigator>
   );
 };
 
@@ -109,7 +137,6 @@ export const IndexNavigator = () => {
                 color={Colors.primary}
                 onPress={() => {
                   dispatch(authActions.logout());
-                  // props.navigation.navigate('Auth');
                 }}
               />
             </SafeAreaView>
@@ -120,6 +147,10 @@ export const IndexNavigator = () => {
         drawerActiveTintColor: Colors.primary,
         headerTitle: "GLAMUR",
         inactiveBackgroundColor: true,
+        headerShown: false,
+        drawerStyle: {
+          // width: Dimensions.get("window").width * 0.9,
+        },
       }}
     >
       <IndexDrawerNavigator.Screen
@@ -127,14 +158,31 @@ export const IndexNavigator = () => {
         component={HomeNavigator}
         options={{
           drawerIcon: (props) => (
-            <Ionicons
-              name={Platform.OS === "android" ? "md-cart" : "ios-cart"}
-              size={23}
-              color={props.color}
-            />
+            <Ionicons name={"home-outline"} size={23} color={props.color} />
           ),
         }}
       />
+
+      <IndexDrawerNavigator.Screen
+        name="Settings"
+        component={SettingsNavigator}
+        options={{
+          drawerIcon: (props) => (
+            <Ionicons name={"settings-outline"} size={23} color={props.color} />
+          ),
+        }}
+      />
+
+      {/* <IndexDrawerNavigator.Screen
+        name="StoresOverview"
+        component={Stores}
+        options={screenOptionsStores}
+      />
+      <IndexDrawerNavigator.Screen
+        name="BusquedaOverview"
+        component={Busqueda}
+        options={screenOptionsBusqueda}
+      /> */}
     </IndexDrawerNavigator.Navigator>
   );
 };
