@@ -1,7 +1,11 @@
 import React from "react";
 import { View, Text, Button } from "react-native";
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
+import { Ionicons } from "@expo/vector-icons";
+
 import HeaderButton from "../../components/UI/HeaderButton";
+
+import Colors from "../../constants/Colors";
 
 const Favorites = () => {
   return (
@@ -16,6 +20,10 @@ export const screenOptions = (navData) => {
     // headerBackTitleVisible: false,
     // headerShown: false,
     headerTitle: "FavoritesOverview",
+
+    tabBarIcon: () => (
+      <Ionicons name={"star-outline"} size={23} color={Colors.primary} />
+    ),
 
     headerLeft: () => (
       <HeaderButtons HeaderButtonComponent={HeaderButton}>
