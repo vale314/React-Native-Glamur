@@ -1,17 +1,20 @@
 import * as React from "react";
 import { useSelector } from "react-redux";
 import { NavigationContainer } from "@react-navigation/native";
-import { AuthNavigator, IndexNavigator } from "./ShopNavigator";
+import { IndexNavigator } from "./ShopNavigator";
+import { AuthNavigator } from "./auth/Auth";
 import StartupScreen from "../screens/StartupScreen";
+import AdScreen from "../screens/ad/Ad";
 
 const AppNavigator = () => {
   const isAuth = useSelector((state) => !!state.auth.token);
   const didTryAutoLogin = useSelector((state) => state.auth.didTryAutoLogin);
+  const isViewAd = useSelector((state) => state.ad.ad_view);
 
   return (
     <NavigationContainer>
-      {isAuth && <IndexNavigator />}
-      {/* {!isAuth && didTryAutoLogin && <AuthNavigator />} */}
+      {isAuth && !isViewAd && <AdScreen />}
+      {isAuth && isViewAd && <IndexNavigator />}
       {!isAuth && didTryAutoLogin && <AuthNavigator />}
       {!isAuth && !didTryAutoLogin && <StartupScreen />}
     </NavigationContainer>

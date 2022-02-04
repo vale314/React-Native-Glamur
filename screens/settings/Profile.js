@@ -3,10 +3,10 @@ import { View, Text } from "react-native";
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import HeaderButton from "../../components/UI/HeaderButton";
 
-const Inbox = () => {
+const Profile = () => {
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-      <Text>Inbox Screen</Text>
+      <Text>Profile Screen</Text>
     </View>
   );
 };
@@ -15,19 +15,19 @@ export const screenOptions = (navData) => {
   return {
     // headerBackTitleVisible: false,
     // headerShown: false,
-    headerTitle: "InboxOverview",
+    headerTitle: "ProfileOverview",
 
-    headerLeft: () => (
-      <HeaderButtons HeaderButtonComponent={HeaderButton}>
-        <Item
-          title="Menu"
-          iconName={"ios-menu"}
-          onPress={() => {
-            navData.navigation.toggleDrawer();
-          }}
-        />
-      </HeaderButtons>
-    ),
+    // headerLeft: () => (
+    //   <HeaderButtons HeaderButtonComponent={HeaderButton}>
+    //     <Item
+    //       title="Menu"
+    //       iconName={"ios-menu"}
+    //       onPress={() => {
+    //         navData.navigation.toggleDrawer();
+    //       }}
+    //     />
+    //   </HeaderButtons>
+    // ),
 
     headerRight: () => (
       <HeaderButtons HeaderButtonComponent={HeaderButton}>
@@ -35,8 +35,8 @@ export const screenOptions = (navData) => {
           title="Search"
           iconName={"ios-search"}
           onPress={() => {
-            // navData.navigation.navigate("Cart");
-            console.log("search");
+            navData.navigation.navigate("Search");
+            // console.log("search");
           }}
         />
       </HeaderButtons>
@@ -44,4 +44,4 @@ export const screenOptions = (navData) => {
   };
 };
 
-export default Inbox;
+export default Profile;

@@ -1,0 +1,17 @@
+import { CHECK_ADD } from "../actions/ad";
+
+const initialState = {
+  ad_view: false,
+};
+
+export default (state = initialState, action) => {
+  switch (action.type) {
+    case CHECK_ADD:
+      return {
+        ad_view: action.check,
+      };
+
+    default:
+      return state;
+  }
+};

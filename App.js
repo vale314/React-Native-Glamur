@@ -10,8 +10,10 @@ import * as Font from "expo-font";
 import { LogBox } from "react-native";
 
 import authReducer from "./store/reducers/auth";
+import ad from "./store/reducers/ad";
 
 const rootReducer = combineReducers({
+  ad: ad,
   auth: authReducer,
 });
 

@@ -1,21 +1,22 @@
 import React from "react";
-import { View, Text } from "react-native";
+import { View, Text, Button } from "react-native";
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import HeaderButton from "../../components/UI/HeaderButton";
+import Colors from "../../constants/Colors";
 
-const ShoppingCart = () => {
+const Messages = (props) => {
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-      <Text>ShoppingCart Screen</Text>
+      <Text>Messages Screen</Text>
     </View>
   );
 };
 
 export const screenOptions = (navData) => {
   return {
-    // headerBackTitleVisible: false,
-    // headerShown: false,
-    headerTitle: "ShoppingCartOverview",
+    // headerBackTitleVisible: true,
+    // headerShown: true,
+    headerTitle: "MessagesOverview",
 
     headerLeft: () => (
       <HeaderButtons HeaderButtonComponent={HeaderButton}>
@@ -35,8 +36,8 @@ export const screenOptions = (navData) => {
           title="Search"
           iconName={"ios-search"}
           onPress={() => {
-            // navData.navigation.navigate("Cart");
-            console.log("search");
+            navData.navigation.navigate("Search");
+            // console.log("search");
           }}
         />
       </HeaderButtons>
@@ -44,4 +45,4 @@ export const screenOptions = (navData) => {
   };
 };
 
-export default ShoppingCart;
+export default Messages;

@@ -3,19 +3,19 @@ import { View, Text } from "react-native";
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import HeaderButton from "../../components/UI/HeaderButton";
 
-const Home = () => {
+const Busqueda = () => {
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-      <Text>Home Screen</Text>
+      <Text>Busqueda Screen</Text>
     </View>
   );
 };
 
 export const screenOptions = (navData) => {
   return {
-    // headerBackTitleVisible: false,
+    headerBackTitleVisible: false,
     // headerShown: false,
-    headerTitle: "GLAMUR",
+    headerTitle: "BusquedaOverview",
 
     headerLeft: () => (
       <HeaderButtons HeaderButtonComponent={HeaderButton}>
@@ -31,17 +31,10 @@ export const screenOptions = (navData) => {
 
     headerRight: () => (
       <HeaderButtons HeaderButtonComponent={HeaderButton}>
-        <Item
-          title="Search"
-          iconName={"ios-search"}
-          onPress={() => {
-            // navData.navigation.navigate("Cart");
-            console.log("search");
-          }}
-        />
+        <Item title="Limpiar" />
       </HeaderButtons>
     ),
   };
 };
 
-export default Home;
+export default Busqueda;
