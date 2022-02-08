@@ -7,10 +7,10 @@ import HeaderButton from "../../components/UI/HeaderButton";
 
 import Colors from "../../constants/Colors";
 
-const Favorites = () => {
+const Stores = () => {
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-      <Text>Favorites Screen</Text>
+      <Text>Stores Screen</Text>
     </View>
   );
 };
@@ -19,10 +19,11 @@ export const screenOptions = (navData) => {
   return {
     // headerBackTitleVisible: false,
     // headerShown: false,
-    headerTitle: "FavoritesOverview",
+    headerTitle: "StoresOverview",
+    title: "Stores",
 
     tabBarIcon: () => (
-      <Ionicons name={"star-outline"} size={23} color={Colors.primary} />
+      <Ionicons name={"business-outline"} size={23} color={Colors.primary} />
     ),
 
     headerLeft: () => (
@@ -52,4 +53,4 @@ export const screenOptions = (navData) => {
   };
 };
 
-export default Favorites;
+export default Stores;

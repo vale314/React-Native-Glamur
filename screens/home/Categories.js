@@ -1,16 +1,16 @@
 import React from "react";
-import { View, Text } from "react-native";
+import { View, Text, Button } from "react-native";
+import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import { Ionicons } from "@expo/vector-icons";
 
-import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import HeaderButton from "../../components/UI/HeaderButton";
 
 import Colors from "../../constants/Colors";
 
-const Home = () => {
+const Categories = () => {
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-      <Text>Home Screen</Text>
+      <Text>Categories Screen</Text>
     </View>
   );
 };
@@ -19,10 +19,11 @@ export const screenOptions = (navData) => {
   return {
     // headerBackTitleVisible: false,
     // headerShown: false,
-    headerTitle: "GLAMUR",
+    headerTitle: "CategoriesOverview",
+    title: "Categories",
 
     tabBarIcon: () => (
-      <Ionicons name={"home-outline"} size={23} color={Colors.primary} />
+      <Ionicons name={"shirt-outline"} size={23} color={Colors.primary} />
     ),
 
     headerLeft: () => (
@@ -52,4 +53,4 @@ export const screenOptions = (navData) => {
   };
 };
 
-export default Home;
+export default Categories;

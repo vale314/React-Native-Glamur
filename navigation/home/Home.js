@@ -1,21 +1,21 @@
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 
-import Home, {
-  screenOptions as screenOptionsHome,
-} from "../../screens/bottomTab/Home";
-
 import Inbox, {
   screenOptions as screenOptionsInbox,
-} from "../../screens/bottomTab/Inbox";
+} from "../../screens/home/Inbox";
 import ShoppingCart, {
   screenOptions as screenOptionsShoppingCart,
-} from "../../screens/bottomTab/ShoppingCart";
+} from "../../screens/home/ShoppingCart";
 import Stores, {
   screenOptions as screenOptionsStores,
-} from "../../screens/bottomTab/Stores";
-import Favorites, {
-  screenOptions as screenOptionsFavorites,
-} from "../../screens/bottomTab/Favorites";
+} from "../../screens/home/Stores";
+import Categories, {
+  screenOptions as screenOptionsCategories,
+} from "../../screens/home/Categories";
+
+import HomeCategories, {
+  screenOptions as screenOptionsHome,
+} from "./HomeCategories";
 
 const HomeStackNavigator = createBottomTabNavigator();
 
@@ -27,15 +27,16 @@ export const HomeNavigator = () => {
         component={Stores}
         options={screenOptionsStores}
       />
+
       <HomeStackNavigator.Screen
-        name="FavoritesOverview"
-        component={Favorites}
-        options={screenOptionsFavorites}
+        name="CategoriesOverview"
+        component={Categories}
+        options={screenOptionsCategories}
       />
 
       <HomeStackNavigator.Screen
         name="HomeOverview"
-        component={Home}
+        component={HomeCategories}
         options={screenOptionsHome}
       />
 

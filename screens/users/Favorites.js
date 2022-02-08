@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text } from "react-native";
+import { View, Text, Button } from "react-native";
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import { Ionicons } from "@expo/vector-icons";
 
@@ -7,10 +7,10 @@ import HeaderButton from "../../components/UI/HeaderButton";
 
 import Colors from "../../constants/Colors";
 
-const ShoppingCart = () => {
+const Favorites = () => {
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-      <Text>ShoppingCart Screen</Text>
+      <Text>Favorites Screen</Text>
     </View>
   );
 };
@@ -19,11 +19,7 @@ export const screenOptions = (navData) => {
   return {
     // headerBackTitleVisible: false,
     // headerShown: false,
-    headerTitle: "ShoppingCartOverview",
-
-    tabBarIcon: () => (
-      <Ionicons name={"cart-outline"} size={23} color={Colors.primary} />
-    ),
+    headerTitle: "FavoritesOverview",
 
     headerLeft: () => (
       <HeaderButtons HeaderButtonComponent={HeaderButton}>
@@ -52,4 +48,4 @@ export const screenOptions = (navData) => {
   };
 };
 
-export default ShoppingCart;
+export default Favorites;

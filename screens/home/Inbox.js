@@ -19,6 +19,7 @@ export const screenOptions = (navData) => {
     // headerBackTitleVisible: false,
     // headerShown: false,
     headerTitle: "InboxOverview",
+    title: "Inbox",
 
     tabBarIcon: () => (
       <Ionicons name={"file-tray-outline"} size={23} color={Colors.primary} />

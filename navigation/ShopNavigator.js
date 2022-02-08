@@ -17,6 +17,7 @@ import { SettingsNavigator } from "./settings/Settings";
 import { OrdersNavigator } from "./orders/Orders";
 import { NotificationsNavigator } from "./notifications/Notifications";
 import { MessagesNavigator } from "./messages/Messages";
+import { FavoritesNavigator } from "./favorites/Favorites";
 
 import Colors from "../constants/Colors";
 
@@ -115,6 +116,16 @@ export const IndexNavigator = () => {
         options={{
           drawerIcon: (props) => (
             <Ionicons name={"basket-outline"} size={23} color={props.color} />
+          ),
+        }}
+      />
+
+      <IndexDrawerNavigator.Screen
+        name="Favorites"
+        component={FavoritesNavigator}
+        options={{
+          drawerIcon: (props) => (
+            <Ionicons name={"star-outline"} size={23} color={props.color} />
           ),
         }}
       />
