@@ -1,10 +1,12 @@
 import React from "react";
 import {
   Button,
+  Image,
   StyleSheet,
   Text,
   TouchableHighlight,
   View,
+  Dimensions,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
@@ -20,13 +22,17 @@ const ButtonCategories = (props) => {
       underlayColor="#fff"
     >
       <View style={styles.view}>
-        <Text style={([styles.submitText], styleActive)}> {props.title} </Text>
-
-        {/* <Text style={([styleActive], styles.view)}> </Text> */}
+        {props.children}
+        <Text style={([{ ...styles.submitText, ...props.style }], styleActive)}>
+          {" "}
+          {props.title}{" "}
+        </Text>
       </View>
     </TouchableHighlight>
   );
 };
+
+const { width } = Dimensions.get("screen");
 
 const styles = StyleSheet.create({
   view: {
@@ -35,6 +41,10 @@ const styles = StyleSheet.create({
 
     paddingTop: 0,
     paddingBottom: 0,
+
+    justifyContent: "center",
+    alignItems: "center",
+    maxWidth: width * 0.25,
   },
 
   active: {

@@ -7,6 +7,8 @@ import {
   Dimensions,
   FlatList,
   Image,
+  ScrollView,
+  TouchableHighlight,
 } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
@@ -17,6 +19,7 @@ import HeaderButton from "../../components/UI/HeaderButton";
 import Colors from "../../constants/Colors";
 
 import ButtonCategories from "../../components/shop/ButtonCategories";
+import ImageBanner from "../../components/shop/ImageBanner";
 
 const data = [
   "https://i.imgur.com/Quzh9te.png",
@@ -29,75 +32,374 @@ const data = [
   "https://cdn.dribbble.com/users/3281732/screenshots/13661330/media/1d9d3cd01504fa3f5ae5016e5ec3a313.jpg?compress=1&resize=1200x1200",
 ];
 
-// const dataCategories = [
-//   "MUJER",
-//   "CURVY",
-//   "NIÑOS",
-//   "HOMBRE",
-//   "BELLEZA",
-//   "HOGAR + MASCOTAS",
-// ];
+const dataCategories = [
+  "MUJER",
+  "CURVY",
+  "NIÑOS",
+  "HOMBRE",
+  "BELLEZA",
+  "HOGAR + MASCOTAS",
+];
+
+const dataSubCategories = [
+  {
+    categorie: "Camisetas",
+    img: "https://i.imgur.com/ZNVBXkg.png",
+  },
+  {
+    categorie: "Blusas",
+    img: "https://i.imgur.com/68jNZTX.png",
+  },
+  {
+    categorie: "Vestidos",
+    img: "https://i.imgur.com/rw8QJye.png",
+  },
+  {
+    categorie: "Lenceria Y\n Pijamas",
+    img: "https://i.imgur.com/1Ak2qCh.png",
+  },
+  {
+    categorie: "Top sin\n mangas",
+    img: "https://i.imgur.com/iPtLfuY.png",
+  },
+  {
+    categorie: "Conjuntos",
+    img: "https://i.imgur.com/YJ8x4UH.png",
+  },
+  {
+    categorie: "Faldas",
+    img: "https://i.imgur.com/14G4U9n.png",
+  },
+  {
+    categorie: "Pantalones",
+    img: "https://i.imgur.com/T4vMLXe.png",
+  },
+];
+
+const dataFlashProducts = [
+  {
+    id: 1,
+    img: "https://i.imgur.com/lpsLZME.png",
+    price: "140.08",
+    priceOld: "170.00",
+  },
+  {
+    id: 2,
+    img: "https://i.imgur.com/YWdCM1x.png",
+    price: "230.08",
+    priceOld: "290.00",
+  },
+  {
+    id: 3,
+    img: "https://i.imgur.com/Vswe4c2.jpg",
+    price: "240.08",
+    priceOld: "370.00",
+  },
+  {
+    id: 4,
+    img: "https://i.imgur.com/eArIOli.jpg",
+    price: "390.08",
+    priceOld: "470.00",
+  },
+  {
+    id: 5,
+    img: "https://i.imgur.com/TLkDsXz.jpg",
+    price: "40.08",
+    priceOld: "70.00",
+  },
+  {
+    id: 6,
+    img: "https://i.imgur.com/0ElsAaE.jpg",
+    price: "223.08",
+    priceOld: "240.00",
+  },
+  {
+    id: 7,
+    img: "https://i.imgur.com/heiwNWd.jpg",
+    price: "530.08",
+    priceOld: "790.00",
+  },
+  {
+    id: 8,
+    img: "https://i.imgur.com/YHiScQZ.jpg",
+    price: "440.08",
+    priceOld: "970.00",
+  },
+];
+
+const dataBrands = [
+  {
+    id: 1,
+    img: "https://i.imgur.com/aDaPzYz.png",
+    brand: "SHEGLAM",
+  },
+  {
+    id: 2,
+    img: "https://i.imgur.com/K04kqOD.png",
+    brand: "MOTF",
+  },
+  {
+    id: 3,
+    img: "https://i.imgur.com/uzBkCph.png",
+    brand: "EMERY ROSE",
+  },
+  {
+    id: 4,
+    img: "https://i.imgur.com/KpW1ztS.png",
+    brand: "DAZY",
+  },
+  {
+    id: 5,
+    img: "https://i.imgur.com/ZvPVZrV.png",
+    brand: "CUCCO",
+  },
+  {
+    id: 6,
+    img: "https://i.imgur.com/j5OXbKn.png",
+    brand: "LUVLETTE",
+  },
+  {
+    id: 7,
+    img: "https://i.imgur.com/UKqtfjD.png",
+    brand: "PETSIN",
+  },
+  {
+    id: 8,
+    img: "https://i.imgur.com/UwpDwFB.png",
+    brand: "SLOWW SUNDAY",
+  },
+  {
+    id: 8,
+    img: "https://i.imgur.com/MqeXzei.png",
+    brand: "GLOWMODE",
+  },
+];
+
+const { width, height } = Dimensions.get("screen");
+
+const imageW = width * 1;
+const imageH = imageW * 0.9;
 
 const Home = () => {
-  const { width, height } = Dimensions.get("screen");
-
-  const imageW = width * 1;
-  const imageH = imageW * 0.9;
-
   return (
     <View style={styles.view}>
-      <SafeAreaView contentContainerStyle={styles.container}>
-        {/* <FlatList
-          data={dataCategories}
-          keyExtractor={(_, i) => {
-            i.toString();
-          }}
-          horizontal
-          pagingEnabled
-          renderItem={({ item }) => (
-            <View key="{item}">
-              <ButtonCategories title={item} active={true} />
-            </View>
-          )}
-        /> */}
+      <ScrollView>
+        <SafeAreaView contentContainerStyle={styles.container}>
+          {/* <FlatList
+            data={dataCategories}
+            keyExtractor={(_, i) => {
+              i.toString();
+            }}
+            horizontal
+            pagingEnabled
+            renderItem={({ item }) => (
+              <View key="{item}">
+                <ButtonCategories title={item} active={true} />
+              </View>
+            )}
+          /> */}
 
-        <FlatList
-          data={data}
-          keyExtractor={(_, i) => {
-            i.toString();
-          }}
-          horizontal
-          pagingEnabled
-          renderItem={({ item }) => (
-            <View key="{item}">
-              <Image
+          {/* Images Principales Lista */}
+          <FlatList
+            data={data}
+            keyExtractor={(_, i) => {
+              i.toString();
+            }}
+            horizontal
+            pagingEnabled
+            renderItem={({ item }) => (
+              <ImageBanner
                 source={{ uri: item }}
-                style={{
-                  width: imageW,
-                  height: imageH,
-                  resizeMode: "cover",
-                }}
+                width={imageW}
+                height={imageH}
+                resizeMode={"cover"}
+              />
+            )}
+          />
+
+          {/* Oferta Principal */}
+          <ImageBanner
+            source={{ uri: "https://i.imgur.com/KRGGpyK.png" }}
+            width={width * 1}
+            height={imageW * 0.2}
+            resizeMode={"cover"}
+          />
+
+          {/* Subcategorias Con Imagenes Lista 1 */}
+
+          <View style={styles.subCategoriesView}>
+            <Text style={styles.titleSubCategoria}>Compra Por Categoría</Text>
+
+            <FlatList
+              data={dataSubCategories}
+              keyExtractor={(_, i) => {
+                i.toString();
+              }}
+              horizontal
+              style={styles.flatListSubCategories}
+              renderItem={({ item }) => (
+                <ButtonCategories title={item.categorie} active={false}>
+                  <ImageBanner
+                    source={{ uri: item.img }}
+                    width={width * 0.15}
+                    height={imageW * 0.15}
+                    resizeMode={"cover"}
+                  />
+                </ButtonCategories>
+              )}
+            />
+            {/* Subcategorias Con Imagenes Lista 2 */}
+            <FlatList
+              data={dataSubCategories}
+              keyExtractor={(_, i) => {
+                i.toString();
+              }}
+              horizontal
+              style={styles.flatListSubCategories}
+              renderItem={({ item }) => (
+                <ButtonCategories title={item.categorie} active={false}>
+                  <ImageBanner
+                    source={{ uri: item.img }}
+                    width={width * 0.15}
+                    height={imageW * 0.15}
+                    resizeMode={"cover"}
+                  />
+                </ButtonCategories>
+              )}
+            />
+          </View>
+
+          {/* Oferta Secundaria */}
+          <TouchableHighlight
+            style={styles.bannerOffers}
+            onPress={() => console.log("Oferta Secundaria")}
+            underlayColor="#fff"
+          >
+            <View>
+              <Text style={styles.titleSubCategoria}>Oferta Del Día</Text>
+
+              <ImageBanner
+                source={{ uri: "https://i.imgur.com/8Ww2tGM.png" }}
+                width={width * 1}
+                height={imageW * 0.4}
+                resizeMode={"cover"}
               />
             </View>
-          )}
-        />
+          </TouchableHighlight>
 
-        <Image
-          source={{ uri: "https://i.imgur.com/KRGGpyK.png" }}
-          style={{
-            width: width * 1,
-            height: imageW * 0.2,
-            resizeMode: "cover",
-          }}
-        />
+          {/* Ofertas Limitadas */}
+          <View style={styles.productsFlash}>
+            <View style={styles.viewTitleFlah}>
+              <Text style={styles.titleFlash}>Ofertas Limitadas</Text>
 
-        <Text>
-          Home Screen Home Screen Home Screen Home Screen Home Screen Home
-          Screen Home Screen Home Screen Home Screen Home Screen Home Screen
-          Home Screen Home Screen Home Screen Home Screen Home Screen Home
-          Screen Home Screen Home Screen{" "}
-        </Text>
-      </SafeAreaView>
+              <Text style={styles.titleFlash}>Termina: </Text>
+            </View>
+
+            <View style={styles.rowProductFlash}>
+              <FlatList
+                data={dataFlashProducts}
+                keyExtractor={(_, i) => {
+                  _.id.toString();
+                }}
+                horizontal
+                renderItem={({ item }) => (
+                  <View style={styles.productFlash}>
+                    <ImageBanner
+                      source={{ uri: item.img }}
+                      width={width * 0.3}
+                      height={height * 0.14}
+                      resizeMode={"cover"}
+                    />
+                    <Text style={styles.productFlashPrice}>
+                      $MXN {item.price}
+                    </Text>
+                    <Text style={styles.productFlashNoPrice}>
+                      $MXN {item.priceOld}
+                    </Text>
+                  </View>
+                )}
+              />
+            </View>
+          </View>
+
+          {/* TwoCards */}
+          <View style={styles.rowCards}>
+            <ImageBanner
+              source={{ uri: "https://i.imgur.com/WXVJQiW.png" }}
+              width={width * 0.49}
+              height={height * 0.18}
+              resizeMode={"cover"}
+            />
+
+            <ImageBanner
+              source={{ uri: "https://i.imgur.com/kP34ExV.png" }}
+              width={width * 0.49}
+              height={height * 0.18}
+              resizeMode={"cover"}
+            />
+          </View>
+
+          {/* BrandsHeader */}
+          <View style={styles.brandsHeader}>
+            <ImageBanner
+              source={{ uri: "https://i.imgur.com/t2FsTKx.png" }}
+              width={width * 1}
+              height={height * 0.1}
+              resizeMode={"cover"}
+            />
+          </View>
+
+          {/* BrandsFlexList */}
+          <View style={styles.brandsView}>
+            <FlatList
+              data={dataBrands}
+              keyExtractor={(_, i) => {
+                _.id.toString();
+              }}
+              horizontal
+              renderItem={({ item }) => (
+                // Celulares de bajo pixeles: width={width * 0.39} && height={height * 0.3}
+                // Celulares de altos pixeles: width={width * 0.39} && height={height * 0.24}
+
+                <View style={styles.productBrand}>
+                  <ImageBanner
+                    source={{ uri: item.img }}
+                    width={width * 0.39}
+                    height={height * 0.24}
+                    resizeMode={"cover"}
+                  />
+                </View>
+              )}
+            />
+          </View>
+
+          {/* Oferta TERCIARIA */}
+
+          <TouchableHighlight
+            style={[styles.bannerOffers, styles.bannerOffersPadding]}
+            onPress={() => console.log("Oferta Terciaria")}
+            underlayColor="#fff"
+          >
+            <View>
+              <Text style={styles.titleSubCategoria}>#OTOÑO</Text>
+
+              <ImageBanner
+                source={{ uri: "https://i.imgur.com/gQSnsjS.png" }}
+                width={width * 1}
+                height={imageW * 0.4}
+                resizeMode={"cover"}
+              />
+            </View>
+          </TouchableHighlight>
+
+          <Text>
+            Home Screen Home Screen Home Screen Home Screen Home Screen Home
+            Screen Home Screen Home Screen Home Screen Home Screen Home Screen
+            Home Screen Home Screen Home Screen Home Screen Home Screen Home
+            Screen Home Screen Home Screen{" "}
+          </Text>
+        </SafeAreaView>
+      </ScrollView>
     </View>
   );
 };
@@ -112,6 +414,112 @@ export const screenOptions = (navData) => {
 };
 
 const styles = StyleSheet.create({
+  bannerOffersPadding: {
+    paddingTop: 15,
+  },
+
+  productBrand: {
+    backgroundColor: "white",
+    marginLeft: 10,
+  },
+
+  brandsView: {
+    flex: 1,
+    flexDirection: "row",
+  },
+
+  brandsHeader: {
+    marginBottom: 10,
+    marginTop: 10,
+  },
+
+  rowCards: {
+    flex: 1,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 20,
+  },
+
+  productFlashNoPrice: {
+    textAlign: "left",
+    paddingLeft: 5,
+    fontWeight: "400",
+    fontSize: width * 0.03,
+    color: "black",
+    opacity: 0.5,
+    textDecorationLine: "line-through",
+  },
+
+  productFlashPrice: {
+    textAlign: "left",
+    paddingLeft: 5,
+    fontWeight: "bold",
+    color: "#f26c11",
+    fontSize: width * 0.036,
+  },
+
+  rowProductFlash: {
+    flex: 1,
+    flexDirection: "row",
+  },
+
+  productFlash: {
+    height: height * 0.19,
+    width: width * 0.3,
+    backgroundColor: "white",
+    marginLeft: 10,
+  },
+
+  viewTitleFlah: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+
+    flex: 1,
+    paddingLeft: 10,
+    paddingRight: 10,
+    paddingTop: 17,
+    paddingBottom: 10,
+  },
+
+  titleFlash: {
+    textAlign: "left",
+    fontSize: width * 0.03,
+    fontWeight: "bold",
+    marginBottom: 5,
+  },
+
+  productsFlash: {
+    flex: 1,
+    marginBottom: 25,
+    backgroundColor: "pink",
+    paddingLeft: 10,
+    paddingBottom: 15,
+  },
+
+  bannerOffers: {
+    marginTop: 5,
+    paddingBottom: 15,
+  },
+
+  subCategoriesView: {
+    marginTop: 5,
+    marginBottom: 15,
+    marginLeft: 15,
+  },
+
+  flatListSubCategories: {
+    marginBottom: 5,
+  },
+
+  titleSubCategoria: {
+    textAlign: "center",
+    fontSize: width * 0.03,
+    fontWeight: "bold",
+    marginBottom: 5,
+  },
+
   container: {
     flex: 1,
   },

@@ -1,32 +1,20 @@
 import React from "react";
-import { Image, StyleSheet, View } from "react-native";
-
-var imageH, imageW;
+import { Image, View } from "react-native";
 
 const ImageBanner = (props) => {
-  imageW = props.imageW;
-  imageH = props.imageH;
-
-  console.log(props);
   return (
-    <Image
-      key={props.source}
-      source={{ uri: props.source }}
-      style={{
-        width: props.imageW,
-        height: props.imageH,
-        resizeMode: "cover",
-      }}
-    />
+    <View>
+      <Image
+        style={{
+          width: props.width,
+          height: props.height,
+          resizeMode: props.resizeMode,
+          ...props.style,
+        }}
+        {...props}
+      />
+    </View>
   );
 };
-
-const styles = StyleSheet.create({
-  image: {
-    width: imageW,
-    height: imageH,
-    resizeMode: "cover",
-  },
-});
 
 export default ImageBanner;
