@@ -175,6 +175,59 @@ const dataBrands = [
   },
 ];
 
+const dataNewsProducts = [
+  {
+    id: 1,
+    img: "https://i.imgur.com/yAdsj5q.png",
+    price: "1,498.00",
+  },
+  {
+    id: 2,
+    img: "https://i.imgur.com/BiRttSD.png",
+    price: "165",
+  },
+  {
+    id: 3,
+    img: "https://i.imgur.com/sbSDXJP.png",
+    price: "390",
+  },
+  {
+    id: 4,
+    img: "https://i.imgur.com/oTKMLWO.png",
+    price: "390",
+  },
+  {
+    id: 5,
+    img: "https://i.imgur.com/oTKMLWO.png",
+    price: "328",
+  },
+  {
+    id: 6,
+    img: "https://i.imgur.com/FCeIufY.png",
+    price: "454",
+  },
+  {
+    id: 7,
+    img: "https://i.imgur.com/i4ookYe.png",
+    price: "348",
+  },
+  {
+    id: 8,
+    img: "https://i.imgur.com/ZEthunu.png",
+    price: "404",
+  },
+  {
+    id: 9,
+    img: "https://i.imgur.com/OGTswXR.png",
+    price: "284",
+  },
+  {
+    id: 10,
+    img: "https://i.imgur.com/YoL2QCc.png",
+    price: "292",
+  },
+];
+
 const { width, height } = Dimensions.get("screen");
 
 const imageW = width * 1;
@@ -392,6 +445,45 @@ const Home = () => {
             </View>
           </TouchableHighlight>
 
+          {/* NewsProducts */}
+          <View style={styles.newsRowViewMain}>
+            <TouchableHighlight
+              onPress={() => console.log("News Products")}
+              underlayColor="#fff"
+            >
+              <View style={styles.newsRowView}>
+                <Text style={styles.newsTextMain}> Novedades </Text>
+                <Text style={styles.viewAllText}>
+                  {" "}
+                  Ver todo
+                  <Ionicons
+                    name={"chevron-forward-outline"}
+                    size={12}
+                    color={"black"}
+                  />
+                </Text>
+              </View>
+            </TouchableHighlight>
+            <FlatList
+              data={dataNewsProducts}
+              keyExtractor={(_, i) => {
+                _.id.toString();
+              }}
+              horizontal
+              renderItem={({ item }) => (
+                <View style={styles.productNews}>
+                  <ImageBanner
+                    source={{ uri: item.img }}
+                    width={width * 0.29}
+                    height={height * 0.2}
+                    resizeMode={"cover"}
+                  />
+                  <Text style={styles.productNewsPrice}>$MXN {item.price}</Text>
+                </View>
+              )}
+            />
+          </View>
+
           <Text>
             Home Screen Home Screen Home Screen Home Screen Home Screen Home
             Screen Home Screen Home Screen Home Screen Home Screen Home Screen
@@ -414,6 +506,49 @@ export const screenOptions = (navData) => {
 };
 
 const styles = StyleSheet.create({
+  productNewsPrice: {
+    textAlign: "left",
+    paddingLeft: 5,
+    fontWeight: "bold",
+    color: "black",
+    fontSize: width * 0.028,
+    marginTop: 5,
+  },
+
+  productNews: {
+    flex: 1,
+    paddingLeft: 10,
+  },
+
+  viewAllText: {
+    textAlign: "right",
+    fontWeight: "600",
+    fontSize: width * 0.026,
+    opacity: 0.5,
+    alignItems: "center",
+  },
+
+  newsTextMain: {
+    textAlign: "left",
+    fontSize: width * 0.03,
+    fontWeight: "bold",
+  },
+
+  newsRowViewMain: {
+    flex: 1,
+    flexDirection: "column",
+    marginBottom: 20,
+  },
+
+  newsRowView: {
+    flex: 1,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingLeft: 10,
+    paddingRight: 10,
+    paddingBottom: 10,
+  },
+
   bannerOffersPadding: {
     paddingTop: 15,
   },
