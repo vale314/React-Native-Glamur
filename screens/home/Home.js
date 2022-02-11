@@ -9,6 +9,7 @@ import {
   Image,
   ScrollView,
   TouchableHighlight,
+  ImageBackground,
 } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
@@ -198,7 +199,102 @@ const dataNewsProducts = [
   },
   {
     id: 5,
+    img: "https://i.imgur.com/TSur9xm.png",
+    price: "328",
+  },
+  {
+    id: 6,
+    img: "https://i.imgur.com/FCeIufY.png",
+    price: "454",
+  },
+  {
+    id: 7,
+    img: "https://i.imgur.com/i4ookYe.png",
+    price: "348",
+  },
+  {
+    id: 8,
+    img: "https://i.imgur.com/ZEthunu.png",
+    price: "404",
+  },
+  {
+    id: 9,
+    img: "https://i.imgur.com/OGTswXR.png",
+    price: "284",
+  },
+  {
+    id: 10,
+    img: "https://i.imgur.com/YoL2QCc.png",
+    price: "292",
+  },
+];
+
+const dataCampaingProducts = [
+  {
+    id: 1,
+    img: "https://i.imgur.com/ONDsz5L.png",
+  },
+  {
+    id: 2,
+    img: "https://i.imgur.com/LPrG6zC.png",
+  },
+  {
+    id: 3,
+    img: "https://i.imgur.com/YI9o8Y9.png",
+  },
+  {
+    id: 4,
+    img: "https://i.imgur.com/y8qOhW5.png",
+  },
+  {
+    id: 5,
+    img: "https://i.imgur.com/4Nbnb7f.png",
+  },
+  {
+    id: 6,
+    img: "https://i.imgur.com/NNedysF.png",
+  },
+  {
+    id: 7,
+    img: "https://i.imgur.com/YThZM5F.png",
+  },
+];
+
+const dataCampaingProducts2 = [
+  {
+    id: 1,
+    img: "https://i.imgur.com/8K1RTZ0.png",
+  },
+  {
+    id: 2,
+    img: "https://i.imgur.com/J0zvGTJ.png",
+  },
+];
+
+const dataRecommendProducts = [
+  {
+    id: 1,
+    img: "https://i.imgur.com/yAdsj5q.png",
+    price: "1,498.00",
+  },
+  {
+    id: 2,
+    img: "https://i.imgur.com/BiRttSD.png",
+    price: "165",
+  },
+  {
+    id: 3,
+    img: "https://i.imgur.com/sbSDXJP.png",
+    price: "390",
+  },
+  {
+    id: 4,
     img: "https://i.imgur.com/oTKMLWO.png",
+    price: "390",
+  },
+  {
+    id: 5,
+    img: "https://i.imgur.com/TSur9xm.png",
     price: "328",
   },
   {
@@ -260,6 +356,7 @@ const Home = () => {
             }}
             horizontal
             pagingEnabled
+            showsHorizontalScrollIndicator={false}
             renderItem={({ item }) => (
               <ImageBanner
                 source={{ uri: item }}
@@ -278,8 +375,7 @@ const Home = () => {
             resizeMode={"cover"}
           />
 
-          {/* Subcategorias Con Imagenes Lista 1 */}
-
+          {/* Subcategorias Con Imagenes Lista 1 & 2 */}
           <View style={styles.subCategoriesView}>
             <Text style={styles.titleSubCategoria}>Compra Por Categoría</Text>
 
@@ -289,6 +385,7 @@ const Home = () => {
                 i.toString();
               }}
               horizontal
+              showsHorizontalScrollIndicator={false}
               style={styles.flatListSubCategories}
               renderItem={({ item }) => (
                 <ButtonCategories title={item.categorie} active={false}>
@@ -301,6 +398,7 @@ const Home = () => {
                 </ButtonCategories>
               )}
             />
+
             {/* Subcategorias Con Imagenes Lista 2 */}
             <FlatList
               data={dataSubCategories}
@@ -308,6 +406,7 @@ const Home = () => {
                 i.toString();
               }}
               horizontal
+              showsHorizontalScrollIndicator={false}
               style={styles.flatListSubCategories}
               renderItem={({ item }) => (
                 <ButtonCategories title={item.categorie} active={false}>
@@ -355,6 +454,14 @@ const Home = () => {
                   _.id.toString();
                 }}
                 horizontal
+                showsHorizontalScrollIndicator={false}
+                ListFooterComponent={() => (
+                  <View style={[styles.productFlashMore]}>
+                    <Text style={styles.productFlashTitleMore}>
+                      {"Ver Mas >"}
+                    </Text>
+                  </View>
+                )}
                 renderItem={({ item }) => (
                   <View style={styles.productFlash}>
                     <ImageBanner
@@ -410,6 +517,7 @@ const Home = () => {
                 _.id.toString();
               }}
               horizontal
+              showsHorizontalScrollIndicator={false}
               renderItem={({ item }) => (
                 // Celulares de bajo pixeles: width={width * 0.39} && height={height * 0.3}
                 // Celulares de altos pixeles: width={width * 0.39} && height={height * 0.24}
@@ -427,7 +535,6 @@ const Home = () => {
           </View>
 
           {/* Oferta TERCIARIA */}
-
           <TouchableHighlight
             style={[styles.bannerOffers, styles.bannerOffersPadding]}
             onPress={() => console.log("Oferta Terciaria")}
@@ -470,6 +577,16 @@ const Home = () => {
                 _.id.toString();
               }}
               horizontal
+              ListFooterComponent={() => (
+                <View style={styles.productNewsMoreView}>
+                  <ImageBackground
+                    source={{ uri: "https://i.imgur.com/sbSDXJP.png" }}
+                    resizeMode={"cover"}
+                    style={styles.productNewsMoreImgBackground}
+                  ></ImageBackground>
+                  <Text style={styles.productNewsMoreTile}>{"Ver todo"}</Text>
+                </View>
+              )}
               renderItem={({ item }) => (
                 <View style={styles.productNews}>
                   <ImageBanner
@@ -482,6 +599,97 @@ const Home = () => {
                 </View>
               )}
             />
+          </View>
+
+          {/* GlamurCampaings */}
+          <View>
+            <TouchableHighlight
+              style={[styles.bannerOffers, styles.bannerOffersPadding]}
+              onPress={() => console.log("Banners Campaings Products")}
+              underlayColor="#fff"
+            >
+              <Text style={styles.titleCampaings}>#GlamurCampaings</Text>
+            </TouchableHighlight>
+
+            <FlatList
+              data={dataCampaingProducts}
+              keyExtractor={(_, i) => {
+                _.id.toString();
+              }}
+              pagingEnabled
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              renderItem={({ item }) => (
+                <View style={styles.campaingView}>
+                  <ImageBanner
+                    source={{ uri: item.img }}
+                    width={width * 1}
+                    height={imageW * 0.4}
+                    resizeMode={"cover"}
+                  />
+                </View>
+              )}
+            />
+          </View>
+
+          <View style={[styles.bannerOffers, styles.bannerOffersPadding]}>
+            <FlatList
+              data={dataCampaingProducts2}
+              keyExtractor={(_, i) => {
+                _.id.toString();
+              }}
+              pagingEnabled
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              renderItem={({ item }) => (
+                <View style={styles.campaingView}>
+                  <ImageBanner
+                    source={{ uri: item.img }}
+                    width={width * 1}
+                    height={imageW * 0.4}
+                    resizeMode={"cover"}
+                  />
+                </View>
+              )}
+            />
+          </View>
+
+          {/* Recommend */}
+          <View style={styles.productsRecommend}>
+            <Text style={styles.titleRecommend}>
+              <Ionicons name={"color-filter"} size={12} color={"black"} />
+              &nbsp;Recomendados&nbsp;
+              <Ionicons name={"color-filter"} size={12} color={"black"} />
+            </Text>
+
+            <View style={styles.rowProductRecommend}>
+              <FlatList
+                data={dataRecommendProducts}
+                keyExtractor={(_, i) => {
+                  _.id.toString();
+                }}
+                numColumns={2}
+                columnWrapperStyle={{ justifyContent: "space-between" }}
+                renderItem={({ item }) => (
+                  <View style={styles.productRecommend}>
+                    <ImageBanner
+                      source={{ uri: item.img }}
+                      width={width * 0.45}
+                      height={height * 0.24}
+                      resizeMode={"cover"}
+                    />
+                    <Text style={styles.productRecommendPrice}>
+                      $MXN {item.price}
+                    </Text>
+
+                    {/* Activar */}
+                    {/* <Text style={styles.productRecommendAux}>
+                      {"Descuento 60%"}
+                    </Text> */}
+                  </View>
+                )}
+              />
+            </View>
           </View>
 
           <Text>
@@ -506,6 +714,64 @@ export const screenOptions = (navData) => {
 };
 
 const styles = StyleSheet.create({
+  productRecommendAux: {
+    textAlign: "left",
+    paddingLeft: 5,
+    fontWeight: "600",
+    color: "#000000",
+    fontSize: width * 0.03,
+  },
+
+  productRecommendPrice: {
+    textAlign: "left",
+    paddingLeft: 5,
+    fontWeight: "bold",
+    color: "#000000",
+    fontSize: width * 0.036,
+  },
+
+  productRecommend: {
+    width: width * 0.45,
+    height: height * 0.28,
+    backgroundColor: "white",
+    marginBottom: 10,
+    borderRadius: 10,
+  },
+
+  rowProductRecommend: {
+    flex: 1,
+    flexDirection: "column",
+  },
+
+  titleRecommend: {
+    textAlign: "center",
+    fontSize: width * 0.04,
+    fontWeight: "bold",
+    paddingTop: 15,
+    paddingBottom: 25,
+  },
+
+  productsRecommend: {
+    marginTop: 30,
+    flex: 1,
+    marginBottom: 25,
+    backgroundColor: "#F0F0F0",
+    paddingLeft: 10,
+    paddingRight: 10,
+    paddingBottom: 15,
+  },
+
+  campaingView: {
+    flex: 1,
+    paddingLeft: 0,
+  },
+
+  titleCampaings: {
+    textAlign: "center",
+    fontSize: width * 0.04,
+    fontWeight: "bold",
+  },
+
   productNewsPrice: {
     textAlign: "left",
     paddingLeft: 5,
@@ -513,6 +779,30 @@ const styles = StyleSheet.create({
     color: "black",
     fontSize: width * 0.028,
     marginTop: 5,
+  },
+
+  productNewsMoreView: {
+    flex: 1,
+
+    marginLeft: 10,
+    marginRight: 10,
+  },
+
+  productNewsMoreImgBackground: {
+    width: width * 0.29,
+    height: height * 0.2,
+    opacity: 0.3,
+  },
+
+  productNewsMoreTile: {
+    textAlign: "center",
+    fontWeight: "bold",
+    color: "black",
+    opacity: 1,
+    fontSize: width * 0.036,
+    position: "absolute",
+    left: 33,
+    top: 60,
   },
 
   productNews: {
@@ -585,6 +875,14 @@ const styles = StyleSheet.create({
     textDecorationLine: "line-through",
   },
 
+  productFlashTitleMore: {
+    textAlign: "center",
+    fontWeight: "bold",
+    color: "black",
+    opacity: 0.8,
+    fontSize: width * 0.036,
+  },
+
   productFlashPrice: {
     textAlign: "left",
     paddingLeft: 5,
@@ -596,6 +894,17 @@ const styles = StyleSheet.create({
   rowProductFlash: {
     flex: 1,
     flexDirection: "row",
+  },
+
+  productFlashMore: {
+    height: height * 0.19,
+    width: width * 0.3,
+    backgroundColor: "#fdfcfc",
+    marginLeft: 10,
+    flex: 1,
+    flexDirection: "column",
+    justifyContent: "center",
+    marginRight: 10,
   },
 
   productFlash: {

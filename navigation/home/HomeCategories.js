@@ -39,13 +39,13 @@ export const HomeCategoriesNavigator = () => {
           height: 3,
           display: "none",
         },
-
+        indicatorStyle: { display: "none" },
         tabBarLabelStyle: {
           fontWeight: "400",
         },
 
         tabBarContentContainerStyle: {
-          width: Platform.OS === "ios" ? "minContent" : undefined,
+          width: Platform.OS === "ios" ? "minContent" : null,
         },
       }}
     >
