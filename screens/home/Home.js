@@ -19,8 +19,13 @@ import HeaderButton from "../../components/UI/HeaderButton";
 
 import Colors from "../../constants/Colors";
 
-import ButtonCategories from "../../components/shop/ButtonCategories";
-import ImageBanner from "../../components/shop/ImageBanner";
+import ButtonCategories from "../../components/UI/ButtonCategories";
+import ImageBanner from "../../components/UI/ImageBanner";
+
+import ImagesCarouselMain from "../../components/home/ImagesCarouselMain";
+import SubcategoriesHome from "../../components/home/SubcategoriesHome";
+import SecondBanner from "../../components/home/SecondBanner";
+import FlashListProductsHome from "../../components/home/FlashListProductsHome";
 
 const data = [
   "https://i.imgur.com/Quzh9te.png",
@@ -349,138 +354,24 @@ const Home = () => {
           /> */}
 
           {/* Images Principales Lista */}
-          <FlatList
-            data={data}
-            keyExtractor={(_, i) => {
-              i.toString();
-            }}
-            horizontal
-            pagingEnabled
-            showsHorizontalScrollIndicator={false}
-            renderItem={({ item }) => (
-              <ImageBanner
-                source={{ uri: item }}
-                width={imageW}
-                height={imageH}
-                resizeMode={"cover"}
-              />
-            )}
-          />
+          <ImagesCarouselMain data={data} width={imageW} height={imageH} />
 
           {/* Oferta Principal */}
           <ImageBanner
-            source={{ uri: "https://i.imgur.com/KRGGpyK.png" }}
+            srcImage={"https://i.imgur.com/KRGGpyK.png"}
             width={width * 1}
             height={imageW * 0.2}
             resizeMode={"cover"}
           />
 
-          {/* Subcategorias Con Imagenes Lista 1 & 2 */}
-          <View style={styles.subCategoriesView}>
-            <Text style={styles.titleSubCategoria}>Compra Por Categoría</Text>
-
-            <FlatList
-              data={dataSubCategories}
-              keyExtractor={(_, i) => {
-                i.toString();
-              }}
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              style={styles.flatListSubCategories}
-              renderItem={({ item }) => (
-                <ButtonCategories title={item.categorie} active={false}>
-                  <ImageBanner
-                    source={{ uri: item.img }}
-                    width={width * 0.15}
-                    height={imageW * 0.15}
-                    resizeMode={"cover"}
-                  />
-                </ButtonCategories>
-              )}
-            />
-
-            {/* Subcategorias Con Imagenes Lista 2 */}
-            <FlatList
-              data={dataSubCategories}
-              keyExtractor={(_, i) => {
-                i.toString();
-              }}
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              style={styles.flatListSubCategories}
-              renderItem={({ item }) => (
-                <ButtonCategories title={item.categorie} active={false}>
-                  <ImageBanner
-                    source={{ uri: item.img }}
-                    width={width * 0.15}
-                    height={imageW * 0.15}
-                    resizeMode={"cover"}
-                  />
-                </ButtonCategories>
-              )}
-            />
-          </View>
+          {/* Subcategorias Con Imagenes Lista 1 */}
+          <SubcategoriesHome />
 
           {/* Oferta Secundaria */}
-          <TouchableHighlight
-            style={styles.bannerOffers}
-            onPress={() => console.log("Oferta Secundaria")}
-            underlayColor="#fff"
-          >
-            <View>
-              <Text style={styles.titleSubCategoria}>Oferta Del Día</Text>
-
-              <ImageBanner
-                source={{ uri: "https://i.imgur.com/8Ww2tGM.png" }}
-                width={width * 1}
-                height={imageW * 0.4}
-                resizeMode={"cover"}
-              />
-            </View>
-          </TouchableHighlight>
+          <SecondBanner />
 
           {/* Ofertas Limitadas */}
-          <View style={styles.productsFlash}>
-            <View style={styles.viewTitleFlah}>
-              <Text style={styles.titleFlash}>Ofertas Limitadas</Text>
-
-              <Text style={styles.titleFlash}>Termina: </Text>
-            </View>
-
-            <View style={styles.rowProductFlash}>
-              <FlatList
-                data={dataFlashProducts}
-                keyExtractor={(_, i) => {
-                  _.id.toString();
-                }}
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                ListFooterComponent={() => (
-                  <View style={[styles.productFlashMore]}>
-                    <Text style={styles.productFlashTitleMore}>
-                      {"Ver Mas >"}
-                    </Text>
-                  </View>
-                )}
-                renderItem={({ item }) => (
-                  <View style={styles.productFlash}>
-                    <ImageBanner
-                      source={{ uri: item.img }}
-                      width={width * 0.3}
-                      height={height * 0.14}
-                      resizeMode={"cover"}
-                    />
-                    <Text style={styles.productFlashPrice}>
-                      $MXN {item.price}
-                    </Text>
-                    <Text style={styles.productFlashNoPrice}>
-                      $MXN {item.priceOld}
-                    </Text>
-                  </View>
-                )}
-              />
-            </View>
-          </View>
+          <FlashListProductsHome />
 
           {/* TwoCards */}
           <View style={styles.rowCards}>

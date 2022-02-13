@@ -18,7 +18,7 @@ const ButtonCategories = (props) => {
   return (
     <TouchableHighlight
       style={styles.submit}
-      onPress={() => console.log(props.title)}
+      onPress={(e) => props.onPress(e, props.id)}
       underlayColor="#fff"
     >
       <View style={styles.view}>
