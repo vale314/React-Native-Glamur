@@ -48,6 +48,22 @@ const dataSubCategories = [
   },
 ];
 
+{
+  /* <FlatList
+            data={dataCategories}
+            keyExtractor={(_, i) => {
+              i.toString();
+            }}
+            horizontal
+            pagingEnabled
+            renderItem={({ item }) => (
+              <View key="{item}">
+                <ButtonCategories title={item} active={true} />
+              </View>
+            )}
+          /> */
+}
+
 const SubcategoriesHome = () => {
   const onPress = (e, categorie) => {
     console.log(categorie);

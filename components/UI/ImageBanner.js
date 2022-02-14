@@ -1,20 +1,18 @@
 import React from "react";
-import { Image, View } from "react-native";
+import { Image } from "react-native";
 
 const ImageBanner = (props) => {
   return (
-    <View>
-      <Image
-        source={{ uri: props.srcImage }}
-        style={{
-          width: props.width,
-          height: props.height,
-          resizeMode: props.resizeMode,
-          ...props.styleImage,
-        }}
-        {...props}
-      />
-    </View>
+    <Image
+      source={{ uri: props.srcImage }}
+      style={{
+        width: props.width,
+        height: props.height,
+        resizeMode: props.resizeMode,
+        ...props.styleImage,
+      }}
+      {...props}
+    />
   );
 };
 

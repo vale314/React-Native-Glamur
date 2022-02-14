@@ -57,8 +57,12 @@ const dataFlashProducts = [
 ];
 
 const FlashListProductsHome = () => {
-  const touchHandle = (e) => {
-    // console.log(e);
+  const onPress = (e, id) => {
+    console.log(id);
+  };
+
+  const onPressMore = () => {
+    console.log("onPressMore");
   };
 
   return (
@@ -80,6 +84,8 @@ const FlashListProductsHome = () => {
       titleMore={"Ver Mas >"}
       resizeMode={"cover"}
       currency={"$MXN"}
+      onPress={onPress}
+      onPressMore={onPressMore}
     />
   );
 };

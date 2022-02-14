@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, FlatList } from "react-native";
+import { View, Text, FlatList, TouchableHighlight } from "react-native";
 import ImageBanner from "./ImageBanner";
 
 const FlashListProducts = ({
@@ -20,6 +20,8 @@ const FlashListProducts = ({
   titleMore,
   resizeMode,
   currency,
+  onPress,
+  onPressMore,
 }) => {
   return (
     <View style={productsFlash}>
@@ -38,25 +40,33 @@ const FlashListProducts = ({
           horizontal
           showsHorizontalScrollIndicator={false}
           ListFooterComponent={() => (
-            <View style={[productFlashMore]}>
+            <TouchableHighlight
+              onPress={(e) => onPressMore(e)}
+              style={[productFlashMore]}
+            >
               <Text style={productFlashTitleMore}>{titleMore}</Text>
-            </View>
+            </TouchableHighlight>
           )}
           renderItem={({ item }) => (
-            <View style={productFlash}>
-              <ImageBanner
-                source={{ uri: item.img }}
-                width={width}
-                height={height}
-                resizeMode={resizeMode}
-              />
-              <Text style={productFlashPrice}>
-                {currency}&nbsp;{item.price}
-              </Text>
-              <Text style={productFlashNoPrice}>
-                {currency}&nbsp;{item.priceOld}
-              </Text>
-            </View>
+            <TouchableHighlight
+              onPress={(e) => onPress(e, item.id)}
+              style={productFlash}
+            >
+              <View>
+                <ImageBanner
+                  source={{ uri: item.img }}
+                  width={width}
+                  height={height}
+                  resizeMode={resizeMode}
+                />
+                <Text style={productFlashPrice}>
+                  {currency}&nbsp;{item.price}
+                </Text>
+                <Text style={productFlashNoPrice}>
+                  {currency}&nbsp;{item.priceOld}
+                </Text>
+              </View>
+            </TouchableHighlight>
           )}
         />
       </View>
