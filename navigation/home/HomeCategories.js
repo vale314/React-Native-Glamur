@@ -35,7 +35,7 @@ export const HomeCategoriesNavigator = () => {
         tabBarActiveTintColor: "black",
         tabBarScrollEnabled: true,
         tabBarIndicatorStyle: {
-          backgroundColor: "black",
+          backgroundColor: "white",
           height: 3,
           display: "none",
         },
