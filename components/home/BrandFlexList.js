@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Dimensions, StyleSheet, FlatList } from "react-native";
 import CardImg from "../UI/CardImg";
-import ImageBanner from "../UI/ImageBanner";
+import FlatListProductsHorizontal from "../UI/FlatListProductsHorizontal";
 
 const { width, height } = Dimensions.get("screen");
 
@@ -59,42 +59,45 @@ const BrandFlexList = () => {
   };
 
   return (
-    <View style={styles.brandsView}>
-      <FlatList
-        data={dataBrands}
-        keyExtractor={(_, i) => {
-          _.id.toString();
-        }}
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        renderItem={({ item }) => (
-          // Celulares de bajo pixeles: width={width * 0.39} && height={height * 0.3}
-          // Celulares de altos pixeles: width={width * 0.39} && height={height * 0.24}
-
-          <View style={styles.productBrand}>
-            <ImageBanner
-              touchable={styles.touchable}
-              onPress={onPress}
-              srcImage={item.img}
-              resizeMode={"cover"}
-              id={item.id}
-              width={width * 0.39}
-              height={height * 0.24}
-            />
-          </View>
-        )}
-      />
-    </View>
+    <FlatListProductsHorizontal
+      data={dataBrands}
+      title={""}
+      subtitle={""}
+      titleVieMore={""}
+      currency={""}
+      onPressMore={onPress}
+      onPress={onPress}
+      onPressTitle={onPress}
+      viewTitle={styles.viewTitle}
+      productNewsMoreImgBackground={styles.productNewsMoreImgBackground}
+      productNewsMoreTitle={styles.productNewsMoreTitle}
+      productNewsPrice={styles.productNewsPrice}
+      productNews={styles.productNews}
+      resizeMode={"cover"}
+      width={width * 0.39}
+      height={height * 0.24}
+    />
   );
 };
 
 const styles = StyleSheet.create({
-  brandsView: {
-    flex: 1,
-    flexDirection: "row",
+  viewTitle: {
+    display: "none",
   },
 
-  productBrand: {
+  productNewsMoreImgBackground: {
+    display: "none",
+  },
+
+  productNewsMoreTitle: {
+    display: "none",
+  },
+
+  productNewsPrice: {
+    display: "none",
+  },
+
+  productNews: {
     backgroundColor: "white",
     marginLeft: 10,
   },

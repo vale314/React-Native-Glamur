@@ -92,52 +92,24 @@ const FlashListProductsHome = () => {
 
 const styles = StyleSheet.create({
   productsFlash: {
-    flex: 1,
-    marginBottom: 25,
     backgroundColor: "pink",
-    paddingLeft: 10,
-    paddingBottom: 15,
   },
 
-  viewTitleFlah: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    flexWrap: "wrap",
-
-    flex: 1,
-    paddingLeft: 10,
-    paddingRight: 10,
-    paddingTop: 17,
-    paddingBottom: 10,
-  },
+  viewTitleFlah: {},
 
   titleFlash: {
-    textAlign: "left",
     fontSize: width * 0.03,
-    fontWeight: "bold",
-    marginBottom: 5,
   },
 
-  rowProductFlash: {
-    flex: 1,
-    flexDirection: "row",
-  },
+  rowProductFlash: {},
 
   productFlashMore: {
     height: height * 0.19,
     width: width * 0.3,
     backgroundColor: "#fdfcfc",
-    marginLeft: 10,
-    flex: 1,
-    flexDirection: "column",
-    justifyContent: "center",
-    marginRight: 10,
   },
 
   productFlashTitleMore: {
-    textAlign: "center",
-    fontWeight: "bold",
     color: "black",
     opacity: 0.8,
     fontSize: width * 0.036,
@@ -147,25 +119,16 @@ const styles = StyleSheet.create({
     height: height * 0.19,
     width: width * 0.3,
     backgroundColor: "white",
-    marginLeft: 10,
   },
 
   productFlashPrice: {
-    textAlign: "left",
-    paddingLeft: 5,
-    fontWeight: "bold",
     color: "#f26c11",
     fontSize: width * 0.036,
   },
 
   productFlashNoPrice: {
-    textAlign: "left",
-    paddingLeft: 5,
-    fontWeight: "400",
     fontSize: width * 0.03,
     color: "black",
-    opacity: 0.5,
-    textDecorationLine: "line-through",
   },
 });
 

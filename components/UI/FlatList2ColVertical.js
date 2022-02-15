@@ -36,6 +36,7 @@ const FlatList2ColVertical = (props) => {
           <TouchableHighlight
             onPress={(e) => onPress(e, item.id)}
             style={[styles.productRecommend, productRecommend]}
+            underlayColor="#fff"
           >
             <View>
               <ImageBanner

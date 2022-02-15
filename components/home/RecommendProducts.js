@@ -94,6 +94,15 @@ const styles = StyleSheet.create({
     height: height * 0.28,
   },
 
+  productRecommendPrice: {
+    fontSize: width * 0.036,
+  },
+
+  productRecommendAux: {
+    fontSize: width * 0.03,
+    display: "none",
+  },
+
   productsRecommend: {
     marginTop: 30,
     flex: 1,
@@ -110,20 +119,6 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     paddingTop: 15,
     paddingBottom: 25,
-  },
-
-  productRecommend: {
-    width: width * 0.45,
-    height: height * 0.28,
-  },
-
-  productRecommendPrice: {
-    fontSize: width * 0.036,
-  },
-
-  productRecommendAux: {
-    fontSize: width * 0.03,
-    display: "none",
   },
 });
 

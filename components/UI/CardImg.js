@@ -1,5 +1,5 @@
 import React from "react";
-import { TouchableHighlight, Dimensions, StyleSheet } from "react-native";
+import { TouchableHighlight, StyleSheet, View } from "react-native";
 import ImageBanner from "../UI/ImageBanner";
 
 const CardImg = (props) => {
@@ -9,14 +9,15 @@ const CardImg = (props) => {
     <TouchableHighlight
       style={[styles.touchable, touchable]}
       onPress={(e) => onPress(e, id)}
-      underlayColor="#fff"
     >
-      <ImageBanner
-        source={{ uri: srcImage }}
-        width={width}
-        height={height}
-        resizeMode={resizeMode}
-      />
+      <View>
+        <ImageBanner
+          source={{ uri: srcImage }}
+          width={width}
+          height={height}
+          resizeMode={resizeMode}
+        />
+      </View>
     </TouchableHighlight>
   );
 };

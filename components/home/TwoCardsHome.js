@@ -42,6 +42,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     marginBottom: 20,
   },
+  touchable: {},
 });
 
 export default TwoCardsHome;

@@ -29,6 +29,7 @@ const FlatListProductsHorizontal = (props) => {
     currency,
     resizeMode,
     titleVieMore,
+    imgBackground,
   } = props;
 
   const touchHandle = (e) => {
@@ -62,14 +63,14 @@ const FlatListProductsHorizontal = (props) => {
           _.id.toString();
         }}
         horizontal
-        ListFooterComponent={() => (
+        ListFooterComponent={({ item }) => (
           <TouchableHighlight
             onPress={(e) => onPressMore(e)}
             underlayColor="#fff"
           >
             <View style={styles.productNewsMoreView}>
               <ImageBackground
-                source={{ uri: "https://i.imgur.com/sbSDXJP.png" }}
+                source={{ uri: imgBackground }}
                 width={props.width}
                 height={props.height}
                 resizeMode={resizeMode}
@@ -85,7 +86,10 @@ const FlatListProductsHorizontal = (props) => {
           </TouchableHighlight>
         )}
         renderItem={({ item }) => (
-          <TouchableHighlight onPress={(e) => onPress(e)} underlayColor="#fff">
+          <TouchableHighlight
+            onPress={(e) => onPress(e, item.id)}
+            underlayColor="#fff"
+          >
             <View style={styles.productNews}>
               <ImageBanner
                 source={{ uri: item.img }}

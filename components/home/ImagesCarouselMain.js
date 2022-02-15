@@ -62,7 +62,7 @@ const Home = () => {
       pagingEnabled
       showsHorizontalScrollIndicator={false}
       renderItem={({ item }) => (
-        <CardImg
+        <ImageBanner
           srcImage={item.img}
           width={width}
           height={width * 0.9}

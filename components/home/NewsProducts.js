@@ -63,11 +63,17 @@ var widthImg = width * 0.29;
 var heightImg = height * 0.2;
 
 const NewsProducts = () => {
-  const onPressMore = (e) => {};
+  const onPressMore = (e) => {
+    console.log("122");
+  };
 
-  const onPress = () => {};
+  const onPress = (e, id) => {
+    console.log(id);
+  };
 
-  const onPressTitle = () => {};
+  const onPressTitle = () => {
+    console.log("T");
+  };
 
   return (
     <FlatListProductsHorizontal
@@ -82,6 +88,7 @@ const NewsProducts = () => {
       productNewsMoreTitle={styles.productNewsMoreTitle}
       newsTextMain={styles.newsTextMain}
       productNewsPrice={styles.productNewsPrice}
+      imgBackground={"https://i.imgur.com/sbSDXJP.png"}
       currency={"$MXN"}
       width={widthImg}
       height={heightImg}
@@ -92,9 +99,7 @@ const NewsProducts = () => {
 };
 
 const styles = StyleSheet.create({
-  viewTitle: {
-    display: "flex",
-  },
+  viewTitle: {},
 
   productNewsMoreImgBackground: {
     width: widthImg,
@@ -111,7 +116,6 @@ const styles = StyleSheet.create({
 
   productNewsPrice: {
     fontSize: width * 0.028,
-    display: "flex",
   },
 });
 

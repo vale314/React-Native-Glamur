@@ -1,5 +1,11 @@
 import React from "react";
-import { View, Text, FlatList, TouchableHighlight } from "react-native";
+import {
+  View,
+  Text,
+  FlatList,
+  TouchableHighlight,
+  StyleSheet,
+} from "react-native";
 import ImageBanner from "./ImageBanner";
 
 const FlashListProducts = ({
@@ -24,14 +30,14 @@ const FlashListProducts = ({
   onPressMore,
 }) => {
   return (
-    <View style={productsFlash}>
-      <View style={viewTitleFlah}>
-        <Text style={titleFlash}>{titleMain}</Text>
+    <View style={[styles.productsFlash, productsFlash]}>
+      <View style={[styles.viewTitleFlah, viewTitleFlah]}>
+        <Text style={[styles.titleFlash, titleFlash]}>{titleMain}</Text>
 
-        <Text style={titleFlash}>{subTitle}</Text>
+        <Text style={[styles.titleFlash, titleFlash]}>{subTitle}</Text>
       </View>
 
-      <View style={rowProductFlash}>
+      <View style={[styles.rowProductFlash, rowProductFlash]}>
         <FlatList
           data={data}
           keyExtractor={(_, i) => {
@@ -42,15 +48,21 @@ const FlashListProducts = ({
           ListFooterComponent={() => (
             <TouchableHighlight
               onPress={(e) => onPressMore(e)}
-              style={[productFlashMore]}
+              style={[styles.productFlashMore, productFlashMore]}
+              underlayColor="#fff"
             >
-              <Text style={productFlashTitleMore}>{titleMore}</Text>
+              <Text
+                style={[styles.productFlashTitleMore, productFlashTitleMore]}
+              >
+                {titleMore}
+              </Text>
             </TouchableHighlight>
           )}
           renderItem={({ item }) => (
             <TouchableHighlight
               onPress={(e) => onPress(e, item.id)}
-              style={productFlash}
+              style={[styles.productFlash, productFlash]}
+              underlayColor="#fff"
             >
               <View>
                 <ImageBanner
@@ -59,10 +71,10 @@ const FlashListProducts = ({
                   height={height}
                   resizeMode={resizeMode}
                 />
-                <Text style={productFlashPrice}>
+                <Text style={[styles.productFlashPrice, productFlashPrice]}>
                   {currency}&nbsp;{item.price}
                 </Text>
-                <Text style={productFlashNoPrice}>
+                <Text style={[styles.productFlashNoPrice, productFlashNoPrice]}>
                   {currency}&nbsp;{item.priceOld}
                 </Text>
               </View>
@@ -73,5 +85,75 @@ const FlashListProducts = ({
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  productsFlash: {
+    flex: 1,
+    marginBottom: 25,
+    paddingLeft: 10,
+    paddingBottom: 15,
+  },
+
+  viewTitleFlah: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+
+    flex: 1,
+    paddingLeft: 10,
+    paddingRight: 10,
+    paddingTop: 17,
+    paddingBottom: 10,
+  },
+
+  titleFlash: {
+    textAlign: "left",
+    marginBottom: 5,
+    fontWeight: "bold",
+  },
+
+  rowProductFlash: {
+    flex: 1,
+    flexDirection: "row",
+  },
+
+  productFlashMore: {
+    backgroundColor: "#fdfcfc",
+    marginLeft: 10,
+    flex: 1,
+    flexDirection: "column",
+    justifyContent: "center",
+    marginRight: 10,
+  },
+
+  productFlashTitleMore: {
+    textAlign: "center",
+    fontWeight: "bold",
+    color: "black",
+    opacity: 0.8,
+  },
+
+  productFlash: {
+    backgroundColor: "white",
+    marginLeft: 10,
+  },
+
+  productFlashPrice: {
+    textAlign: "left",
+    paddingLeft: 5,
+    fontWeight: "bold",
+    color: "#f26c11",
+  },
+
+  productFlashNoPrice: {
+    textAlign: "left",
+    paddingLeft: 5,
+    fontWeight: "400",
+    color: "black",
+    opacity: 0.5,
+    textDecorationLine: "line-through",
+  },
+});
 
 export default FlashListProducts;

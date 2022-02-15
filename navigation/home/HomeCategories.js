@@ -45,7 +45,7 @@ export const HomeCategoriesNavigator = () => {
         },
 
         tabBarContentContainerStyle: {
-          width: Platform.OS === "ios" ? "minContent" : null,
+          width: Platform.OS === "ios" ? "minContent" : undefined,
         },
       }}
     >
