@@ -19,7 +19,7 @@ const Home = (props) => {
   // console.log(props.navigation.getState())
 
   return (
-    <View style={styles.view}>
+    <View style={styles.view} showsVerticalScrollIndicator={false} nestedScrollEnabled={true}>
       <ScrollView>
         <SafeAreaView contentContainerStyle={styles.container}>
           <ImagesCarouselMain />

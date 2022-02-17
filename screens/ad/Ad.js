@@ -1,5 +1,10 @@
 import React from "react";
-import { View, Text, Button, StyleSheet, ImageBackground, TouchableHighlight } from "react-native";
+import {
+  View,
+  StyleSheet,
+  ImageBackground,
+  TouchableHighlight,
+} from "react-native";
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import { useDispatch } from "react-redux";
 
@@ -13,16 +18,22 @@ const Add = () => {
 
   const onPress = (e) => {
     console.log("add");
-  }
+  };
 
   return (
-    <TouchableHighlight onPress={onPress} underlayColor="#fff" style={styles.touchableHighlight}>
+    <TouchableHighlight
+      onPress={onPress}
+      underlayColor="#fff"
+      style={styles.touchableHighlight}
+    >
       <View style={styles.view}>
-          <ImageBackground source={{uri: "https://i.imgur.com/f6OJd7J.png"}} resizeMode="cover" style={styles.image}>
-
-          </ImageBackground>
-        </View>
-      </TouchableHighlight>
+        <ImageBackground
+          source={{ uri: "https://i.imgur.com/f6OJd7J.png" }}
+          resizeMode="cover"
+          style={styles.image}
+        ></ImageBackground>
+      </View>
+    </TouchableHighlight>
   );
 };
 
@@ -33,7 +44,6 @@ export const screenOptions = (navData) => {
     // headerBackTitleVisible: false,
     // headerShown: false,
     headerTitle: "",
-
 
     // headerLeft: () => (
     //   <HeaderButtons HeaderButtonComponent={HeaderButton}>
@@ -47,54 +57,43 @@ export const screenOptions = (navData) => {
     //   </HeaderButtons>
     // ),
     headerTransparent: true,
-    headerStyle:{
-      backgroundColor:"transparent"
+    headerStyle: {
+      backgroundColor: "transparent",
     },
-    headerShadowVisible:false,
+    headerShadowVisible: false,
 
     headerRight: () => (
-
       <HeaderButtons HeaderButtonComponent={HeaderButton}>
-        <Item 
-          title="Skip" 
-          buttonStyle={{color:"black"}}
+        <Item
+          title="Skip"
+          buttonStyle={{ color: "black" }}
           onPress={() => {
-              dispatch(adActions.check_add());
-            }} 
+            dispatch(adActions.check_add());
+          }}
         />
       </HeaderButtons>
-      
     ),
   };
 };
 
 const styles = StyleSheet.create({
-
-  view:{
-    flex: 1
+  view: {
+    flex: 1,
   },
-  
+
   touchableHighlight: {
-    flex: 1
+    flex: 1,
   },
 
   container: {
-    flex: 1, 
-    alignItems: "center", 
-    justifyContent: "center"
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
   },
   image: {
     flex: 1,
-    justifyContent: "center"
+    justifyContent: "center",
   },
-  text: {
-    color: "white",
-    fontSize: 42,
-    lineHeight: 84,
-    fontWeight: "bold",
-    textAlign: "center",
-    backgroundColor: "#000000c0"
-  }
 });
 
 export default Add;

@@ -1,5 +1,5 @@
-import React from "react";
-import { StyleSheet, Dimensions, View, Text } from "react-native";
+import React, { useEffect } from "react";
+import { StyleSheet, Dimensions, View, Text, LogBox} from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
 import FlatList2ColVertical from "../UI/FlatList2ColVertical";
@@ -8,62 +8,71 @@ const { width, height } = Dimensions.get("screen");
 
 const dataRecommendProducts = [
   {
-    id: 1,
+    id: 10,
     img: "https://i.imgur.com/yAdsj5q.png",
     price: "1,498.00",
   },
   {
-    id: 2,
+    id: 20,
     img: "https://i.imgur.com/BiRttSD.png",
     price: "165",
   },
   {
-    id: 3,
+    id: 30,
     img: "https://i.imgur.com/sbSDXJP.png",
     price: "390",
   },
   {
-    id: 4,
+    id: 40,
     img: "https://i.imgur.com/oTKMLWO.png",
     price: "390",
   },
   {
-    id: 5,
+    id: 50,
     img: "https://i.imgur.com/TSur9xm.png",
     price: "328",
   },
   {
-    id: 6,
+    id: 60,
     img: "https://i.imgur.com/FCeIufY.png",
     price: "454",
   },
   {
-    id: 7,
+    id: 70,
     img: "https://i.imgur.com/i4ookYe.png",
     price: "348",
   },
   {
-    id: 8,
+    id: 80,
     img: "https://i.imgur.com/ZEthunu.png",
     price: "404",
   },
   {
-    id: 9,
+    id: 90,
     img: "https://i.imgur.com/OGTswXR.png",
     price: "284",
   },
   {
-    id: 10,
+    id: 100,
     img: "https://i.imgur.com/YoL2QCc.png",
     price: "292",
   },
 ];
 
 const RecommendProducts = () => {
+
+  useEffect(() => {
+    LogBox.ignoreLogs(
+      ["VirtualizedLists should never be nested", 
+      "Encountered two children with the same key"]
+    )
+  }, [])
+
   const onPress = (e, id) => {
     console.log(id);
   };
 
+  
   return (
     <View style={styles.productsRecommend}>
       <Text style={styles.titleRecommend}>

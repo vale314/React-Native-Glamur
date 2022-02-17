@@ -5,6 +5,7 @@ import {
   FlatList,
   Text,
   TouchableHighlight,
+  SafeAreaView
 } from "react-native";
 
 import ImageBanner from "../UI/ImageBanner";
@@ -24,13 +25,14 @@ const FlatList2ColVertical = (props) => {
   } = props;
 
   return (
-    <View style={styles.rowProductRecommend}>
+    <SafeAreaView style={styles.rowProductRecommend}>
       <FlatList
         data={data}
         keyExtractor={(_, i) => {
           _.id.toString();
         }}
         numColumns={2}
+        horizontal={false}
         columnWrapperStyle={{ justifyContent: justifyContent }}
         renderItem={({ item }) => (
           <TouchableHighlight
@@ -58,7 +60,7 @@ const FlatList2ColVertical = (props) => {
           </TouchableHighlight>
         )}
       />
-    </View>
+    </SafeAreaView>
   );
 };
 
