@@ -162,6 +162,7 @@ const Login = (props, { navigation }) => {
 export const screenOptions = {
   headerShown: false,
   headerTitle: "Login",
+  headerTitleAlign: 'center',
 };
 
 const styles = StyleSheet.create({

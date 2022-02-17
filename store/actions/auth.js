@@ -1,5 +1,6 @@
 import { AsyncStorage } from "react-native";
 import { USERS } from "../../data/dummy-data";
+import * as add from "./ad";
 
 export const AUTHENTICATE = "AUTHENTICATE";
 export const LOGOUT = "LOGOUT";
@@ -97,9 +98,11 @@ export const login = (email, password) => {
 };
 
 export const logout = () => {
-  clearLogoutTimer();
-  AsyncStorage.removeItem("userData");
-  return { type: LOGOUT };
+
+    clearLogoutTimer();
+    AsyncStorage.removeItem("userData");
+    return { type: LOGOUT };
+
 };
 
 const clearLogoutTimer = () => {

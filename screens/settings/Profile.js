@@ -16,7 +16,7 @@ export const screenOptions = (navData) => {
     // headerBackTitleVisible: false,
     // headerShown: false,
     headerTitle: "ProfileOverview",
-
+    headerTitleAlign: 'center',
     // headerLeft: () => (
     //   <HeaderButtons HeaderButtonComponent={HeaderButton}>
     //     <Item
@@ -34,6 +34,7 @@ export const screenOptions = (navData) => {
         <Item
           title="Search"
           iconName={"ios-search"}
+          buttonStyle={{color:"black"}}
           onPress={() => {
             navData.navigation.navigate("Search");
             // console.log("search");

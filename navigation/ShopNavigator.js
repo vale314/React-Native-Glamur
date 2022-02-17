@@ -10,6 +10,7 @@ import { View, SafeAreaView, Button, Platform } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 import * as authActions from "../store/actions/auth";
+import * as addActions from "../store/actions/ad";
 
 import { HomeNavigator } from "./home/Home";
 import { SearchNavigator } from "./search/Search";
@@ -39,6 +40,7 @@ export const IndexNavigator = () => {
                 color={Colors.primary}
                 onPress={() => {
                   dispatch(authActions.logout());
+                  dispatch(addActions.uncheck_add());
                 }}
               />
             </SafeAreaView>

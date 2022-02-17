@@ -1,5 +1,6 @@
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { Ionicons } from "@expo/vector-icons";
+import { Dimensions } from "react-native";
 
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import HeaderButton from "../../components/UI/HeaderButton";
@@ -28,24 +29,29 @@ import HomeAndPets, {
 const CategoriesStackNavigator = createMaterialTopTabNavigator();
 
 export const HomeCategoriesNavigator = () => {
+  const { width } = Dimensions.get("screen");
+
   return (
     <CategoriesStackNavigator.Navigator
       initialRouteName={"HomeWomenOverview"}
       screenOptions={{
         tabBarActiveTintColor: "black",
         tabBarScrollEnabled: true,
-        tabBarIndicatorStyle: {
-          backgroundColor: "white",
-          height: 3,
-          display: "none",
+        
+        tabBarIndicatorStyle: { 
+          backgroundColor: "black", 
+          width:50,
+          left: (100 - 50) / 1.3 
         },
-        indicatorStyle: { display: "none" },
+
         tabBarLabelStyle: {
           fontWeight: "400",
         },
+        tabBarItemStyle: { width: 130, height:45 },
 
+      
         tabBarContentContainerStyle: {
-          width: Platform.OS === "ios" ? "minContent" : undefined,
+          backgroundColor: "transparent"
         },
       }}
     >
@@ -94,16 +100,19 @@ export const screenOptions = (navData) => {
     // headerShown: false,
     headerTitle: "GLAMUR",
     title: "Home",
+    headerTitleAlign: 'center',
 
     tabBarIcon: () => (
       <Ionicons name={"home-outline"} size={23} color={Colors.primary} />
     ),
 
     headerLeft: () => (
-      <HeaderButtons HeaderButtonComponent={HeaderButton}>
+      <HeaderButtons HeaderButtonComponent={HeaderButton}  >
         <Item
+        color="red"
           title="Menu"
           iconName={"ios-menu"}
+          buttonStyle={{color:"black"}}
           onPress={() => {
             navData.navigation.toggleDrawer();
           }}
@@ -116,6 +125,7 @@ export const screenOptions = (navData) => {
         <Item
           title="Search"
           iconName={"ios-search"}
+          buttonStyle={{color:"black"}}
           onPress={() => {
             navData.navigation.navigate("Search");
             // console.log("search");

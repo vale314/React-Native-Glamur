@@ -13,6 +13,7 @@ export const screenOptions = {
   // headerBackTitleVisible: false,
   headerShown: false,
   headerTitle: "SignUp",
+  headerTitleAlign: 'center',
 };
 
 export default SignUp;

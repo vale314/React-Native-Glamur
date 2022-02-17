@@ -16,12 +16,14 @@ export const screenOptions = (navData) => {
     headerBackTitleVisible: false,
     // headerShown: false,
     headerTitle: "BusquedaOverview",
+    headerTitleAlign: 'center',
 
     headerLeft: () => (
       <HeaderButtons HeaderButtonComponent={HeaderButton}>
         <Item
           title="Menu"
           iconName={"ios-menu"}
+          buttonStyle={{color:"black"}}
           onPress={() => {
             navData.navigation.toggleDrawer();
           }}
@@ -31,7 +33,7 @@ export const screenOptions = (navData) => {
 
     headerRight: () => (
       <HeaderButtons HeaderButtonComponent={HeaderButton}>
-        <Item title="Limpiar" />
+        <Item title="Limpiar" buttonStyle={{color:"black"}} />
       </HeaderButtons>
     ),
   };
