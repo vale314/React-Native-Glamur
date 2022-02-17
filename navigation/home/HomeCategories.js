@@ -1,6 +1,5 @@
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { Ionicons } from "@expo/vector-icons";
-import { Dimensions } from "react-native";
 
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import HeaderButton from "../../components/UI/HeaderButton";
@@ -28,8 +27,9 @@ import HomeAndPets, {
 
 const CategoriesStackNavigator = createMaterialTopTabNavigator();
 
-export const HomeCategoriesNavigator = () => {
-  const { width } = Dimensions.get("screen");
+export const HomeCategoriesNavigator = ({navigation}) => {
+  
+  // console.log(navigation.getState())
 
   return (
     <CategoriesStackNavigator.Navigator
@@ -48,11 +48,11 @@ export const HomeCategoriesNavigator = () => {
           fontWeight: "400",
         },
         tabBarItemStyle: { width: 130, height:45 },
-
       
         tabBarContentContainerStyle: {
           backgroundColor: "transparent"
-        },
+        }
+
       }}
     >
       <CategoriesStackNavigator.Screen
@@ -102,14 +102,26 @@ export const screenOptions = (navData) => {
     title: "Home",
     headerTitleAlign: 'center',
 
-    tabBarIcon: () => (
-      <Ionicons name={"home-outline"} size={23} color={Colors.primary} />
-    ),
+    tabBarIcon: () => {
+      let index = navData.navigation.getState().index
+      var actual = navData.navigation.getState().routes[index].name;
+
+      actual = actual == "HomeOverview" ? true : false;
+      return(
+        
+        <Ionicons 
+          name={actual ? "home": "home-outline"} 
+          size={23} 
+          color={"black"} 
+          
+        />
+      )
+  },
 
     headerLeft: () => (
       <HeaderButtons HeaderButtonComponent={HeaderButton}  >
         <Item
-        color="red"
+          color="red"
           title="Menu"
           iconName={"ios-menu"}
           buttonStyle={{color:"black"}}

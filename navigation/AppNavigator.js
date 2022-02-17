@@ -10,9 +10,6 @@ const AppNavigator = () => {
   const isAuth = useSelector((state) => !!state.auth.token);
   const didTryAutoLogin = useSelector((state) => state.auth.didTryAutoLogin);
   const isViewAd = useSelector((state) => state.ad.ad_view);
-  
-  console.log("isAuth" + isAuth);
-  console.log("isViewAd" + isViewAd);
 
   return (
     <NavigationContainer>

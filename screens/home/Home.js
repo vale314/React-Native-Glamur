@@ -14,7 +14,10 @@ import NewsProducts from "../../components/home/NewsProducts";
 import GlamurCampaingsBanners from "../../components/home/GlamurCampaingsBanners";
 import RecommendProducts from "../../components/home/RecommendProducts";
 
-const Home = () => {
+const Home = (props) => {
+  
+  // console.log(props.navigation.getState())
+
   return (
     <View style={styles.view}>
       <ScrollView>
