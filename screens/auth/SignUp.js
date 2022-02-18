@@ -4,9 +4,9 @@ import {
   Text,
   StyleSheet,
   Dimensions,
-  SafeAreaView,
   TouchableHighlight,
   ScrollView,
+  ImageBackground,
 } from "react-native";
 import Card from "../../components/UI/Card";
 import Input from "../../components/UI/Input";
@@ -16,55 +16,62 @@ const { width, height } = Dimensions.get("screen");
 
 const SignUp = () => {
   return (
-    <View style={styles.viewSafe}>
-      <View style={styles.header}></View>
-      <View style={styles.viewText}>
-        <Text style={styles.textLogin}>Login</Text>
-        <Text style={styles.textInfo}>Un mundo diferente de la moda</Text>
-      </View>
+    <ImageBackground
+      source={{
+        uri: "https://i.imgur.com/hO4Es7I.jpg",
+      }}
+      style={styles.viewSafe}
+    >
+      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+        <View style={styles.header}></View>
+        <View style={styles.viewText}>
+          <Text style={styles.textLogin}>Login</Text>
+          <Text style={styles.textInfo}>Un mundo diferente de la moda</Text>
+        </View>
 
-      <View style={styles.viewCard}>
-        <Card style={styles.cardContainer}>
-          <Input
-            id="email"
-            label="E-Mail"
-            keyboardType="email-address"
-            required
-            email
-            autoCapitalize="none"
-            errorText="Please enter a valid email address."
-            // onInputChange={inputChangeHandler}
-            initialValue=""
-          />
-          <Input
-            id="email"
-            label="E-Mail"
-            keyboardType="email-address"
-            required
-            email
-            autoCapitalize="none"
-            errorText="Please enter a valid email address."
-            // onInputChange={inputChangeHandler}
-            initialValue=""
-          />
-        </Card>
-      </View>
+        <View style={styles.viewCard}>
+          <Card style={styles.cardContainer}>
+            <Input
+              id="email"
+              label="E-Mail"
+              keyboardType="email-address"
+              required
+              email
+              autoCapitalize="none"
+              errorText="Please enter a valid email address."
+              // onInputChange={inputChangeHandler}
+              initialValue=""
+            />
+            <Input
+              id="email"
+              label="E-Mail"
+              keyboardType="email-address"
+              required
+              email
+              autoCapitalize="none"
+              errorText="Please enter a valid email address."
+              // onInputChange={inputChangeHandler}
+              initialValue=""
+            />
+          </Card>
+        </View>
 
-      <View style={styles.viewTouch}>
-        <TouchableHighlight
-          style={styles.touchableLogin}
-          onPress={(e) => console.log(e)}
-          underlayColor="#fff"
-        >
-          <Text style={styles.titleLoginButton}>Login</Text>
-        </TouchableHighlight>
-      </View>
+        <View style={styles.viewTouch}>
+          <TouchableHighlight
+            style={styles.touchableLogin}
+            onPress={(e) => console.log(e)}
+            underlayColor="#fff"
+          >
+            <Text style={styles.titleLoginButton}>Login</Text>
+          </TouchableHighlight>
+        </View>
 
-      <View style={styles.footer}>
-        <Text style={styles.textInfoCuenta}>No tienes una cuenta?</Text>
-        <Text style={styles.textInfoLink}>Crea una</Text>
-      </View>
-    </View>
+        <View style={styles.footer}>
+          <Text style={styles.textInfoCuenta}>No tienes una cuenta?</Text>
+          <Text style={styles.textInfoLink}>Crea una</Text>
+        </View>
+      </ScrollView>
+    </ImageBackground>
   );
 };
 
@@ -76,13 +83,14 @@ export const screenOptions = {
 };
 
 const styles = StyleSheet.create({
-  header: {
-    // backgroundColor: "red",
-    flex: 0.7,
-  },
   viewSafe: {
     flex: 1,
     // backgroundColor: "orange",
+  },
+
+  header: {
+    // backgroundColor: "red",
+    flex: 0,
   },
 
   viewText: {
@@ -110,7 +118,10 @@ const styles = StyleSheet.create({
   viewCard: {
     // backgroundColor: "red",
 
-    flex: 3,
+    // flex: 1,
+    flex: 0,
+    marginTop: height * 0.03,
+    marginBottom: height * 0.03,
     flexDirection: "column",
 
     justifyContent: "center",
@@ -122,7 +133,7 @@ const styles = StyleSheet.create({
 
     width: width * 0.8,
     maxWidth: 400,
-    maxHeight: 400,
+
     padding: 20,
   },
 
@@ -169,6 +180,8 @@ const styles = StyleSheet.create({
 
     justifyContent: "center",
     alignItems: "flex-end",
+
+    marginBottom: height * 0.03,
   },
 
   textInfoCuenta: {

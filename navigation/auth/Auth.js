@@ -1,5 +1,8 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
+import AuthMain, {
+  screenOptions as screenOptionsAuthMain,
+} from "../../screens/auth/AuthMain";
 import Login, {
   screenOptions as screenOptionsLogin,
 } from "../../screens/auth/Login";
@@ -11,7 +14,12 @@ const AuthStackNavigator = createNativeStackNavigator();
 
 export const AuthNavigator = () => {
   return (
-    <AuthStackNavigator.Navigator>
+    <AuthStackNavigator.Navigator defaultScreenOptions={"AuthMain"}>
+      <AuthStackNavigator.Screen
+        name="AuthMain"
+        component={AuthMain}
+        options={screenOptionsAuthMain}
+      />
       <AuthStackNavigator.Screen
         name="Login"
         component={Login}
