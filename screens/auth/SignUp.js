@@ -6,15 +6,18 @@ import {
   Dimensions,
   SafeAreaView,
   TouchableHighlight,
+  ScrollView,
 } from "react-native";
 import Card from "../../components/UI/Card";
 import Input from "../../components/UI/Input";
+import Colors from "../../constants/Colors";
 
 const { width, height } = Dimensions.get("screen");
 
 const SignUp = () => {
   return (
-    <SafeAreaView style={styles.viewSafe}>
+    <View style={styles.viewSafe}>
+      <View style={styles.header}></View>
       <View style={styles.viewText}>
         <Text style={styles.textLogin}>Login</Text>
         <Text style={styles.textInfo}>Un mundo diferente de la moda</Text>
@@ -22,28 +25,6 @@ const SignUp = () => {
 
       <View style={styles.viewCard}>
         <Card style={styles.cardContainer}>
-          <Input
-            id="email"
-            label="E-Mail"
-            keyboardType="email-address"
-            required
-            email
-            autoCapitalize="none"
-            errorText="Please enter a valid email address."
-            // onInputChange={inputChangeHandler}
-            initialValue=""
-          />
-          <Input
-            id="email"
-            label="E-Mail"
-            keyboardType="email-address"
-            required
-            email
-            autoCapitalize="none"
-            errorText="Please enter a valid email address."
-            // onInputChange={inputChangeHandler}
-            initialValue=""
-          />
           <Input
             id="email"
             label="E-Mail"
@@ -83,7 +64,7 @@ const SignUp = () => {
         <Text style={styles.textInfoCuenta}>No tienes una cuenta?</Text>
         <Text style={styles.textInfoLink}>Crea una</Text>
       </View>
-    </SafeAreaView>
+    </View>
   );
 };
 
@@ -95,13 +76,17 @@ export const screenOptions = {
 };
 
 const styles = StyleSheet.create({
+  header: {
+    // backgroundColor: "red",
+    flex: 0.7,
+  },
   viewSafe: {
     flex: 1,
-    backgroundColor: "orange",
+    // backgroundColor: "orange",
   },
 
   viewText: {
-    backgroundColor: "white",
+    // backgroundColor: "white",
     flex: 1,
 
     flexDirection: "column",
@@ -112,65 +97,92 @@ const styles = StyleSheet.create({
   },
 
   textLogin: {
-    backgroundColor: "blue",
+    fontFamily: "BebasNeue-Regular",
+    fontSize: width * 0.11,
   },
 
   textInfo: {
-    backgroundColor: "blue",
+    fontFamily: "BebasNeue-Regular",
+    fontSize: width * 0.05,
+    opacity: 0.5,
   },
 
   viewCard: {
-    flexDirection: "column",
+    // backgroundColor: "red",
+
     flex: 3,
+    flexDirection: "column",
 
     justifyContent: "center",
-    backgroundColor: "red",
     alignItems: "center",
   },
 
   cardContainer: {
+    // backgroundColor: "green",
+
     width: width * 0.8,
     maxWidth: 400,
     maxHeight: 400,
     padding: 20,
-    backgroundColor: "green",
   },
 
   viewTouch: {
-    backgroundColor: "yellow",
+    // backgroundColor: "yellow",
 
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "flex-end",
+
+    // marginTop: -50,
   },
 
   touchableLogin: {
-    backgroundColor: "white",
-
     // marginTop: height * 0.05,
     marginRight: width * 0.11,
 
+    borderRadius: 85,
+    shadowRadius: 8,
+
+    backgroundColor: "#FCB045",
+
+    paddingBottom: 10,
+    paddingTop: 10,
+
     minWidth: 100,
-    width: 120,
+    width: 140,
   },
 
   titleLoginButton: {
-    backgroundColor: "blue",
+    fontFamily: "BebasNeue-Regular",
+    fontSize: width * 0.05,
+
+    elevation: 5,
     textAlign: "center",
+    color: "white",
   },
 
   footer: {
-    backgroundColor: "green",
-    flex: 2,
+    // backgroundColor: "green",
+
+    flex: 1,
     flexDirection: "row",
 
     justifyContent: "center",
     alignItems: "flex-end",
   },
 
-  textInfoCuenta: {},
+  textInfoCuenta: {
+    fontFamily: "BebasNeue-Regular",
+
+    fontSize: width * 0.05,
+    opacity: 0.5,
+  },
 
   textInfoLink: {
+    fontFamily: "BebasNeue-Regular",
+    fontSize: width * 0.05,
+    color: "#D29352",
+
     paddingLeft: 5,
   },
 });
