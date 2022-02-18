@@ -14,7 +14,7 @@ import Colors from "../../constants/Colors";
 
 const { width, height } = Dimensions.get("screen");
 
-const SignUp = () => {
+const SignUp = ({ navigation }) => {
   return (
     <ImageBackground
       source={{
@@ -68,7 +68,14 @@ const SignUp = () => {
 
         <View style={styles.footer}>
           <Text style={styles.textInfoCuenta}>No tienes una cuenta?</Text>
-          <Text style={styles.textInfoLink}>Crea una</Text>
+          <TouchableHighlight
+            onPress={() => {
+              navigation.navigate("SignUp");
+            }}
+            underlayColor="#fff"
+          >
+            <Text style={styles.textInfoLink}>Crea una</Text>
+          </TouchableHighlight>
         </View>
       </ScrollView>
     </ImageBackground>

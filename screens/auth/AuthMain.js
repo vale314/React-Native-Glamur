@@ -5,20 +5,26 @@ import {
   StyleSheet,
   Dimensions,
   TouchableHighlight,
-  ImageBackground,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
+import { Video } from "expo-av";
 
 const { width, height } = Dimensions.get("screen");
 
-const AuthMain = () => {
+const AuthMain = ({ navigation }) => {
   return (
-    <ImageBackground
-      source={{
-        uri: "https://i.imgur.com/hO4Es7I.jpg",
-      }}
-      style={styles.viewSafe}
-    >
+    <View style={styles.viewSafe}>
+      <Video
+        style={styles.backgroundVideo}
+        source={{
+          uri: "https://valentinalejandror6.sg-host.com/video01.mp4",
+        }}
+        shouldPlay
+        rate={1.0}
+        isMuted={true}
+        resizeMode="cover"
+        isLooping
+      />
       <LinearGradient
         colors={["black", "transparent"]}
         style={styles.footer}
@@ -36,22 +42,26 @@ const AuthMain = () => {
         <View style={styles.footerView}>
           <TouchableHighlight
             style={styles.touchableSignup}
-            onPress={(e) => console.log(e)}
+            onPress={() => {
+              navigation.navigate("SignUp");
+            }}
             underlayColor="#fff"
           >
-            <Text style={styles.titleLoginButtonSignup}>Login</Text>
+            <Text style={styles.titleLoginButtonSignup}>Registro</Text>
           </TouchableHighlight>
 
           <TouchableHighlight
             style={styles.touchableLogin}
-            onPress={(e) => console.log(e)}
+            onPress={() => {
+              navigation.navigate("Login");
+            }}
             underlayColor="#fff"
           >
-            <Text style={styles.titleLoginButtonLogin}>Login</Text>
+            <Text style={styles.titleLoginButtonLogin}>Ingresa</Text>
           </TouchableHighlight>
         </View>
       </LinearGradient>
-    </ImageBackground>
+    </View>
   );
 };
 
@@ -149,6 +159,16 @@ const styles = StyleSheet.create({
     color: "white",
     marginTop: 4,
     marginBottom: 30,
+  },
+
+  backgroundVideo: {
+    height: height,
+    position: "absolute",
+    top: 0,
+    left: 0,
+    alignItems: "stretch",
+    bottom: 0,
+    right: 0,
   },
 });
 
