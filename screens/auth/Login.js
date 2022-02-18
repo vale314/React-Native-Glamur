@@ -4,10 +4,12 @@ import {
   View,
   KeyboardAvoidingView,
   StyleSheet,
-  Button,
-  ActivityIndicator,
   Alert,
   Text,
+  Dimensions,
+  TouchableHighlight,
+  ImageBackground,
+  ActivityIndicator,
 } from "react-native";
 import { useDispatch } from "react-redux";
 
@@ -16,6 +18,8 @@ import Input from "../../components/UI/Input";
 import Colors from "../../constants/Colors";
 
 import * as authActions from "../../store/actions/auth";
+
+const { width, height } = Dimensions.get("screen");
 
 const FORM_INPUT_UPDATE = "FORM_INPUT_UPDATE";
 
@@ -54,7 +58,9 @@ const initialStateFormLogin = {
   formIsValid: false,
 };
 
-const Login = (props, { navigation }) => {
+const Login = (props) => {
+  const { navigation } = props;
+
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState();
 
@@ -84,16 +90,16 @@ const Login = (props, { navigation }) => {
   }, [error]);
 
   const authHandler = async () => {
-    action = authActions.login(
+    var action = authActions.login(
       formState.inputValues.email,
       formState.inputValues.password
     );
 
     setError(null);
     setIsLoading(true);
+
     try {
       await dispatch(action);
-      // props.navigation.navigate('Shop');
     } catch (err) {
       setError(err.message);
       setIsLoading(false);
@@ -103,58 +109,80 @@ const Login = (props, { navigation }) => {
   return (
     <KeyboardAvoidingView
       behavior="padding"
-      keyboardVerticalOffset={50}
-      style={styles.screen}
+      keyboardVerticalOffset={0}
+      style={{ flex: 1 }}
     >
-      <View style={styles.gradient}>
-        <Card style={styles.authContainer}>
-          <ScrollView>
-            <Input
-              id="email"
-              label="E-Mail"
-              keyboardType="email-address"
-              required
-              email
-              autoCapitalize="none"
-              errorText="Please enter a valid email address."
-              onInputChange={inputChangeHandler}
-              initialValue=""
-            />
-            <Input
-              id="password"
-              label="Password"
-              keyboardType="default"
-              secureTextEntry
-              required
-              minLength={5}
-              autoCapitalize="none"
-              errorText="Please enter a valid password."
-              onInputChange={inputChangeHandler}
-              initialValue=""
-            />
-            <View style={styles.buttonContainer}>
-              {isLoading ? (
-                <ActivityIndicator size="small" color={Colors.primary} />
-              ) : (
-                <Button
-                  title={"Login"}
-                  color={Colors.primary}
-                  onPress={authHandler}
-                />
-              )}
-            </View>
-            <View style={styles.buttonContainer}>
-              <Button
-                title={"Sign Up"}
-                color={Colors.accent}
-                onPress={() => {
-                  props.navigation.navigate("SignUp");
-                }}
+      <ImageBackground
+        source={{
+          uri: "https://i.imgur.com/hO4Es7I.jpg",
+        }}
+        style={styles.viewSafe}
+      >
+        <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+          <View style={styles.header}></View>
+          <View style={styles.viewText}>
+            <Text style={styles.textLogin}>Login</Text>
+            <Text style={styles.textInfo}>Un mundo diferente de la moda</Text>
+          </View>
+
+          <View style={styles.viewCard}>
+            <Card style={styles.cardContainer}>
+              <Input
+                id="email"
+                label="E-Mail"
+                keyboardType="email-address"
+                required
+                email
+                autoCapitalize="none"
+                errorText="Please enter a valid email address."
+                onInputChange={inputChangeHandler}
+                initialValue=""
               />
-            </View>
-          </ScrollView>
-        </Card>
-      </View>
+
+              <Input
+                id="password"
+                label="Password"
+                keyboardType="default"
+                secureTextEntry
+                required
+                minLength={5}
+                autoCapitalize="none"
+                errorText="Please enter a valid password."
+                onInputChange={inputChangeHandler}
+                initialValue=""
+              />
+            </Card>
+          </View>
+
+          <View style={styles.viewTouch}>
+            <TouchableHighlight
+              style={styles.touchableLogin}
+              onPress={authHandler}
+              underlayColor="#fff"
+            >
+              <Text style={styles.titleLoginButton}>
+                {isLoading ? (
+                  <ActivityIndicator size="small" color={Colors.primary} />
+                ) : (
+                  "Login"
+                )}
+              </Text>
+            </TouchableHighlight>
+          </View>
+
+          <View style={styles.footer}>
+            <Text style={styles.textInfoCuenta}>No tienes una cuenta?</Text>
+            <TouchableHighlight
+              onPress={() => {
+                navigation.navigate("SignUp");
+              }}
+              underlayColor="#fff"
+            >
+              <Text style={styles.textInfoLink}>Crea una</Text>
+            </TouchableHighlight>
+          </View>
+        </ScrollView>
+      </ImageBackground>
     </KeyboardAvoidingView>
   );
 };
@@ -166,22 +194,120 @@ export const screenOptions = {
 };
 
 const styles = StyleSheet.create({
-  screen: {
+  viewSafe: {
     flex: 1,
+    // backgroundColor: "orange",
   },
-  gradient: {
+
+  header: {
+    // backgroundColor: "red",
+    flex: 0,
+  },
+
+  viewText: {
+    // backgroundColor: "white",
     flex: 1,
+
+    flexDirection: "column",
+    alignItems: "stretch",
+    justifyContent: "flex-end",
+
+    paddingLeft: width * 0.1,
+  },
+
+  textLogin: {
+    fontFamily: "BebasNeue-Regular",
+    fontSize: width * 0.11,
+  },
+
+  textInfo: {
+    fontFamily: "BebasNeue-Regular",
+    fontSize: width * 0.05,
+    opacity: 0.5,
+  },
+
+  viewCard: {
+    // backgroundColor: "red",
+
+    // flex: 1,
+    flex: 0,
+    marginTop: height * 0.03,
+    marginBottom: height * 0.03,
+    flexDirection: "column",
+
     justifyContent: "center",
     alignItems: "center",
   },
-  authContainer: {
-    width: "80%",
+
+  cardContainer: {
+    // backgroundColor: "green",
+
+    width: width * 0.8,
     maxWidth: 400,
-    maxHeight: 400,
+
     padding: 20,
   },
-  buttonContainer: {
-    marginTop: 10,
+
+  viewTouch: {
+    // backgroundColor: "yellow",
+
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "flex-end",
+
+    // marginTop: -50,
+  },
+
+  touchableLogin: {
+    // marginTop: height * 0.05,
+    marginRight: width * 0.11,
+
+    borderRadius: 85,
+    shadowRadius: 8,
+
+    backgroundColor: "#FCB045",
+
+    paddingBottom: 10,
+    paddingTop: 10,
+
+    minWidth: 100,
+    width: 140,
+  },
+
+  titleLoginButton: {
+    fontFamily: "BebasNeue-Regular",
+    fontSize: width * 0.05,
+
+    elevation: 5,
+    textAlign: "center",
+    color: "white",
+  },
+
+  footer: {
+    // backgroundColor: "green",
+
+    flex: 1,
+    flexDirection: "row",
+
+    justifyContent: "center",
+    alignItems: "flex-end",
+
+    marginBottom: height * 0.03,
+  },
+
+  textInfoCuenta: {
+    fontFamily: "BebasNeue-Regular",
+
+    fontSize: width * 0.05,
+    opacity: 0.5,
+  },
+
+  textInfoLink: {
+    fontFamily: "BebasNeue-Regular",
+    fontSize: width * 0.05,
+    color: "#D29352",
+
+    paddingLeft: 5,
   },
 });
 

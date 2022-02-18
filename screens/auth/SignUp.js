@@ -1,84 +1,216 @@
-import React from "react";
+import React, { useState, useEffect, useReducer, useCallback } from "react";
+
 import {
+  ScrollView,
   View,
-  Text,
+  KeyboardAvoidingView,
   StyleSheet,
+  Alert,
+  Text,
   Dimensions,
   TouchableHighlight,
-  ScrollView,
   ImageBackground,
+  ActivityIndicator,
 } from "react-native";
+
+import { useDispatch } from "react-redux";
+
 import Card from "../../components/UI/Card";
 import Input from "../../components/UI/Input";
 import Colors from "../../constants/Colors";
 
+import * as authActions from "../../store/actions/auth";
+
 const { width, height } = Dimensions.get("screen");
 
-const SignUp = ({ navigation }) => {
+const FORM_INPUT_UPDATE = "FORM_INPUT_UPDATE";
+
+const formReducer = (state, action) => {
+  if (action.type === FORM_INPUT_UPDATE) {
+    const updatedValues = {
+      ...state.inputValues,
+      [action.input]: action.value,
+    };
+    const updatedValidities = {
+      ...state.inputValidities,
+      [action.input]: action.isValid,
+    };
+    let updatedFormIsValid = true;
+    for (const key in updatedValidities) {
+      updatedFormIsValid = updatedFormIsValid && updatedValidities[key];
+    }
+    return {
+      formIsValid: updatedFormIsValid,
+      inputValidities: updatedValidities,
+      inputValues: updatedValues,
+    };
+  }
+  return state;
+};
+
+const initialStateFormLogin = {
+  inputValues: {
+    email: "",
+    password: "",
+    name: "",
+    last_name: "",
+  },
+  inputValidities: {
+    email: false,
+    password: false,
+    name: false,
+    last_name: false,
+  },
+  formIsValid: false,
+};
+
+const SignUp = (props) => {
+  const { navigation } = props;
+
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState();
+
+  const dispatch = useDispatch();
+
+  const [formState, dispatchFormState] = useReducer(
+    formReducer,
+    initialStateFormLogin
+  );
+
+  const inputChangeHandler = useCallback(
+    (inputIdentifier, inputValue, inputValidity) => {
+      dispatchFormState({
+        type: FORM_INPUT_UPDATE,
+        value: inputValue,
+        isValid: inputValidity,
+        input: inputIdentifier,
+      });
+    },
+    [dispatchFormState]
+  );
+
+  useEffect(() => {
+    if (error) {
+      Alert.alert("An Error Occurred!", error, [{ text: "Okay" }]);
+    }
+  }, [error]);
+
+  const authHandler = async () => {
+    var action = authActions.login(
+      formState.inputValues.email,
+      formState.inputValues.password
+    );
+
+    setError(null);
+    setIsLoading(true);
+
+    try {
+      await dispatch(action);
+    } catch (err) {
+      setError(err.message);
+      setIsLoading(false);
+    }
+  };
+
   return (
-    <ImageBackground
-      source={{
-        uri: "https://i.imgur.com/hO4Es7I.jpg",
-      }}
-      style={styles.viewSafe}
+    <KeyboardAvoidingView
+      behavior="padding"
+      keyboardVerticalOffset={0}
+      style={{ flex: 1 }}
     >
-      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-        <View style={styles.header}></View>
-        <View style={styles.viewText}>
-          <Text style={styles.textLogin}>Login</Text>
-          <Text style={styles.textInfo}>Un mundo diferente de la moda</Text>
-        </View>
+      <ImageBackground
+        source={{
+          uri: "https://i.imgur.com/hO4Es7I.jpg",
+        }}
+        style={styles.viewSafe}
+      >
+        <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+          <View style={styles.header}></View>
+          <View style={styles.viewText}>
+            <Text style={styles.textLogin}>Crear Cuenta</Text>
+            <Text style={styles.textInfo}>Un mundo diferente de la moda</Text>
+          </View>
 
-        <View style={styles.viewCard}>
-          <Card style={styles.cardContainer}>
-            <Input
-              id="email"
-              label="E-Mail"
-              keyboardType="email-address"
-              required
-              email
-              autoCapitalize="none"
-              errorText="Please enter a valid email address."
-              // onInputChange={inputChangeHandler}
-              initialValue=""
-            />
-            <Input
-              id="email"
-              label="E-Mail"
-              keyboardType="email-address"
-              required
-              email
-              autoCapitalize="none"
-              errorText="Please enter a valid email address."
-              // onInputChange={inputChangeHandler}
-              initialValue=""
-            />
-          </Card>
-        </View>
+          <View style={styles.viewCard}>
+            <Card style={styles.cardContainer}>
+              <Input
+                id="name"
+                label="Nombre"
+                keyboardType="default"
+                required
+                minLength={5}
+                autoCapitalize="words"
+                errorText="Ingresa un nombre valido"
+                onInputChange={inputChangeHandler}
+                initialValue=""
+              />
+              <Input
+                id="last_name"
+                label="Apellidos"
+                keyboardType="default"
+                required
+                minLength={5}
+                autoCapitalize="words"
+                errorText="Ingresa un apellido valido"
+                onInputChange={inputChangeHandler}
+                initialValue=""
+              />
+              <Input
+                id="email"
+                label="E-Mail"
+                keyboardType="email-address"
+                required
+                email
+                autoCapitalize="none"
+                errorText="Please enter a valid email address."
+                onInputChange={inputChangeHandler}
+                initialValue=""
+              />
+              <Input
+                id="password"
+                label="Password"
+                keyboardType="default"
+                secureTextEntry
+                required
+                minLength={5}
+                autoCapitalize="none"
+                errorText="Please enter a valid password."
+                onInputChange={inputChangeHandler}
+                initialValue=""
+              />
+            </Card>
+          </View>
 
-        <View style={styles.viewTouch}>
-          <TouchableHighlight
-            style={styles.touchableLogin}
-            onPress={(e) => console.log(e)}
-            underlayColor="#fff"
-          >
-            <Text style={styles.titleLoginButton}>Login</Text>
-          </TouchableHighlight>
-        </View>
+          <View style={styles.viewTouch}>
+            <TouchableHighlight
+              style={styles.touchableLogin}
+              onPress={authHandler}
+              underlayColor="#fff"
+            >
+              <Text style={styles.titleLoginButton}>
+                {isLoading ? (
+                  <ActivityIndicator size="small" color={Colors.primary} />
+                ) : (
+                  "Crear cuenta"
+                )}
+              </Text>
+            </TouchableHighlight>
+          </View>
 
-        <View style={styles.footer}>
-          <Text style={styles.textInfoCuenta}>No tienes una cuenta?</Text>
-          <TouchableHighlight
-            onPress={() => {
-              navigation.navigate("SignUp");
-            }}
-            underlayColor="#fff"
-          >
-            <Text style={styles.textInfoLink}>Crea una</Text>
-          </TouchableHighlight>
-        </View>
-      </ScrollView>
-    </ImageBackground>
+          <View style={styles.footer}>
+            <Text style={styles.textInfoCuenta}>Ya tienes cuenta?</Text>
+            <TouchableHighlight
+              onPress={() => {
+                navigation.navigate("Login");
+              }}
+              underlayColor="#fff"
+            >
+              <Text style={styles.textInfoLink}>Ingresa</Text>
+            </TouchableHighlight>
+          </View>
+        </ScrollView>
+      </ImageBackground>
+    </KeyboardAvoidingView>
   );
 };
 

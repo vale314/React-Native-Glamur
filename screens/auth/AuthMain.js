@@ -12,12 +12,13 @@ import { Video } from "expo-av";
 const { width, height } = Dimensions.get("screen");
 
 const AuthMain = ({ navigation }) => {
+  // https://valentinalejandror6.sg-host.com/video01.mp4
   return (
     <View style={styles.viewSafe}>
       <Video
         style={styles.backgroundVideo}
         source={{
-          uri: "https://valentinalejandror6.sg-host.com/video01.mp4",
+          uri: "https://valentinalejandror6.sg-host.com/glamour02b.mp4",
         }}
         shouldPlay
         rate={1.0}
