@@ -3,22 +3,24 @@ import { View, TouchableHighlight, Text } from "react-native";
 
 import ImageBanner from "./ImageBanner";
 
-const BannerImgText = ({
-  width,
-  height,
-  srcImage,
-  text,
-  bannerOffers,
-  titleSubCategoria,
-  resizeMode,
-  onPress,
-  id,
-}) => {
+const BannerImgText = (props) => {
+  const {
+    width,
+    height,
+    srcImage,
+    text,
+    bannerOffers,
+    titleSubCategoria,
+    resizeMode,
+    onPress,
+    id,
+    underlayColor,
+  } = props;
   return (
     <TouchableHighlight
       style={bannerOffers}
       onPress={(e) => onPress(e, id)}
-      underlayColor="#fff"
+      underlayColor={underlayColor ? underlayColor : "#fff"}
     >
       <View>
         <Text style={titleSubCategoria}>{text}</Text>

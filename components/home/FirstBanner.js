@@ -10,7 +10,6 @@ const FirstBanner = (props) => {
 
   const onPress = (e) => {
     // console.log(props);
-    navigation.navigate("ProductNavigator");
   };
 
   return (

@@ -1,11 +1,8 @@
 import React from "react";
 import { FlatList, Dimensions } from "react-native";
 import BannerImgText from "../UI/BannerImgText";
-import CardImg from "../UI/CardImg";
 
-import ImageBanner from "../UI/ImageBanner";
-
-const data = [
+const imagesArray = [
   {
     title: "",
     img: "https://i.imgur.com/Quzh9te.png",
@@ -54,12 +51,14 @@ const Home = (props) => {
   const { navigation } = props;
 
   const onPress = (e, id) => {
-    navigation.navigate("ProductNavigator", { productId: id });
+    navigation.navigate("ProductNavigator", {
+      productId: id,
+    });
   };
 
   return (
     <FlatList
-      data={data}
+      data={imagesArray}
       keyExtractor={(_, i) => {
         i.toString();
       }}
