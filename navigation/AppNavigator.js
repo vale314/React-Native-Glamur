@@ -5,6 +5,7 @@ import { IndexNavigator } from "./ShopNavigator";
 import { AuthNavigator } from "./auth/Auth";
 import StartupScreen from "../screens/StartupScreen";
 import { AddNavigator } from "./addScreen/AddScreen";
+import { MainNavigator } from "./MainNavigator";
 
 const AppNavigator = () => {
   const isAuth = useSelector((state) => !!state.auth.token);
@@ -14,7 +15,8 @@ const AppNavigator = () => {
   return (
     <NavigationContainer>
       {isAuth && !isViewAd && <AddNavigator />}
-      {isAuth && isViewAd && <IndexNavigator />}
+      {/* {isAuth && isViewAd && <IndexNavigator />} */}
+      {isAuth && isViewAd && <MainNavigator />}
       {!isAuth && didTryAutoLogin && <AuthNavigator />}
       {!isAuth && !didTryAutoLogin && <StartupScreen />}
     </NavigationContainer>

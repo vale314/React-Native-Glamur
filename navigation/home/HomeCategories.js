@@ -4,8 +4,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import HeaderButton from "../../components/UI/HeaderButton";
 
-import Colors from "../../constants/Colors";
-
 import Women, {
   screenOptions as screenOptionsWomen,
 } from "../../screens/home/categoriesMain/Women";
@@ -27,8 +25,7 @@ import HomeAndPets, {
 
 const CategoriesStackNavigator = createMaterialTopTabNavigator();
 
-export const HomeCategoriesNavigator = ({navigation}) => {
-  
+export const HomeCategoriesNavigator = ({ navigation }) => {
   // console.log(navigation.getState())
 
   return (
@@ -37,22 +34,21 @@ export const HomeCategoriesNavigator = ({navigation}) => {
       screenOptions={{
         tabBarActiveTintColor: "black",
         tabBarScrollEnabled: true,
-        
-        tabBarIndicatorStyle: { 
-          backgroundColor: "black", 
-          width:50,
-          left: (100 - 50) / 1.3 
+
+        tabBarIndicatorStyle: {
+          backgroundColor: "black",
+          width: 50,
+          left: (100 - 50) / 1.3,
         },
 
         tabBarLabelStyle: {
           fontWeight: "400",
         },
-        tabBarItemStyle: { width: 130, height:45 },
-      
-        tabBarContentContainerStyle: {
-          backgroundColor: "transparent"
-        }
+        tabBarItemStyle: { width: 130, height: 45 },
 
+        tabBarContentContainerStyle: {
+          backgroundColor: "transparent",
+        },
       }}
     >
       <CategoriesStackNavigator.Screen
@@ -100,31 +96,29 @@ export const screenOptions = (navData) => {
     // headerShown: false,
     headerTitle: "GLAMUR",
     title: "Home",
-    headerTitleAlign: 'center',
+    headerTitleAlign: "center",
 
     tabBarIcon: () => {
-      let index = navData.navigation.getState().index
+      let index = navData.navigation.getState().index;
       var actual = navData.navigation.getState().routes[index].name;
 
       actual = actual == "HomeOverview" ? true : false;
-      return(
-        
-        <Ionicons 
-          name={actual ? "home": "home-outline"} 
-          size={23} 
-          color={"black"} 
-          
+      return (
+        <Ionicons
+          name={actual ? "home" : "home-outline"}
+          size={23}
+          color={"black"}
         />
-      )
-  },
+      );
+    },
 
     headerLeft: () => (
-      <HeaderButtons HeaderButtonComponent={HeaderButton}  >
+      <HeaderButtons HeaderButtonComponent={HeaderButton}>
         <Item
           color="red"
           title="Menu"
           iconName={"ios-menu"}
-          buttonStyle={{color:"black"}}
+          buttonStyle={{ color: "black" }}
           onPress={() => {
             navData.navigation.toggleDrawer();
           }}
@@ -137,7 +131,7 @@ export const screenOptions = (navData) => {
         <Item
           title="Search"
           iconName={"ios-search"}
-          buttonStyle={{color:"black"}}
+          buttonStyle={{ color: "black" }}
           onPress={() => {
             navData.navigation.navigate("Search");
             // console.log("search");

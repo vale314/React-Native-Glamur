@@ -12,11 +12,12 @@ const BannerImgText = ({
   titleSubCategoria,
   resizeMode,
   onPress,
+  id,
 }) => {
   return (
     <TouchableHighlight
       style={bannerOffers}
-      onPress={onPress}
+      onPress={(e) => onPress(e, id)}
       underlayColor="#fff"
     >
       <View>

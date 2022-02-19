@@ -5,9 +5,12 @@ import BannerImgText from "../UI/BannerImgText";
 
 const { width } = Dimensions.get("screen");
 
-const FirstBanner = () => {
+const FirstBanner = (props) => {
+  const { navigation } = props;
+
   const onPress = (e) => {
-    // console.log(e);
+    // console.log(props);
+    navigation.navigate("ProductNavigator");
   };
 
   return (

@@ -20,17 +20,14 @@ import HomeCategories, {
 const HomeStackNavigator = createBottomTabNavigator();
 
 export const HomeNavigator = () => {
-  
   return (
-    <HomeStackNavigator.Navigator 
-        initialRouteName={"HomeOverview"} 
-
-        screenOptions={{
-          tabBarActiveTintColor: 'black',
-          tabBarInactiveTintColor: 'black',
-        }}
-
-      >
+    <HomeStackNavigator.Navigator
+      initialRouteName={"HomeOverview"}
+      screenOptions={{
+        tabBarActiveTintColor: "black",
+        tabBarInactiveTintColor: "black",
+      }}
+    >
       <HomeStackNavigator.Screen
         name="StoresOverview"
         component={Stores}

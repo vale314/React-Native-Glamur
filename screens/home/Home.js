@@ -15,36 +15,37 @@ import GlamurCampaingsBanners from "../../components/home/GlamurCampaingsBanners
 import RecommendProducts from "../../components/home/RecommendProducts";
 
 const Home = (props) => {
-  
-  // console.log(props.navigation.getState())
-
   return (
-    <View style={styles.view} showsVerticalScrollIndicator={false} nestedScrollEnabled={true}>
+    <View
+      style={styles.view}
+      showsVerticalScrollIndicator={false}
+      nestedScrollEnabled={true}
+    >
       <ScrollView>
         <SafeAreaView contentContainerStyle={styles.container}>
-          <ImagesCarouselMain />
+          <ImagesCarouselMain {...props} />
 
-          <FirstBanner />
+          <FirstBanner {...props} />
 
-          <SubcategoriesHome />
+          <SubcategoriesHome {...props} />
 
-          <SecondBanner />
+          <SecondBanner {...props} />
 
-          <FlashListProductsHome />
+          <FlashListProductsHome {...props} />
 
-          <TwoCardsHome />
+          <TwoCardsHome {...props} />
 
-          <BrandHeader />
+          <BrandHeader {...props} />
 
-          <BrandFlexList />
+          <BrandFlexList {...props} />
 
-          <ThirdBanner />
+          <ThirdBanner {...props} />
 
-          <NewsProducts />
+          <NewsProducts {...props} />
 
-          <GlamurCampaingsBanners />
+          <GlamurCampaingsBanners {...props} />
 
-          <RecommendProducts />
+          <RecommendProducts {...props} />
         </SafeAreaView>
       </ScrollView>
     </View>

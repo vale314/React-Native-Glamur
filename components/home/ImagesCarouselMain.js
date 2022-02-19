@@ -1,5 +1,6 @@
 import React from "react";
 import { FlatList, Dimensions } from "react-native";
+import BannerImgText from "../UI/BannerImgText";
 import CardImg from "../UI/CardImg";
 
 import ImageBanner from "../UI/ImageBanner";
@@ -49,8 +50,12 @@ const data = [
 
 const { width } = Dimensions.get("screen");
 
-const Home = () => {
-  const onPress = (e) => {};
+const Home = (props) => {
+  const { navigation } = props;
+
+  const onPress = (e, id) => {
+    navigation.navigate("ProductNavigator", { productId: id });
+  };
 
   return (
     <FlatList
@@ -62,7 +67,7 @@ const Home = () => {
       pagingEnabled
       showsHorizontalScrollIndicator={false}
       renderItem={({ item }) => (
-        <ImageBanner
+        <BannerImgText
           srcImage={item.img}
           width={width}
           height={width * 0.9}
