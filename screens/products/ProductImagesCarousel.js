@@ -58,7 +58,7 @@ const ProductImagesCarosules = (props) => {
       <View style={styles.viewText}>
         <Text style={styles.text}>
           {" "}
-          {imgIndex} / {params.imgArray.length}
+          {imgIndex + 1} / {params.imgArray.length}
         </Text>
       </View>
     </View>

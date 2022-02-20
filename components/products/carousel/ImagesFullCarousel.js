@@ -2,7 +2,7 @@ import React, { useRef, useState } from "react";
 import { FlatList, Dimensions } from "react-native";
 import BannerImgText from "../../UI/BannerImgText";
 
-const { width } = Dimensions.get("screen");
+const { width, height } = Dimensions.get("screen");
 
 const ImagesFullCarousel = (props) => {
   const { imgArray, imgId, sentIndex } = props;
@@ -40,6 +40,7 @@ const ImagesFullCarousel = (props) => {
           srcImage={item}
           width={width}
           height={width * 1.33}
+          // height={height * 0.61}
           resizeMode={"cover"}
           id={index}
           onPress={() => {}}

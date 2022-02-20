@@ -4,21 +4,17 @@ import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import HeaderButton from "../../components/UI/HeaderButton";
 
 import ImagesCarouselProducts from "../../components/products/ImagesCarousel";
+import Title from "../../components/products/Title";
 
 const data = {
   title: "",
   img: "https://i.imgur.com/Quzh9te.png",
   imgArray: [
-    "https://i.imgur.com/Figa93l.jpg",
-    "https://i.imgur.com/BiRttSD.png",
-    "https://i.imgur.com/sbSDXJP.png",
-    "https://i.imgur.com/oTKMLWO.png",
-    "https://i.imgur.com/TSur9xm.png",
-    "https://i.imgur.com/FCeIufY.png",
-    "https://i.imgur.com/i4ookYe.png",
-    "https://i.imgur.com/ZEthunu.png",
-    "https://i.imgur.com/OGTswXR.png",
-    "https://i.imgur.com/YoL2QCc.png",
+    "https://i.imgur.com/1h0zvIR.jpg",
+    "https://i.imgur.com/5y4ZTQo.jpg",
+    "https://i.imgur.com/mdISzri.jpg",
+    "https://i.imgur.com/xvMffB2.jpg",
+    "https://i.imgur.com/QmtoAWp.jpg",
   ],
 };
 
@@ -41,6 +37,7 @@ const Product = (props) => {
       <View style={styles.viewImagesCarouselProducts}>
         <ImagesCarouselProducts imgArray={data.imgArray} {...props} />
       </View>
+      <Title title={"Glammur self tie backless frill cami dress"} />
     </View>
   );
 };
