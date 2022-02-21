@@ -1,14 +1,22 @@
-import React, { useEffect } from "react";
-import { View, Text, StyleSheet } from "react-native";
+import React, { useEffect, useState } from "react";
+import { View, Text, StyleSheet, Dimensions, ScrollView } from "react-native";
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import HeaderButton from "../../components/UI/HeaderButton";
 
 import ImagesCarouselProducts from "../../components/products/ImagesCarousel";
 import Title from "../../components/products/Title";
+import Price from "../../components/products/Price";
+import Size from "../../components/products/Size";
+import Dividers from "../../components/UI/Dividers";
 
-const data = {
-  title: "",
+const { width, height } = Dimensions.get("screen");
+
+const product = {
+  title: "Glammur self tie backless frill cami dress",
   img: "https://i.imgur.com/Quzh9te.png",
+  price: 396.0,
+  currency: "$MXN",
+  sizes: ["XS", "S", "M", "L"],
   imgArray: [
     "https://i.imgur.com/1h0zvIR.jpg",
     "https://i.imgur.com/5y4ZTQo.jpg",
@@ -20,6 +28,12 @@ const data = {
 
 const Product = (props) => {
   const { params } = props.route;
+
+  const [currentSize, setCurrentSize] = useState("");
+
+  const onPressSizes = (size) => {
+    setCurrentSize(size);
+  };
 
   useEffect(() => {
     //if params doest exist return 404
@@ -34,10 +48,21 @@ const Product = (props) => {
 
   return (
     <View style={styles.view}>
-      <View style={styles.viewImagesCarouselProducts}>
-        <ImagesCarouselProducts imgArray={data.imgArray} {...props} />
-      </View>
-      <Title title={"Glammur self tie backless frill cami dress"} />
+      <ScrollView>
+        <View style={styles.viewImagesCarouselProducts}>
+          <ImagesCarouselProducts imgArray={product.imgArray} {...props} />
+        </View>
+        <View style={styles.viewTitle}>
+          <Title title={product.title} />
+          <Price price={product.price} currency={product.currency} />
+          <Size
+            onPressSizes={onPressSizes}
+            currentSize={currentSize}
+            sizes={product.sizes}
+          />
+        </View>
+        <Dividers />
+      </ScrollView>
     </View>
   );
 };
@@ -50,6 +75,12 @@ const styles = StyleSheet.create({
   viewImagesCarouselProducts: {
     flex: 0,
     flexDirection: "row",
+    // backgroundColor: "green",
+  },
+
+  viewTitle: {
+    marginHorizontal: 10,
+    marginBottom: height * 0.02,
   },
 });
 

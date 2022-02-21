@@ -16,12 +16,11 @@ import RecommendProducts from "../../components/home/RecommendProducts";
 
 const Home = (props) => {
   return (
-    <View
-      style={styles.view}
-      showsVerticalScrollIndicator={false}
-      nestedScrollEnabled={true}
-    >
-      <ScrollView>
+    <View style={styles.view}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        nestedScrollEnabled={true}
+      >
         <SafeAreaView contentContainerStyle={styles.container}>
           <ImagesCarouselMain {...props} />
 

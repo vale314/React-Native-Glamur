@@ -26,7 +26,7 @@ const ImagesCarouselProducts = (props) => {
   };
 
   return (
-    <View style={{ flex: 0 }}>
+    <View style={styles.viewMain}>
       <FlatList
         data={props.imgArray}
         keyExtractor={(_, i) => {
@@ -69,6 +69,7 @@ const styles = StyleSheet.create({
     // position: "absolute",
     zIndex: 999,
     // backgroundColor: "green",
+    marginBottom: -height * 0.027,
   },
 
   text: {
@@ -83,6 +84,13 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     opacity: 0.7,
     fontSize: width * 0.03,
+  },
+
+  viewMain: {
+    // backgroundColor: "blue",
+    flex: 0,
+    // height: 80,
+    flexDirection: "column",
   },
 });
 
