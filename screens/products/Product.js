@@ -8,6 +8,10 @@ import Title from "../../components/products/Title";
 import Price from "../../components/products/Price";
 import Size from "../../components/products/Size";
 import Dividers from "../../components/UI/Dividers";
+import ShippingInfo from "../../components/products/ShippingInfo";
+import PolicyReturns from "../../components/products/PolicyReturns";
+import Guarantee from "../../components/products/Guarantee";
+import Description from "../../components/products/Description";
 
 const { width, height } = Dimensions.get("screen");
 
@@ -17,6 +21,7 @@ const product = {
   price: 396.0,
   currency: "$MXN",
   sizes: ["XS", "S", "M", "L"],
+  tags: ["#rayon", "#regular fit", "#flouce"],
   imgArray: [
     "https://i.imgur.com/1h0zvIR.jpg",
     "https://i.imgur.com/5y4ZTQo.jpg",
@@ -36,15 +41,14 @@ const Product = (props) => {
   };
 
   useEffect(() => {
+    console.log("Producto: " + params.productId);
+
     //if params doest exist return 404
     if (params == undefined || !params.hasOwnProperty("productId")) {
       props.navigation.navigate("Product404Navigator");
       return null;
     }
   }, []);
-  // props.navigation.setOptions({ headerShown: false, headerTitle: "Hola" });
-  // console.log();
-  console.log("Producto: " + params.productId);
 
   return (
     <View style={styles.view}>
@@ -62,6 +66,29 @@ const Product = (props) => {
           />
         </View>
         <Dividers />
+        <View style={styles.viewTitle}>
+          <ShippingInfo />
+        </View>
+
+        <Dividers style={styles.subDividers1} />
+        <View style={styles.viewTitle}>
+          <PolicyReturns />
+        </View>
+
+        <Dividers style={styles.subDividers1} />
+        <View style={styles.viewTitle}>
+          <Guarantee />
+        </View>
+
+        <Dividers style={styles.subDividers1} />
+        <View style={styles.viewTitle}>
+          <PolicyReturns />
+        </View>
+
+        <Dividers style={styles.subDividers1} />
+        <View style={styles.viewTitle}>
+          <Description tags={product.tags} />
+        </View>
       </ScrollView>
     </View>
   );
@@ -79,8 +106,12 @@ const styles = StyleSheet.create({
   },
 
   viewTitle: {
-    marginHorizontal: 10,
-    marginBottom: height * 0.02,
+    marginHorizontal: 12,
+    marginBottom: height * 0.011,
+  },
+
+  subDividers1: {
+    height: height * 0.003,
   },
 });
 
