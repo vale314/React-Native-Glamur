@@ -25,7 +25,7 @@ const Description = (props) => {
 
   return (
     <View style={styles.viewMain}>
-      <TouchableHighlight onPress={(e) => onPress(e)} underlayColor="#fff">
+      <TouchableHighlight onPress={(e) => onPress(e)} underlayColor="#dadada">
         <View style={styles.viewTitle}>
           <Text style={styles.textDescripction}>Descripción</Text>
 

@@ -12,6 +12,8 @@ import ShippingInfo from "../../components/products/ShippingInfo";
 import PolicyReturns from "../../components/products/PolicyReturns";
 import Guarantee from "../../components/products/Guarantee";
 import Description from "../../components/products/Description";
+import SizeGuide from "../../components/products/SizeGuide";
+import ExampleModel from "../../components/products/ExampleModel";
 
 const { width, height } = Dimensions.get("screen");
 
@@ -82,13 +84,20 @@ const Product = (props) => {
 
         <Dividers style={styles.subDividers1} />
         <View style={styles.viewTitle}>
-          <PolicyReturns />
+          <Description tags={product.tags} />
         </View>
 
         <Dividers style={styles.subDividers1} />
         <View style={styles.viewTitle}>
-          <Description tags={product.tags} />
+          <SizeGuide tags={product.tags} />
         </View>
+
+        <Dividers style={styles.subDividers1} />
+        <View style={styles.viewTitle}>
+          <ExampleModel tags={product.tags} />
+        </View>
+
+        <Dividers />
       </ScrollView>
     </View>
   );
@@ -107,7 +116,7 @@ const styles = StyleSheet.create({
 
   viewTitle: {
     marginHorizontal: 12,
-    marginBottom: height * 0.011,
+    paddingBottom: height * 0.011,
   },
 
   subDividers1: {

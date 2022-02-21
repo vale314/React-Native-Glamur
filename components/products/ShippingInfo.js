@@ -20,7 +20,7 @@ const ShippingInfo = (props) => {
   return (
     <View style={styles.viewMain}>
       <Text style={styles.title}>Envío a todo mexico</Text>
-      <TouchableHighlight onPress={(e) => onPress(e)} underlayColor="#fff">
+      <TouchableHighlight onPress={(e) => onPress(e)} underlayColor="#dadada">
         <View>
           <View style={styles.viewTitle}>
             <Ionicons name="cube-outline" size={20} color="green" />
@@ -30,7 +30,14 @@ const ShippingInfo = (props) => {
           </View>
           <View style={styles.viewTitle}>
             <Ionicons name="ellipse-outline" size={18} color="transparent" />
-            <Text style={styles.textShipping}>Entrega estimada en</Text>
+            <Text style={styles.textShipping}>
+              Entrega estimada en{" "}
+              <Ionicons
+                name="chevron-forward-outline"
+                size={14}
+                color="black"
+              />
+            </Text>
           </View>
           <View style={[styles.viewTitle, styles.estimatedDelivered]}>
             <Ionicons name="ellipse-outline" size={18} color="transparent" />

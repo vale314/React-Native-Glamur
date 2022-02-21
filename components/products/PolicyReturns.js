@@ -17,10 +17,13 @@ const PolicyReturns = () => {
 
   return (
     <View style={styles.viewMain}>
-      <TouchableHighlight onPress={(e) => onPress(e)} underlayColor="#fff">
+      <TouchableHighlight onPress={(e) => onPress(e)} underlayColor="#dadada">
         <View style={styles.viewTitle}>
           <Ionicons name="return-up-back-outline" size={20} color="green" />
-          <Text style={styles.textShipping}>Devoluciones Gratis</Text>
+          <Text style={styles.textShipping}>
+            Devoluciones Gratis{" "}
+            <Ionicons name="chevron-forward-outline" size={14} color="black" />
+          </Text>
         </View>
       </TouchableHighlight>
     </View>
@@ -32,7 +35,7 @@ const styles = StyleSheet.create({
     flexDirection: "column",
     flex: 0,
     justifyContent: "space-between",
-    marginTop: 5,
+    marginTop: 11,
   },
 
   viewTitle: {
@@ -40,7 +43,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "flex-start",
     alignItems: "flex-start",
-    marginTop: 10,
   },
 
   textShipping: {

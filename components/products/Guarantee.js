@@ -19,12 +19,19 @@ const Guarantee = (props) => {
 
   return (
     <View style={styles.viewMain}>
-      <TouchableHighlight onPress={(e) => onPress(e)} underlayColor="#fff">
+      <TouchableHighlight onPress={(e) => onPress(e)} underlayColor="#dadada">
         <View>
           <View style={styles.viewRowFisrt}>
             <Ionicons name="checkbox-outline" size={20} color="green" />
 
-            <Text style={styles.textShipping}>Garantias De Compra</Text>
+            <Text style={styles.textShipping}>
+              Garantias De Compra{" "}
+              <Ionicons
+                name="chevron-forward-outline"
+                size={14}
+                color="black"
+              />
+            </Text>
           </View>
           <View style={styles.viewRow}>
             <Ionicons name="ellipse-outline" size={18} color="transparent" />
