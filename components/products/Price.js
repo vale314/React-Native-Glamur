@@ -6,14 +6,14 @@ import Star from "./Star";
 const { width } = Dimensions.get("screen");
 
 const Price = (props) => {
-  const { price, currency } = props;
+  const { numStars, price, currency } = props;
   return (
     <View style={styles.viewMain}>
       <View style={styles.viewTitle}>
         <Text style={styles.price}>
           {currency} {price}
         </Text>
-        <Star stars={5} numComments={728} />
+        <Star numStars={numStars} size={13} numComments={728} color={"black"} />
       </View>
     </View>
   );

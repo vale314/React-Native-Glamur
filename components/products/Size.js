@@ -42,7 +42,10 @@ const Size = (props) => {
     <View style={styles.viewMain}>
       <View style={styles.viewRow}>
         <Text style={styles.textSize}>Tallas</Text>
-        <TouchableHighlight onPress={(e) => onPress(e)} underlayColor="#fff">
+        <TouchableHighlight
+          onPress={(e) => onPress(e)}
+          underlayColor="transparent"
+        >
           <View style={styles.touchable}>
             <Text style={styles.textCheckSize}>Checar mi talla</Text>
             <Ionicons name="chevron-forward-outline" size={15} color="black" />

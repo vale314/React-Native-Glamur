@@ -14,22 +14,115 @@ import Guarantee from "../../components/products/Guarantee";
 import Description from "../../components/products/Description";
 import SizeGuide from "../../components/products/SizeGuide";
 import ExampleModel from "../../components/products/ExampleModel";
+import Reviews from "../../components/products/Reviews";
+import HeaderReviews from "../../components/products/HeaderReviews";
+import Banner from "../../components/products/Banner";
+import RecommendProductsProduct from "../../components/products/RecommendProductsProduct";
 
 const { width, height } = Dimensions.get("screen");
 
 const product = {
   title: "Glammur self tie backless frill cami dress",
+  id: 1,
   img: "https://i.imgur.com/Quzh9te.png",
   price: 396.0,
   currency: "$MXN",
   sizes: ["XS", "S", "M", "L"],
   tags: ["#rayon", "#regular fit", "#flouce"],
+  daysToDelivery: 5,
   imgArray: [
     "https://i.imgur.com/1h0zvIR.jpg",
     "https://i.imgur.com/5y4ZTQo.jpg",
     "https://i.imgur.com/mdISzri.jpg",
     "https://i.imgur.com/xvMffB2.jpg",
     "https://i.imgur.com/QmtoAWp.jpg",
+  ],
+  numStars: 5,
+  numComments: 728,
+  model: {
+    id: 1,
+    image: "https://i.imgur.com/hvPWzp4.jpg",
+    height: 170,
+    waist: 62,
+    bust: 81,
+    hips: 91,
+    size: "XS",
+  },
+  numReviews: 739,
+  banner: {
+    srcImage: "https://i.imgur.com/8Ww2tGM.png",
+    codeBanner: "women22",
+  },
+  reviews: [
+    {
+      imgArray: [
+        "https://i.imgur.com/v8iOidg.jpg",
+        "https://i.imgur.com/v8iOidg.jpg",
+      ],
+      username: "Gise",
+      numStars: 5,
+      date: "24/02/2022",
+      color: "Azul",
+      size: "M",
+      review:
+        "Muy buena la prenda, me ha gustado bastante la verdad es que tiene mas caldiad de lo que yo me esperaba, la pedi en color azul y cabe señalar que fue lo maximo",
+      trueZise: true,
+      waist: 71,
+      bust: 28,
+      hips: 82,
+      weight: 59,
+      height: 171,
+      uofl: "cm",
+      uofm: "kg",
+      helpful: 504,
+      id: 0,
+    },
+    {
+      imgArray: [
+        "https://i.imgur.com/v8iOidg.jpg",
+        "https://i.imgur.com/v8iOidg.jpg",
+      ],
+      username: "Daniela",
+      numStars: 4,
+      date: "21/02/2022",
+      color: "Rojo",
+      size: "S",
+      review: "Muy buena la prenda, me ha gustado bastante la verdad",
+      trueZise: false,
+      waist: 21,
+      bust: 32,
+      hips: 82,
+      weight: 59,
+      height: 171,
+      uofl: "cm",
+      uofm: "kg",
+      helpful: 12,
+      id: 1,
+    },
+
+    {
+      imgArray: [
+        "https://i.imgur.com/v8iOidg.jpg",
+        "https://i.imgur.com/v8iOidg.jpg",
+      ],
+      username: "Corin",
+      numStars: 5,
+      date: "7/02/2022",
+      color: "Verde",
+      size: "M",
+      review:
+        "Muy buena la prenda, me ha gustado bastante la verdad, me quedo super bien",
+      trueZise: true,
+      waist: 80,
+      bust: 54,
+      hips: 82,
+      weight: 59,
+      height: 171,
+      uofl: "cm",
+      uofm: "kg",
+      helpful: 3,
+      id: 2,
+    },
   ],
 };
 
@@ -60,7 +153,12 @@ const Product = (props) => {
         </View>
         <View style={styles.viewTitle}>
           <Title title={product.title} />
-          <Price price={product.price} currency={product.currency} />
+          <Price
+            price={product.price}
+            currency={product.currency}
+            numStars={product.numStars}
+            numComments={product.numComments}
+          />
           <Size
             onPressSizes={onPressSizes}
             currentSize={currentSize}
@@ -69,7 +167,7 @@ const Product = (props) => {
         </View>
         <Dividers />
         <View style={styles.viewTitle}>
-          <ShippingInfo />
+          <ShippingInfo daysToDelivery={product.daysToDelivery} />
         </View>
 
         <Dividers style={styles.subDividers1} />
@@ -89,15 +187,36 @@ const Product = (props) => {
 
         <Dividers style={styles.subDividers1} />
         <View style={styles.viewTitle}>
-          <SizeGuide tags={product.tags} />
+          <SizeGuide />
         </View>
 
         <Dividers style={styles.subDividers1} />
         <View style={styles.viewTitle}>
-          <ExampleModel tags={product.tags} />
+          <ExampleModel model={product.model} />
         </View>
 
         <Dividers />
+        <View style={styles.viewTitle}>
+          <HeaderReviews numReviews={product.numReviews} />
+        </View>
+
+        <Dividers style={styles.subDividers1} />
+        <View style={styles.viewTitle}>
+          <Reviews reviews={product.reviews} {...props} />
+        </View>
+
+        <Dividers style={styles.subDividers2} />
+        <View style={styles.viewTitle}>
+          <Banner
+            srcImage={product.banner.srcImage}
+            codeBanner={product.banner.codeBanner}
+          />
+        </View>
+
+        <Dividers style={styles.subDividers2} />
+        <View style={styles.viewTitle}>
+          <RecommendProductsProduct tags={product.tags} />
+        </View>
       </ScrollView>
     </View>
   );
@@ -121,6 +240,10 @@ const styles = StyleSheet.create({
 
   subDividers1: {
     height: height * 0.003,
+  },
+
+  subDividers2: {
+    height: height * 0.021,
   },
 });
 

@@ -12,7 +12,7 @@ import { Ionicons } from "@expo/vector-icons";
 const { width } = Dimensions.get("screen");
 
 const ExampleModel = (props) => {
-  const { tags } = props;
+  const { model } = props;
 
   const onPress = () => {
     console.log("ExampleModel");
@@ -43,22 +43,19 @@ const ExampleModel = (props) => {
   return (
     <View style={styles.viewMain}>
       <View style={styles.viewColumnImage}>
-        <Image
-          style={styles.image}
-          source={{ uri: "https://i.imgur.com/hvPWzp4.jpg" }}
-        />
+        <Image style={styles.image} source={{ uri: model.image }} />
       </View>
       <View style={styles.viewColumn}>
-        <Text style={styles.textDescripction}>Model Talla S</Text>
+        <Text style={styles.textDescripction}>Model Talla {model.size}</Text>
 
         <View style={styles.viewRow}>
-          <Text style={styles.textDescripction}>Alto: 170cm</Text>
-          <Text style={styles.textDescripction}>Busto 81/cm</Text>
+          <Text style={styles.textDescripction}>Alto: {model.height} cm</Text>
+          <Text style={styles.textDescripction}>Busto {model.bust} cm</Text>
         </View>
 
         <View style={styles.viewRow}>
-          <Text style={styles.textDescripction}>Cintura: 62cm</Text>
-          <Text style={styles.textDescripction}>Caderas: 91cm</Text>
+          <Text style={styles.textDescripction}>Cintura: {model.waist} cm</Text>
+          <Text style={styles.textDescripction}>Caderas: {model.hips} cm</Text>
         </View>
       </View>
     </View>

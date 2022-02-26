@@ -7,39 +7,22 @@ import {
   TouchableHighlight,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import ViewStars from "../UI/ViewStars";
 
 const { width } = Dimensions.get("screen");
 
 const Star = (props) => {
-  const { stars, numComments } = props;
-  const [numStar, setNumStar] = useState(0);
-
-  useEffect(() => {
-    setNumStar(stars);
-  }, []);
+  const { numStars, numComments, size, color } = props;
 
   const onPress = () => {
     console.log("reviews");
   };
 
-  const numberStar = () => {
-    return Array.from(Array(numStar), (e, i) => {
-      return (
-        <Ionicons
-          name="star"
-          size={13}
-          color="black"
-          key={i}
-          style={styles.star}
-        />
-      );
-    });
-  };
-
   return (
     <TouchableHighlight onPress={(e) => onPress(e)} underlayColor="#fff">
       <View style={styles.viewMain}>
-        {numberStar()}
+        <ViewStars numStar={numStars} size={size} color={color} />
+
         <Text style={styles.comments}> ({numComments})</Text>
         <Ionicons name="chevron-forward-outline" size={14} color="black" />
       </View>
@@ -60,10 +43,6 @@ const styles = StyleSheet.create({
     fontSize: width * 0.026,
     opacity: 0.8,
     color: "black",
-  },
-
-  star: {
-    marginRight: 3,
   },
 });
 

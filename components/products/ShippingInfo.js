@@ -11,10 +11,23 @@ import { Ionicons } from "@expo/vector-icons";
 const { width } = Dimensions.get("screen");
 
 const ShippingInfo = (props) => {
-  const { title } = props;
+  const { daysToDelivery } = props;
 
   const onPress = () => {
     console.log("Delivery");
+  };
+
+  const actual_date = (day = 0) => {
+    var today = new Date();
+    today.setDate(today.getDate() + day);
+
+    var dd = String(today.getDate()).padStart(2, "0");
+    var mm = String(today.getMonth() + 1).padStart(2, "0"); //January is 0!
+    var yyyy = today.getFullYear();
+
+    today = dd + "/" + mm + "/" + yyyy;
+
+    return today;
   };
 
   return (
@@ -41,7 +54,9 @@ const ShippingInfo = (props) => {
           </View>
           <View style={[styles.viewTitle, styles.estimatedDelivered]}>
             <Ionicons name="ellipse-outline" size={18} color="transparent" />
-            <Text style={styles.textShipping}>2011/03/15 - 2022/03/21</Text>
+            <Text style={styles.textShipping}>
+              {actual_date(0)} - {actual_date(daysToDelivery)}
+            </Text>
           </View>
         </View>
       </TouchableHighlight>

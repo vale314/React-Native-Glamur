@@ -10,6 +10,7 @@ const BannerImgText = (props) => {
     srcImage,
     text,
     bannerOffers,
+    style,
     titleSubCategoria,
     resizeMode,
     onPress,
@@ -18,7 +19,7 @@ const BannerImgText = (props) => {
   } = props;
   return (
     <TouchableHighlight
-      style={bannerOffers}
+      style={[bannerOffers, style]}
       onPress={(e) => onPress(e, id)}
       underlayColor={underlayColor ? underlayColor : "#fff"}
     >

@@ -11,8 +11,6 @@ import { Ionicons } from "@expo/vector-icons";
 const { width } = Dimensions.get("screen");
 
 const SizeGuide = (props) => {
-  const { tags } = props;
-
   const onPress = () => {
     console.log("SizeGuide");
   };

@@ -18,7 +18,7 @@ const AuthMain = ({ navigation }) => {
       <Video
         style={styles.backgroundVideo}
         source={{
-          uri: "https://valentinalejandror6.sg-host.com/glamour02b.mp4",
+          uri: "https://valentinalejandror6.sg-host.com/video01.mp4",
         }}
         shouldPlay
         rate={1.0}
