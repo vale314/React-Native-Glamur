@@ -1,5 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { View, Text, StyleSheet, Dimensions, ScrollView } from "react-native";
+import { useDispatch } from "react-redux";
+
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import HeaderButton from "../../components/UI/HeaderButton";
 
@@ -18,6 +20,9 @@ import Reviews from "../../components/products/Reviews";
 import HeaderReviews from "../../components/products/HeaderReviews";
 import Banner from "../../components/products/Banner";
 import RecommendProductsProduct from "../../components/products/RecommendProductsProduct";
+import FloatButton from "../../components/products/FloatButton";
+
+import * as navigationAction from "../../store/actions/navigation";
 
 const { width, height } = Dimensions.get("screen");
 
@@ -128,8 +133,17 @@ const product = {
 
 const Product = (props) => {
   const { params } = props.route;
+  const scroll = useRef(null);
 
   const [currentSize, setCurrentSize] = useState("");
+  const [scrollY, setScrollY] = useState(0);
+
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (scrollY > 450) dispatch(navigationAction.show_header());
+    else dispatch(navigationAction.unshow_header());
+  }, [scrollY]);
 
   const onPressSizes = (size) => {
     setCurrentSize(size);
@@ -147,7 +161,11 @@ const Product = (props) => {
 
   return (
     <View style={styles.view}>
-      <ScrollView>
+      <ScrollView
+        ref={scroll}
+        scrollEventThrottle={16}
+        onScroll={(event) => setScrollY(event.nativeEvent.contentOffset.y)}
+      >
         <View style={styles.viewImagesCarouselProducts}>
           <ImagesCarouselProducts imgArray={product.imgArray} {...props} />
         </View>
@@ -165,6 +183,7 @@ const Product = (props) => {
             sizes={product.sizes}
           />
         </View>
+        <FloatButton id={product.id} />
         <Dividers />
         <View style={styles.viewTitle}>
           <ShippingInfo daysToDelivery={product.daysToDelivery} />
@@ -249,7 +268,7 @@ const styles = StyleSheet.create({
 
 export const screenOptions = (navData) => {
   return {
-    title: "",
+    title: "Info",
     headerShown: true,
     headerTitleAlign: "center",
 

@@ -11,10 +11,12 @@ import { LogBox } from "react-native";
 
 import authReducer from "./store/reducers/auth";
 import ad from "./store/reducers/ad";
+import navigation from "./store/reducers/navigation";
 
 const rootReducer = combineReducers({
   ad: ad,
   auth: authReducer,
+  navigation: navigation,
 });
 
 // console.log(window);

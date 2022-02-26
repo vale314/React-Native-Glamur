@@ -6,6 +6,9 @@ import Product, {
 import ProductImagesCarousel, {
   screenOptions as screenOptionsProductImagesCarousel,
 } from "../../screens/products/ProductImagesCarousel";
+import ProductHeaderNavigator, {
+  screenOptions as screenOptionsProductHeaderNavigator,
+} from "./ProductHeaderNavigator";
 
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import HeaderButton from "../../components/UI/HeaderButton";
@@ -19,8 +22,8 @@ const ProductNavigator = (props) => {
     >
       <ProductStackNavigator.Screen
         name="ProductScreenNavigator"
-        component={Product}
-        options={screenOptionsProduct}
+        component={ProductHeaderNavigator}
+        options={screenOptionsProductHeaderNavigator}
         initialParams={{
           productId: props.route.params ? props.route.params.productId : 0,
         }}
