@@ -5,8 +5,11 @@ import {
   FlatList,
   Text,
   TouchableHighlight,
-  SafeAreaView
+  SafeAreaView,
+  Dimensions
 } from "react-native";
+
+const { width, height } = Dimensions.get("screen");
 
 import ImageBanner from "../UI/ImageBanner";
 
@@ -22,7 +25,10 @@ const FlatList2ColVertical = (props) => {
     productRecommend,
     subTitle,
     onPress,
+    getData
   } = props;
+
+  // console.log(getData)
 
   return (
     <SafeAreaView style={styles.rowProductRecommend}>
@@ -34,6 +40,11 @@ const FlatList2ColVertical = (props) => {
         numColumns={2}
         horizontal={false}
         columnWrapperStyle={{ justifyContent: justifyContent }}
+        showsVerticalScrollIndicator ={false}
+        showsHorizontalScrollIndicator={false}
+        onEndReached={getData}
+        // onEndReachedThreshold={0.5}
+
         renderItem={({ item }) => (
           <TouchableHighlight
             onPress={(e) => onPress(e, item.id)}
@@ -68,6 +79,7 @@ const styles = StyleSheet.create({
   rowProductRecommend: {
     flex: 1,
     flexDirection: "column",
+    // height: height
   },
 
   productRecommend: {

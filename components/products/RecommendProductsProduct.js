@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, Dimensions, View, Text, LogBox } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
@@ -62,15 +62,44 @@ const dataRecommendProductsProduct = [
 const RecommendProductsProduct = (props) => {
   const { tags } = props;
 
+  const [loading, setLoading] = useState(false);
+  const [dataSource, setDataSource] = useState([]);
+  const [offset, setOffset] = useState(1);
+  const [isListEnd, setIsListEnd] = useState(false);
+
   useEffect(() => {
     LogBox.ignoreLogs([
       "VirtualizedLists should never be nested",
       "Encountered two children with the same key",
     ]);
+    
+    setDataSource(dataRecommendProductsProduct);
   }, []);
 
   const onPress = (e, id) => {
     console.log(id);
+  };
+
+  const getData = () => {
+    console.log('getData Recomend');
+    if (!loading && !isListEnd) {
+      setLoading(true);
+      // Service to get the data from the server to render https://aboutreact.com/infinite-list-view/
+
+      console.log('https://aboutreact.herokuapp.com/getpost.php?offset='
+      + offset);
+
+          if (offset * 3 < 30) {
+            setOffset(offset + 1);
+
+            setDataSource([...dataSource, ...dataRecommendProductsProduct]);
+            setLoading(false);
+          } else {
+            setIsListEnd(true);
+            setLoading(false);
+          }
+
+    }
   };
 
   return (
@@ -78,7 +107,7 @@ const RecommendProductsProduct = (props) => {
       <Text style={styles.titleRecommend}>Talvez te interese</Text>
 
       <FlatList2ColVertical
-        data={dataRecommendProductsProduct}
+        data={dataSource}
         justifyContent={"space-between"}
         width={width * 0.45}
         height={height * 0.24}
@@ -88,6 +117,7 @@ const RecommendProductsProduct = (props) => {
         productRecommendAux={styles.productRecommendAux}
         subTitle={"Descuento 60%"}
         onPress={onPress}
+        getData={getData}
       />
     </View>
   );

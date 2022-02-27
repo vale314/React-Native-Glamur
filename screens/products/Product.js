@@ -150,7 +150,7 @@ const Product = (props) => {
   };
 
   useEffect(() => {
-    console.log("Producto: " + params.productId);
+    // console.log("Producto: " + params.productId);
 
     //if params doest exist return 404
     if (params == undefined || !params.hasOwnProperty("productId")) {
@@ -221,7 +221,7 @@ const Product = (props) => {
 
         <Dividers style={styles.subDividers1} />
         <View style={styles.viewTitle}>
-          <Reviews reviews={product.reviews} {...props} />
+          <Reviews reviews={product.reviews} {...props} showMore={true} />
         </View>
 
         <Dividers style={styles.subDividers2} />

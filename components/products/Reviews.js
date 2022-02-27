@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useEffect} from "react";
 import {
   View,
   StyleSheet,
@@ -14,11 +14,16 @@ import Review from "../UI/Review";
 const { width } = Dimensions.get("screen");
 
 const Reviews = (props) => {
-  const { reviews } = props;
+  const { reviews, getData, showMore } = props;
 
   const onPressHelpful = (e, id) => {
     console.log(id);
   };
+
+  // useEffect(()=>{
+  //   if(getData == undefined)
+  //     getData
+  // },[])
 
   const onPressImg = (e, id) => {
     // console.log(props.navigation.navigate);
@@ -64,13 +69,21 @@ const Reviews = (props) => {
         />
       )}
       ListFooterComponent={({ item }) => (
-        <TouchableHighlight onPress={onPressViewMore} underlayColor="#fff">
-          <View style={styles.viewMainFooter}>
-            <Text style={styles.textVerMas}>Ver Mas</Text>
-            <Ionicons name="chevron-forward-outline" size={12} color="black" />
-          </View>
-        </TouchableHighlight>
+        showMore ? (
+          <TouchableHighlight onPress={onPressViewMore} underlayColor="#fff">
+            <View style={styles.viewMainFooter}>
+              <Text style={styles.textVerMas}>Ver Mas</Text>
+              <Ionicons name="chevron-forward-outline" size={12} color="black" />
+            </View>
+          </TouchableHighlight>
+        ) : (<View> 
+          
+          </View>)
+        
       )}
+
+      onEndReached={getData}
+      onEndReachedThreshold={0.5}
     />
   );
 };
