@@ -1,11 +1,16 @@
 import React from "react";
 import { StyleSheet, Dimensions } from "react-native";
 
-import BannerImgText from "../UI/BannerImgText";
+import BannerImgText from "../../UI/BannerImgText";
 
 const { width } = Dimensions.get("screen");
 
-const ThirdBanner = () => {
+const banner = {
+  srcImage: "https://i.imgur.com/gQSnsjS.png",
+  text: "#OTOÑO",
+};
+
+const ThirdBanner = (props) => {
   const touchHandle = (e) => {
     // console.log(e);
   };
@@ -15,8 +20,8 @@ const ThirdBanner = () => {
       width={width * 1}
       height={width * 0.4}
       resizeMode={"cover"}
-      srcImage={"https://i.imgur.com/gQSnsjS.png"}
-      text={"#OTOÑO"}
+      srcImage={banner.srcImage}
+      text={banner.text == "" ? undefined : banner.text}
       bannerOffers={styles.bannerOffers}
       titleSubCategoria={styles.titleSubCategoria}
       onPress={touchHandle}

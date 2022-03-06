@@ -7,7 +7,7 @@ import {
   StyleSheet,
   Text,
 } from "react-native";
-import FlatListBannersHorizontal from "../UI/FlatListBannersHorizontal";
+import FlatListBannersHorizontal from "../../UI/FlatListBannersHorizontal";
 
 const { width } = Dimensions.get("screen");
 

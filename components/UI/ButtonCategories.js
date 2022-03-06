@@ -10,6 +10,8 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
+const { width } = Dimensions.get("screen");
+
 const ButtonCategories = (props) => {
   const active = props.active;
 
@@ -32,8 +34,6 @@ const ButtonCategories = (props) => {
   );
 };
 
-const { width } = Dimensions.get("screen");
-
 const styles = StyleSheet.create({
   view: {
     marginTop: 0,
@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
   desactive: {},
 
   submit: {
-    marginRight: 5,
+    marginRight: width * 0.05,
     marginLeft: 10,
     marginTop: 0,
     paddingTop: 10,

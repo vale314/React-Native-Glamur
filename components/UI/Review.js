@@ -64,6 +64,7 @@ const Review = (props) => {
           }}
           horizontal
           showsHorizontalScrollIndicator={false}
+          showsVerticalScrollIndicator={false}
           renderItem={({ item, index }) => (
             <BannerImgText
               style={styles.img}

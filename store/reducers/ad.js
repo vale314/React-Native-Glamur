@@ -8,10 +8,12 @@ export default (state = initialState, action) => {
   switch (action.type) {
     case CHECK_ADD:
       return {
+        ...state,
         ad_view: action.check,
       };
     case UNCHECK_ADD:
       return {
+        ...state,
         ad_view: action.check,
       };
 

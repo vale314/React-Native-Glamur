@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { FlatList, View, Text } from "react-native";
 import ButtonCategories from "./ButtonCategories";
 import ImageBanner from "../UI/ImageBanner";
@@ -14,9 +14,24 @@ const Subcategories = ({
   width,
   onPress,
 }) => {
+  const [hiddenTitle, setHiddenTitle] = useState(false);
+
+  useEffect(() => {
+    let hidden = false;
+    hidden = title == undefined ? true : false;
+    setHiddenTitle(hidden);
+  }, []);
+
   return (
     <View style={subCategoriesView}>
-      <Text style={titleSubCategoria}>{title}</Text>
+      <Text
+        style={[
+          titleSubCategoria,
+          hiddenTitle ? { display: "none" } : { display: "flex" },
+        ]}
+      >
+        {title}
+      </Text>
       <FlatList
         data={data}
         keyExtractor={(_, i) => {

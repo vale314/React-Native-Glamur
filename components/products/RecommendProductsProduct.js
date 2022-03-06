@@ -89,7 +89,7 @@ const RecommendProductsProduct = (props) => {
       console.log('https://aboutreact.herokuapp.com/getpost.php?offset='
       + offset);
 
-          if (offset * 3 < 30) {
+          if (offset * 3 < 9) {
             setOffset(offset + 1);
 
             setDataSource([...dataSource, ...dataRecommendProductsProduct]);
@@ -103,6 +103,7 @@ const RecommendProductsProduct = (props) => {
   };
 
   return (
+
     <View style={styles.productsRecommend}>
       <Text style={styles.titleRecommend}>Talvez te interese</Text>
 
@@ -118,7 +119,9 @@ const RecommendProductsProduct = (props) => {
         subTitle={"Descuento 60%"}
         onPress={onPress}
         getData={getData}
-      />
+        onEndReachedThreshold={0.5}
+        />
+        
     </View>
   );
 };
@@ -140,9 +143,9 @@ const styles = StyleSheet.create({
 
   productsRecommend: {
     flex: 1,
-    marginBottom: 25,
-    backgroundColor: "white",
-    paddingBottom: 15,
+    // marginBottom: 25,
+    // backgroundColor: "white",
+    // paddingBottom: 15,
   },
 
   titleRecommend: {

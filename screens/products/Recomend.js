@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { View, Text, StyleSheet, Dimensions } from "react-native";
+import { View, Text, StyleSheet, Dimensions, ScrollView } from "react-native";
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
+import RecommendProductsProduct from "../../components/products/RecommendProductsProduct";
 import HeaderButton from "../../components/UI/HeaderButton";
 
 const { width, height } = Dimensions.get("screen");
@@ -61,11 +62,6 @@ const dataRecommendProductsProduct = [
 const Recommend = (props) => {
   const { params } = props.route;
 
-  const [loading, setLoading] = useState(false);
-  const [dataSource, setDataSource] = useState([]);
-  const [offset, setOffset] = useState(1);
-  const [isListEnd, setIsListEnd] = useState(false);
-
   useEffect(() => {
     // console.log("ReviewsScreen For Product: " + params.productId);
 
@@ -74,37 +70,15 @@ const Recommend = (props) => {
       props.navigation.navigate("Product404Navigator");
       return null;
     }
-
-    setDataSource(dataRecommendProductsProduct);
+    
   }, []);
 
-  const getData = () => {
-    console.log(offset);
-    if (!loading && !isListEnd) {
-      console.log('getData');
-      setLoading(true);
-      // Service to get the data from the server to render https://aboutreact.com/infinite-list-view/
-
-      console.log('https://aboutreact.herokuapp.com/getpost.php?offset='
-      + offset);
-
-          if (offset * 3 < 9) {
-            setOffset(offset + 1);
-
-            setDataSource([...dataSource, ...dataRecommendProductsProduct]);
-            setLoading(false);
-          } else {
-            setIsListEnd(true);
-            setLoading(false);
-          }
-
-    }
-  };
-
   return (
-    <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-      <Text>Recommend Product Screen </Text>
+
+    <View style={styles.viewTitle}>
+        <RecommendProductsProduct  />
     </View>
+
   );
 };
 
@@ -132,8 +106,8 @@ export const screenOptions = (navData) => {
 
 const styles = StyleSheet.create({
   viewTitle: {
+    flex: 1,
     marginHorizontal: 12,
-    paddingBottom: height * 0.011,
   },
 
   subDividers1: {

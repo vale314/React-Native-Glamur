@@ -26,6 +26,10 @@ const composeEnhancer = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__;
 // const composeEnhancer = (window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ != null) || compose;
 
 const store = createStore(rootReducer, applyMiddleware(ReduxThunk));
+// const store = createStore(
+//   rootReducer,
+//   composeEnhancer(applyMiddleware(ReduxThunk))
+// );
 
 const fetchFonts = () => {
   try {

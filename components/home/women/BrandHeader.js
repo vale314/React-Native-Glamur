@@ -1,10 +1,12 @@
 import React from "react";
 import { View, Dimensions, StyleSheet } from "react-native";
-import ImageBanner from "../UI/ImageBanner";
+import ImageBanner from "../../UI/ImageBanner";
 
 const { width, height } = Dimensions.get("screen");
 
-const BrandHeader = () => {
+const srcImage = "https://i.imgur.com/t2FsTKx.png";
+
+const BrandHeader = (props) => {
   const onPress = (e, id) => {
     console.log(id);
   };
@@ -12,7 +14,7 @@ const BrandHeader = () => {
   return (
     <View style={styles.brandsHeader}>
       <ImageBanner
-        source={{ uri: "https://i.imgur.com/t2FsTKx.png" }}
+        srcImage={srcImage}
         width={width * 1}
         height={height * 0.1}
         resizeMode={"cover"}

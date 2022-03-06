@@ -1,24 +1,27 @@
 import React from "react";
 import { StyleSheet, Dimensions } from "react-native";
 
-import BannerImgText from "../UI/BannerImgText";
+import BannerImgText from "../../UI/BannerImgText";
 
 const { width } = Dimensions.get("screen");
 
-const FirstBanner = (props) => {
-  const { navigation } = props;
+const banner = {
+  text: "",
+  srcImage: "https://i.imgur.com/KRGGpyK.png",
+};
 
+const FirstBanner = (props) => {
   const onPress = (e) => {
     // console.log(props);
   };
 
   return (
     <BannerImgText
-      srcImage={"https://i.imgur.com/KRGGpyK.png"}
+      srcImage={banner.srcImage}
       width={width * 1}
       height={width * 0.2}
       resizeMode={"cover"}
-      text={""}
+      text={banner.text == "" ? undefined : banner.text}
       bannerOffers={styles.bannerOffers}
       titleSubCategoria={styles.titleSubCategoria}
       onPress={onPress}

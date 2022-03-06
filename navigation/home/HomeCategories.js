@@ -1,8 +1,12 @@
+import react, { useEffect } from "react";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { Ionicons } from "@expo/vector-icons";
+import { useDispatch } from "react-redux";
 
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import HeaderButton from "../../components/UI/HeaderButton";
+
+import * as navigationActions from "../../store/actions/navigation";
 
 import Women, {
   screenOptions as screenOptionsWomen,
@@ -10,9 +14,9 @@ import Women, {
 import Men, {
   screenOptions as screenOptionsMen,
 } from "../../screens/home/categoriesMain/Men";
-import Home, {
-  screenOptions as screenOptionsHome,
-} from "../../screens/home/Home";
+// import Home, {
+//   screenOptions as screenOptionsHome,
+// } from "../../screens/home/Home";
 import Curvy, {
   screenOptions as screenOptionsCurvy,
 } from "../../screens/home/categoriesMain/Curvy";
@@ -25,12 +29,25 @@ import HomeAndPets, {
 
 const CategoriesStackNavigator = createMaterialTopTabNavigator();
 
-export const HomeCategoriesNavigator = ({ navigation }) => {
-  // console.log(navigation.getState())
+export const HomeCategoriesNavigator = (props) => {
+  const dispatch = useDispatch();
+  const { navigation } = props;
+
+  // 2 es la posicion en el arreglo de HomeCategories
+  var current =
+    navigation.getState().routes[2].state != undefined
+      ? navigation.getState().routes[2].state.index
+      : 0;
+
+  useEffect(() => {
+    // console.log("dispatch");
+    var action = navigationActions.change_current_page_home_categories(current);
+    dispatch(action);
+  });
 
   return (
     <CategoriesStackNavigator.Navigator
-      initialRouteName={"HomeWomenOverview"}
+      initialRouteName={"WomenOverview"}
       screenOptions={{
         tabBarActiveTintColor: "black",
         tabBarScrollEnabled: true,
@@ -51,11 +68,14 @@ export const HomeCategoriesNavigator = ({ navigation }) => {
         },
       }}
     >
-      <CategoriesStackNavigator.Screen
+      {/* <CategoriesStackNavigator.Screen
         name="HomeWomenOverview"
         component={Home}
         options={screenOptionsHome}
-      />
+        initialParams={{
+          active: current == 0 ? true : false,
+        }}
+      /> */}
 
       <CategoriesStackNavigator.Screen
         name="WomenOverview"

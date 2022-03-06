@@ -1,6 +1,6 @@
 import React from "react";
-import { FlatList, Dimensions } from "react-native";
-import BannerImgText from "../UI/BannerImgText";
+import { Dimensions } from "react-native";
+import ImagesCaruselMain from "../../UI/ImagesCaruselMain";
 
 const imagesArray = [
   {
@@ -47,7 +47,7 @@ const imagesArray = [
 
 const { width } = Dimensions.get("screen");
 
-const Home = (props) => {
+const ImagesCarousel = (props) => {
   const { navigation } = props;
 
   const onPress = (e, id) => {
@@ -57,26 +57,13 @@ const Home = (props) => {
   };
 
   return (
-    <FlatList
+    <ImagesCaruselMain
       data={imagesArray}
-      keyExtractor={(_, i) => {
-        i.toString();
-      }}
-      horizontal
-      pagingEnabled
-      showsHorizontalScrollIndicator={false}
-      renderItem={({ item }) => (
-        <BannerImgText
-          srcImage={item.img}
-          width={width}
-          height={width * 0.9}
-          resizeMode={"cover"}
-          id={item.id}
-          onPress={onPress}
-        />
-      )}
+      onPress={onPress}
+      width={width}
+      height={width * 0.9}
     />
   );
 };
 
-export default Home;
+export default ImagesCarousel;

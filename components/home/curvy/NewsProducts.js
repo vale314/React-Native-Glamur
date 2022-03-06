@@ -1,7 +1,7 @@
 import React from "react";
 import { StyleSheet, Dimensions } from "react-native";
 
-import FlatListProductsHorizontal from "../UI/FlatListProductsHorizontal";
+import FlatListProductsHorizontal from "../../UI/FlatListProductsHorizontal";
 
 const { width, height } = Dimensions.get("screen");
 

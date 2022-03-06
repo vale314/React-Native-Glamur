@@ -1,7 +1,6 @@
 import * as React from "react";
 import { useSelector } from "react-redux";
 import { NavigationContainer } from "@react-navigation/native";
-import { IndexNavigator } from "./ShopNavigator";
 import { AuthNavigator } from "./auth/Auth";
 import StartupScreen from "../screens/StartupScreen";
 import { AddNavigator } from "./addScreen/AddScreen";
@@ -15,7 +14,6 @@ const AppNavigator = () => {
   return (
     <NavigationContainer>
       {isAuth && !isViewAd && <AddNavigator />}
-      {/* {isAuth && isViewAd && <IndexNavigator />} */}
       {isAuth && isViewAd && <MainNavigator />}
       {!isAuth && didTryAutoLogin && <AuthNavigator />}
       {!isAuth && !didTryAutoLogin && <StartupScreen />}

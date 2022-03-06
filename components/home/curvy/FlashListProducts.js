@@ -1,7 +1,7 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { StyleSheet, Dimensions } from "react-native";
 
-import FlashListProducts from "../UI/FlashListProducts";
+import FlashListProductsUi from "../../UI/FlashListProducts";
 
 const { width, height } = Dimensions.get("screen");
 
@@ -56,7 +56,7 @@ const dataFlashProducts = [
   },
 ];
 
-const FlashListProductsHome = () => {
+const FlashListProducts = (props) => {
   const onPress = (e, id) => {
     console.log(id);
   };
@@ -66,7 +66,7 @@ const FlashListProductsHome = () => {
   };
 
   return (
-    <FlashListProducts
+    <FlashListProductsUi
       productsFlash={styles.productsFlash}
       viewTitleFlah={styles.viewTitleFlah}
       titleFlash={styles.titleFlash}
@@ -92,7 +92,7 @@ const FlashListProductsHome = () => {
 
 const styles = StyleSheet.create({
   productsFlash: {
-    backgroundColor: "pink",
+    backgroundColor: "white",
   },
 
   viewTitleFlah: {},
@@ -132,4 +132,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default FlashListProductsHome;
+export default FlashListProducts;

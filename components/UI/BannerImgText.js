@@ -1,7 +1,15 @@
-import React from "react";
-import { View, TouchableHighlight, Text } from "react-native";
+import React, { useState, useEffect } from "react";
+import {
+  View,
+  TouchableHighlight,
+  Text,
+  StyleSheet,
+  Dimensions,
+} from "react-native";
 
 import ImageBanner from "./ImageBanner";
+
+const { width } = Dimensions.get("screen");
 
 const BannerImgText = (props) => {
   const {
@@ -10,21 +18,37 @@ const BannerImgText = (props) => {
     srcImage,
     text,
     bannerOffers,
-    style,
     titleSubCategoria,
     resizeMode,
     onPress,
     id,
     underlayColor,
   } = props;
+
+  const [hiddenTitle, setHiddenTitle] = useState(false);
+
+  useEffect(() => {
+    let hidden = false;
+    hidden = text == undefined ? true : false;
+    setHiddenTitle(hidden);
+  }, []);
+
   return (
     <TouchableHighlight
-      style={[bannerOffers, style]}
+      style={[bannerOffers, styles.bannerOffers]}
       onPress={(e) => onPress(e, id)}
       underlayColor={underlayColor ? underlayColor : "#fff"}
     >
       <View>
-        <Text style={titleSubCategoria}>{text}</Text>
+        <Text
+          style={[
+            titleSubCategoria,
+            styles.titleSubCategoria,
+            hiddenTitle ? { display: "none" } : { display: "flex" },
+          ]}
+        >
+          {text}
+        </Text>
 
         <ImageBanner
           srcImage={srcImage}
@@ -36,5 +60,14 @@ const BannerImgText = (props) => {
     </TouchableHighlight>
   );
 };
+
+const styles = StyleSheet.create({
+  titleSubCategoria: {
+    textAlign: "center",
+    fontSize: width * 0.03,
+    fontWeight: "bold",
+    marginBottom: 5,
+  },
+});
 
 export default BannerImgText;

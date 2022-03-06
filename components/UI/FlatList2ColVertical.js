@@ -25,7 +25,8 @@ const FlatList2ColVertical = (props) => {
     productRecommend,
     subTitle,
     onPress,
-    getData
+    getData,
+    onEndReachedThreshold
   } = props;
 
   // console.log(getData)
@@ -43,7 +44,7 @@ const FlatList2ColVertical = (props) => {
         showsVerticalScrollIndicator ={false}
         showsHorizontalScrollIndicator={false}
         onEndReached={getData}
-        // onEndReachedThreshold={0.5}
+        onEndReachedThreshold={onEndReachedThreshold}
 
         renderItem={({ item }) => (
           <TouchableHighlight

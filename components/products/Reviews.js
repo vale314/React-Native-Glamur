@@ -44,6 +44,7 @@ const Reviews = (props) => {
         _.id.toString();
       }}
       showsHorizontalScrollIndicator={false}
+      showsVerticalScrollIndicator={false}
       renderItem={({ item, index }) => (
         <Review
           imgArray={item.imgArray}

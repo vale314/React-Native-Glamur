@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Dimensions, StyleSheet, FlatList } from "react-native";
-import CardImg from "../UI/CardImg";
-import FlatListProductsHorizontal from "../UI/FlatListProductsHorizontal";
+import CardImg from "../../UI/CardImg";
+import FlatListProductsHorizontal from "../../UI/FlatListProductsHorizontal";
 
 const { width, height } = Dimensions.get("screen");
 
@@ -53,7 +53,7 @@ const dataBrands = [
   },
 ];
 
-const BrandFlexList = () => {
+const BrandFlexList = (props) => {
   const onPress = (e, id) => {
     console.log(id);
   };
