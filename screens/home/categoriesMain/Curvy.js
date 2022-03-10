@@ -1,15 +1,16 @@
 import React from "react";
 import { SafeAreaView, StyleSheet, View, ScrollView, Text } from "react-native";
-import FifthBanner from "../../../components/home/curvy/FifthBanner";
 
-import FirstBanner from "../../../components/home/curvy/FirstBanner";
-import FlashListProducts from "../../../components/home/curvy/FlashListProducts";
-import FourthBanner from "../../../components/home/curvy/FourthBanner";
-import NewsProducts from "../../../components/home/curvy/NewsProducts";
-import SecondBanner from "../../../components/home/curvy/SecondBanner";
-import SixthBanner from "../../../components/home/curvy/SixthBanner";
-import SubcategoriesHome from "../../../components/home/curvy/Subcategories";
-import ThirdBanner from "../../../components/home/curvy/ThirdBanner";
+import FifthBanner from "../../../components/home/categoriesMain/curvy/FifthBanner";
+import FirstBanner from "../../../components/home/categoriesMain/curvy/FirstBanner";
+import FlashListProducts from "../../../components/home/categoriesMain/curvy/FlashListProducts";
+import FourthBanner from "../../../components/home/categoriesMain/curvy/FourthBanner";
+import NewsProducts from "../../../components/home/categoriesMain/curvy/NewsProducts";
+import SecondBanner from "../../../components/home/categoriesMain/curvy/SecondBanner";
+import SixthBanner from "../../../components/home/categoriesMain/curvy/SixthBanner";
+import SubcategoriesHome from "../../../components/home/categoriesMain/curvy/Subcategories";
+import ThirdBanner from "../../../components/home/categoriesMain/curvy/ThirdBanner";
+import RecommendProducts from "../../../components/home/categoriesMain/curvy/RecommendProducts";
 
 const Curvy = (props) => {
   return (
@@ -35,6 +36,8 @@ const Curvy = (props) => {
         <SixthBanner {...props} />
 
         <NewsProducts {...props} />
+
+        <RecommendProducts {...props} />
       </ScrollView>
     </View>
   );

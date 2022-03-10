@@ -72,7 +72,7 @@ const RecommendProductsProduct = (props) => {
       "VirtualizedLists should never be nested",
       "Encountered two children with the same key",
     ]);
-    
+
     setDataSource(dataRecommendProductsProduct);
   }, []);
 
@@ -81,29 +81,28 @@ const RecommendProductsProduct = (props) => {
   };
 
   const getData = () => {
-    console.log('getData Recomend');
+    console.log("getData Recomend");
     if (!loading && !isListEnd) {
       setLoading(true);
       // Service to get the data from the server to render https://aboutreact.com/infinite-list-view/
 
-      console.log('https://aboutreact.herokuapp.com/getpost.php?offset='
-      + offset);
+      console.log(
+        "https://aboutreact.herokuapp.com/getpost.php?offset=" + offset
+      );
 
-          if (offset * 3 < 9) {
-            setOffset(offset + 1);
+      if (offset * 3 < 9) {
+        setOffset(offset + 1);
 
-            setDataSource([...dataSource, ...dataRecommendProductsProduct]);
-            setLoading(false);
-          } else {
-            setIsListEnd(true);
-            setLoading(false);
-          }
-
+        setDataSource([...dataSource, ...dataRecommendProductsProduct]);
+        setLoading(false);
+      } else {
+        setIsListEnd(true);
+        setLoading(false);
+      }
     }
   };
 
   return (
-
     <View style={styles.productsRecommend}>
       <Text style={styles.titleRecommend}>Talvez te interese</Text>
 
@@ -112,6 +111,8 @@ const RecommendProductsProduct = (props) => {
         justifyContent={"space-between"}
         width={width * 0.45}
         height={height * 0.24}
+        sizeStar={12}
+        colorStar={"white"}
         productRecommend={styles.productRecommend}
         resizeMode={"cover"}
         productRecommendPrice={styles.productRecommendPrice}
@@ -120,8 +121,7 @@ const RecommendProductsProduct = (props) => {
         onPress={onPress}
         getData={getData}
         onEndReachedThreshold={0.5}
-        />
-        
+      />
     </View>
   );
 };

@@ -6,12 +6,12 @@ import {
   Text,
   TouchableHighlight,
   SafeAreaView,
-  Dimensions
+  Dimensions,
 } from "react-native";
 
 const { width, height } = Dimensions.get("screen");
 
-import ImageBanner from "../UI/ImageBanner";
+import ImageBanner from "./ImageBanner";
 
 const FlatList2ColVertical = (props) => {
   const {
@@ -26,7 +26,7 @@ const FlatList2ColVertical = (props) => {
     subTitle,
     onPress,
     getData,
-    onEndReachedThreshold
+    onEndReachedThreshold,
   } = props;
 
   // console.log(getData)
@@ -41,11 +41,10 @@ const FlatList2ColVertical = (props) => {
         numColumns={2}
         horizontal={false}
         columnWrapperStyle={{ justifyContent: justifyContent }}
-        showsVerticalScrollIndicator ={false}
+        showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
         onEndReached={getData}
         onEndReachedThreshold={onEndReachedThreshold}
-
         renderItem={({ item }) => (
           <TouchableHighlight
             onPress={(e) => onPress(e, item.id)}

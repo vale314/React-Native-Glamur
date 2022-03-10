@@ -99,6 +99,7 @@ const FlatListProductsHorizontal = (props) => {
               />
               <Text style={[styles.productNewsPrice, productNewsPrice]}>
                 {currency}&nbsp;{item.price}
+                {item.categorie ? item.categorie : ""}
               </Text>
             </View>
           </TouchableHighlight>

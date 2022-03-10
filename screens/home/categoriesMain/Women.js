@@ -10,18 +10,18 @@ import {
 import { useSelector } from "react-redux";
 import AppLoading from "expo-app-loading";
 
-import ImagesCarousel from "../../../components/home/women/ImagesCarousel";
-import SubcategoriesHome from "../../../components/home/women/Subcategories";
-import SecondBanner from "../../../components/home/women/SecondBanner";
-import FlashListProducts from "../../../components/home/women/FlashListProducts";
-import FirstBanner from "../../../components/home/women/MiniBanner";
-import TwoCardsHome from "../../../components/home/women/TwoCardsHome";
-import BrandHeader from "../../../components/home/women/BrandHeader";
-import BrandFlexList from "../../../components/home/women/BrandFlexList";
-import ThirdBanner from "../../../components/home/women/ThirdBanner";
-import NewsProducts from "../../../components/home/women/NewsProducts";
-import GlamurCampaingsBanners from "../../../components/home/women/GlamurCampaingsBanners";
-import RecommendProducts from "../../../components/home/RecommendProducts";
+import ImagesCarousel from "../../../components/home/categoriesMain/women/ImagesCarousel";
+import SubcategoriesHome from "../../../components/home/categoriesMain/women/Subcategories";
+import SecondBanner from "../../../components/home/categoriesMain/women/SecondBanner";
+import FlashListProducts from "../../../components/home/categoriesMain/women/FlashListProducts";
+import FirstBanner from "../../../components/home/categoriesMain/women/MiniBanner";
+import TwoCardsHome from "../../../components/home/categoriesMain/women/TwoCardsHome";
+import BrandHeader from "../../../components/home/categoriesMain/women/BrandHeader";
+import BrandFlexList from "../../../components/home/categoriesMain/women/BrandFlexList";
+import ThirdBanner from "../../../components/home/categoriesMain/women/ThirdBanner";
+import NewsProducts from "../../../components/home/categoriesMain/women/NewsProducts";
+import GlamurCampaingsBanners from "../../../components/home/categoriesMain/women/GlamurCampaingsBanners";
+import RecommendProducts from "../../../components/home/categoriesMain/women/RecommendProducts";
 
 const Women = (props) => {
   // Usado solo cuando se sepa utilizar la carga por pestaña adecuada de
