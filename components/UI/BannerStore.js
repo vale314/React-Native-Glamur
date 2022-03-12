@@ -13,7 +13,7 @@ import Card from "./Card";
 import ImageBanner from "./ImageBanner";
 import MiniStar from "./MiniStar";
 
-const { width } = Dimensions.get("screen");
+const { width, height } = Dimensions.get("screen");
 
 const BannerStore = (props) => {
   const {
@@ -35,6 +35,7 @@ const BannerStore = (props) => {
     numberStar,
     sizeStar,
     colorStar,
+    styleViewMain,
   } = props;
 
   const [hiddenTitle, setHiddenTitle] = useState(false);
@@ -46,7 +47,7 @@ const BannerStore = (props) => {
   }, []);
 
   return (
-    <View style={styles.styleTouchable}>
+    <View style={[styles.styleTouchable, styleViewMain]}>
       <TouchableHighlight
         style={[styleTouchable, styles.styleTouchable]}
         onPress={(e) => onPress(e, id)}

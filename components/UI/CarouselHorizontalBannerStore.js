@@ -15,6 +15,7 @@ const CarouselHorizontalBannerStore = (props) => {
           _.id.toString();
         }}
         horizontal
+        showsHorizontalScrollIndicator={false}
         renderItem={({ item }) => (
           <BannerStore
             width={width * 0.33}
@@ -31,6 +32,7 @@ const CarouselHorizontalBannerStore = (props) => {
             numberStar={item.numberStar}
             sizeStar={sizeStar}
             colorStar={colorStar}
+            styleViewMain={styles.viewHeader}
           />
         )}
         ItemSeparatorComponent={() => (
@@ -38,7 +40,7 @@ const CarouselHorizontalBannerStore = (props) => {
             style={{
               flex: 0,
               height: 0,
-              width: width * 0.08,
+              width: width * 0.05,
             }}
           />
         )}
@@ -50,6 +52,10 @@ const CarouselHorizontalBannerStore = (props) => {
 const styles = StyleSheet.create({
   view: {
     flex: 0,
+  },
+
+  viewHeader: {
+    paddingBottom: height * 0.03,
   },
 });
 

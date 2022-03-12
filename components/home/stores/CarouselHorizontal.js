@@ -119,14 +119,15 @@ const data = [
   },
 ];
 
-const CarouselHorizontal = () => {
+const CarouselHorizontal = (props) => {
+  const { styleViewCarousel } = props;
   const onPress = () => {};
 
   return (
-    <View style={styles.viewCarousel}>
+    <View style={[styles.viewCarousel, styleViewCarousel]}>
       <CarouselHorizontalBannerStore
         data={data}
-        width={width * 0.33}
+        width={width * 0.28}
         height={height * 0.13}
         resizeMode={"cover"}
         onPress={onPress}
@@ -139,8 +140,8 @@ const CarouselHorizontal = () => {
 
 const styles = StyleSheet.create({
   viewCarousel: {
-    paddingLeft: width * 0.05,
-    paddingTop: width * 0.07,
+    paddingLeft: width * 0.02,
+    paddingTop: height * 0.01,
   },
 });
 

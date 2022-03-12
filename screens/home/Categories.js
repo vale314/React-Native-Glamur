@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
   },
 
   viewTitle: {
-    marginHorizontal: 12,
+    marginLeft: 5,
     paddingBottom: height * 0.011,
     paddingTop: height * 0.01,
   },

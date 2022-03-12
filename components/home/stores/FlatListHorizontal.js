@@ -158,14 +158,15 @@ const data = [
   },
 ];
 
-const FlatListHorizontal = () => {
+const FlatListHorizontal = (props) => {
+  const { headerComponent } = props;
+
   const [loading, setLoading] = useState(false);
   const [dataSource, setDataSource] = useState([]);
   const [offset, setOffset] = useState(1);
   const [isListEnd, setIsListEnd] = useState(false);
 
   const onPress = () => {};
-
   useEffect(() => {
     setDataSource(data);
   }, []);
@@ -200,10 +201,17 @@ const FlatListHorizontal = () => {
       getData={getData}
       onEndReachedThreshold={0.5}
       onPress={onPress}
+      headerComponent={headerComponent}
+      styleHeaderComponent={style.styleHeaderComponent}
     />
   );
 };
 
-const styles = StyleSheet.create({});
+const style = StyleSheet.create({
+  styleHeaderComponent: {
+    marginBottom: height * 0.01,
+    marginTop: height * 0.019,
+  },
+});
 
 export default FlatListHorizontal;

@@ -63,6 +63,8 @@ const FlatListProductsHorizontal = (props) => {
           _.id.toString();
         }}
         horizontal
+        showsVerticalScrollIndicator={false}
+        showsHorizontalScrollIndicator={false}
         ListFooterComponent={({ item }) => (
           <TouchableHighlight
             onPress={(e) => onPressMore(e)}

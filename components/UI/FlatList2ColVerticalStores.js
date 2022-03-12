@@ -1,6 +1,15 @@
 import React from "react";
-import { StyleSheet, FlatList, SafeAreaView, View } from "react-native";
+import {
+  StyleSheet,
+  FlatList,
+  SafeAreaView,
+  View,
+  Dimensions,
+} from "react-native";
+import CarouselHorizontal from "../home/stores/CarouselHorizontal";
 import BannerStore from "./BannerStore";
+
+const { width, height } = Dimensions.get("screen");
 
 const FlatList2ColVerticalStores = (props) => {
   const {
@@ -13,6 +22,8 @@ const FlatList2ColVerticalStores = (props) => {
     onPress,
     sizeStar,
     colorStar,
+    headerComponent,
+    styleHeaderComponent,
   } = props;
 
   return (
@@ -56,6 +67,8 @@ const FlatList2ColVerticalStores = (props) => {
             }}
           />
         )}
+        ListHeaderComponent={headerComponent}
+        ListHeaderComponentStyle={styleHeaderComponent}
       />
     </SafeAreaView>
   );
@@ -65,27 +78,6 @@ const styles = StyleSheet.create({
   rowProductRecommend: {
     flex: 1,
     flexDirection: "column",
-    // height: height
-  },
-
-  productRecommend: {
-    backgroundColor: "white",
-    marginBottom: 10,
-    borderRadius: 10,
-  },
-
-  productRecommendPrice: {
-    textAlign: "left",
-    paddingLeft: 5,
-    fontWeight: "bold",
-    color: "#000000",
-  },
-
-  productRecommendAux: {
-    textAlign: "left",
-    paddingLeft: 5,
-    fontWeight: "600",
-    color: "#000000",
   },
 });
 

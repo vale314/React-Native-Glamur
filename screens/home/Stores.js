@@ -13,12 +13,7 @@ const { width, height } = Dimensions.get("screen");
 const Stores = () => {
   return (
     <View style={{ flex: 1 }}>
-      {/* <CarouselHorizontal /> */}
-      {/* <ScrollView>
-        <View style={styles.viewFlatList}> */}
-      <FlatListHorizontal />
-      {/* </View>
-      </ScrollView> */}
+      <FlatListHorizontal headerComponent={CarouselHorizontal} />
     </View>
   );
 };
@@ -29,7 +24,7 @@ export const screenOptions = (navData) => {
   return {
     // headerBackTitleVisible: false,
     // headerShown: false,
-    headerTitle: "StoresOverview",
+    headerTitle: "Stores",
     title: "Stores",
     headerTitleAlign: "center",
 
