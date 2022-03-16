@@ -70,15 +70,12 @@ const Recommend = (props) => {
       props.navigation.navigate("Product404Navigator");
       return null;
     }
-    
   }, []);
 
   return (
-
     <View style={styles.viewTitle}>
-        <RecommendProductsProduct  />
+      <RecommendProductsProduct {...props} />
     </View>
-
   );
 };
 
@@ -113,6 +110,6 @@ const styles = StyleSheet.create({
   subDividers1: {
     height: height * 0.003,
   },
-})
+});
 
 export default Recommend;

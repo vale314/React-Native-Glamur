@@ -10,21 +10,23 @@ import FlatListHorizontal from "../../components/home/stores/FlatListHorizontal"
 
 const { width, height } = Dimensions.get("screen");
 
-const Stores = () => {
+const Stores = (props) => {
   return (
-    <View style={{ flex: 1 }}>
-      <FlatListHorizontal headerComponent={CarouselHorizontal} />
+    <View style={{ flex: 1, backgroundColor: "white" }}>
+      <FlatListHorizontal
+        headerComponent={<CarouselHorizontal {...props} />}
+        {...props}
+      />
     </View>
   );
 };
 
 export const screenOptions = (navData) => {
-  var actual = navData.route.name;
   // console.log(navData.navigation.getState().index)
   return {
     // headerBackTitleVisible: false,
     // headerShown: false,
-    headerTitle: "Stores",
+    headerTitle: "Tiendas",
     title: "Stores",
     headerTitleAlign: "center",
 

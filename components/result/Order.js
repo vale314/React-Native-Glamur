@@ -39,7 +39,7 @@ const listOrder = [
 ];
 
 const Order = (props) => {
-  const { setQueryOrder } = props;
+  const { setQueryOrder, queryOrder } = props;
 
   const onPress = (query) => {
     setQueryOrder(query);
@@ -54,7 +54,14 @@ const Order = (props) => {
             style={styles.touchableOptions}
             underlayColor="#fff"
           >
-            <Text style={styles.textOptions}>{i.title}</Text>
+            <Text
+              style={[
+                styles.textOptions,
+                i.query == queryOrder ? { opacity: 1 } : {},
+              ]}
+            >
+              {i.title}
+            </Text>
           </TouchableHighlight>
 
           <Dividers style={styles.subDividers1} />

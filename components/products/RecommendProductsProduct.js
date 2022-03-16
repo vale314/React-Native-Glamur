@@ -64,7 +64,7 @@ const headerComponent = () => (
 );
 
 const RecommendProductsProduct = (props) => {
-  const { tags } = props;
+  const { tags, navigation } = props;
 
   const [loading, setLoading] = useState(false);
   const [dataSource, setDataSource] = useState([]);
@@ -80,8 +80,22 @@ const RecommendProductsProduct = (props) => {
     setDataSource(dataRecommendProductsProduct);
   }, []);
 
-  const onPress = (e, id) => {
-    console.log(id);
+  // const reset = () => {
+  //   props.navigation.reset({
+  //     index: 0,
+  //     routes: [
+  //       {
+  //         name: "ProductNavigator",
+  //         params: {},
+  //       },
+  //     ],
+  //   });
+  // };
+
+  const onPress = (e, item) => {
+    navigation.push("ProductNavigator", {
+      productId: item.id,
+    });
   };
 
   const getData = () => {

@@ -63,7 +63,7 @@ const dataResultProducts = [
 const headerComponent = () => <Text style={styles.titleRecommend}></Text>;
 
 const ResultProducts = (props) => {
-  const { data, queryOrder, queryStyle, queryMaterial } = props;
+  const { data, queryOrder, queryStyle, queryMaterial, navigation } = props;
   const [loading, setLoading] = useState(false);
   const [dataSource, setDataSource] = useState([]);
   const [offset, setOffset] = useState(1);
@@ -71,7 +71,7 @@ const ResultProducts = (props) => {
 
   const flatListRef = useRef(null);
 
-  useEffect(() => {}, [flatListRef]);
+  // useEffect(() => {}, [flatListRef]);
 
   useEffect(() => {
     setDataSource(data);
@@ -90,12 +90,14 @@ const ResultProducts = (props) => {
     }
   }, [queryOrder, queryStyle, queryMaterial]);
 
-  const onPress = (e, id) => {
-    console.log(id);
+  const onPress = (e, item) => {
+    navigation.navigate("ProductNavigator", {
+      productId: item.id,
+    });
   };
 
   const getUrlResult = () => {
-    let url = `${getUrl()}/getpost.php?offset=${offset}&queryOrder=${queryOrder}&queryStyle=${queryStyle}&queryMaterial=${queryMaterial}`;
+    let url = `${getUrl()}/api/search?offset=${offset}&queryOrder=${queryOrder}&queryStyle=${queryStyle}&queryMaterial=${queryMaterial}`;
     return url;
   };
 

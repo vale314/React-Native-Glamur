@@ -35,7 +35,7 @@ const listMaterial = [
 ];
 
 const Material = (props) => {
-  const { setQueryMaterial } = props;
+  const { setQueryMaterial, queryMaterial } = props;
 
   const onPress = (query) => {
     setQueryMaterial(query);
@@ -49,7 +49,14 @@ const Material = (props) => {
             style={styles.touchableOptions}
             underlayColor="#fff"
           >
-            <Text style={styles.textOptions}>{i.title}</Text>
+            <Text
+              style={[
+                styles.textOptions,
+                i.query == queryMaterial ? { opacity: 1 } : {},
+              ]}
+            >
+              {i.title}
+            </Text>
           </TouchableHighlight>
 
           <Dividers style={styles.subDividers1} />

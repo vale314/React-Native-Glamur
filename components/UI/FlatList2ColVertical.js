@@ -49,7 +49,7 @@ const FlatList2ColVertical = (props) => {
         ListHeaderComponent={headerComponent}
         renderItem={({ item }) => (
           <TouchableHighlight
-            onPress={(e) => onPress(e, item.id)}
+            onPress={(e) => onPress(e, item)}
             style={[styles.productRecommend, productRecommend]}
             underlayColor="#fff"
           >

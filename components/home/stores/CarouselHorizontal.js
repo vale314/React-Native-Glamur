@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { View, Dimensions, Text, ScrollView, StyleSheet } from "react-native";
+import getUrl from "../../../utils/url";
 
 import CarouselHorizontalBannerStore from "../../UI/CarouselHorizontalBannerStore";
-import FlatList2ColVerticalStores from "../../UI/FlatList2ColVerticalStores";
 
 const { width, height } = Dimensions.get("screen");
 
-const data = [
+const dataStatic = [
   {
     srcImage: "https://i.imgur.com/rCLewBg.jpg",
     nameStore: "Glamur's store",
@@ -120,8 +120,26 @@ const data = [
 ];
 
 const CarouselHorizontal = (props) => {
-  const { styleViewCarousel } = props;
-  const onPress = () => {};
+  const { styleViewCarousel, navigation } = props;
+  const [data, setData] = useState([]);
+
+  const onPress = (item) => {
+    navigation.navigate("ResultNavigator", { title: item.nameStore });
+  };
+
+  const getUrlResult = () => {
+    let url = `${getUrl()}/api/stores?premium=true`;
+    return url;
+  };
+
+  useEffect(() => {
+    getData();
+  }, []);
+
+  const getData = () => {
+    let url = getUrlResult();
+    setData(dataStatic);
+  };
 
   return (
     <View style={[styles.viewCarousel, styleViewCarousel]}>
@@ -142,6 +160,7 @@ const styles = StyleSheet.create({
   viewCarousel: {
     paddingLeft: width * 0.02,
     paddingTop: height * 0.01,
+    backgroundColor: "white",
   },
 });
 

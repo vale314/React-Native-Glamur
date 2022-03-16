@@ -2,7 +2,7 @@ import React from "react";
 import { View, Dimensions, FlatList, StyleSheet } from "react-native";
 import BannerStore from "./BannerStore";
 
-const { width, height, onPress } = Dimensions.get("screen");
+const { width, height } = Dimensions.get("screen");
 
 const CarouselHorizontalBannerStore = (props) => {
   const { data, resizeMode, sizeStar, colorStar, onPress } = props;
@@ -23,7 +23,7 @@ const CarouselHorizontalBannerStore = (props) => {
             srcImage={item.srcImage}
             text={item.nameStore}
             resizeMode={resizeMode}
-            onPress={onPress}
+            onPress={() => onPress(item)}
             lowPrice={item.lowPrice}
             highPrice={item.highPrice}
             currencySimbol={item.currencySimbol}

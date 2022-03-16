@@ -32,7 +32,7 @@ const Busqueda = (props) => {
   };
 
   const onPressSearch = () => {
-    navigation.navigate("ResultNavigator");
+    navigation.navigate("ResultNavigator", { title: searchPhrase });
   };
 
   return (

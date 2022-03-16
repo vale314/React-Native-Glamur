@@ -47,7 +47,7 @@ const FlatList2ColVerticalStores = (props) => {
             srcImage={item.srcImage}
             text={item.nameStore}
             resizeMode={resizeMode}
-            onPress={onPress}
+            onPress={() => onPress(item)}
             lowPrice={item.lowPrice}
             highPrice={item.highPrice}
             currencySimbol={item.currencySimbol}

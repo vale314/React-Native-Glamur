@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { View, Dimensions, StyleSheet } from "react-native";
-
-import FlatList2ColVerticalStores from "../../UI/FlatList2ColVerticalStores";
+import { Text, Dimensions, StyleSheet } from "react-native";
+import getUrl from "../../../utils/url";
+import FlatList2ColVerticalStores from "../../../components/UI/FlatList2ColVerticalStores";
 
 const { width, height } = Dimensions.get("screen");
 
-const data = [
+const dataStatic = [
   {
     srcImage: "https://i.imgur.com/rCLewBg.jpg",
     nameStore: "Glamur's store",
@@ -159,31 +159,43 @@ const data = [
 ];
 
 const FlatListHorizontal = (props) => {
-  const { headerComponent } = props;
+  const { headerComponent, navigation } = props;
 
   const [loading, setLoading] = useState(false);
-  const [dataSource, setDataSource] = useState([]);
+  const [data, setDataSource] = useState([]);
   const [offset, setOffset] = useState(1);
   const [isListEnd, setIsListEnd] = useState(false);
 
-  const onPress = () => {};
+  const onPress = (item) => {
+    navigation.navigate("ResultNavigator", { title: item.nameStore });
+  };
+
+  const getUrlResult = () => {
+    let url = `${getUrl()}/api/stores?offset=${offset}`;
+    return url;
+  };
+
+  const getDataInitial = () => {
+    let url = getUrlResult();
+    setDataSource(dataStatic);
+  };
+
   useEffect(() => {
-    setDataSource(data);
+    getDataInitial();
   }, []);
 
   const getData = () => {
-    console.log(offset);
     if (!loading && !isListEnd) {
-      setLoading(true);
-      // Service to get the data from the server to render https://aboutreact.com/infinite-list-view/
+      console.log("getData Offset:" + offset);
 
-      // console.log('https://aboutreact.herokuapp.com/getpost.php?offset='
-      // + offset);
+      setLoading(true);
+
+      let url = getUrlResult();
 
       if (offset * 3 < 15) {
         setOffset(offset + 1);
 
-        setDataSource([...dataSource, ...data]);
+        setDataSource([...data, ...dataStatic]);
         setLoading(false);
       } else {
         setIsListEnd(true);
@@ -192,9 +204,11 @@ const FlatListHorizontal = (props) => {
     }
   };
 
+  if (data.length < 1) return <Text>Cargando</Text>;
+
   return (
     <FlatList2ColVerticalStores
-      data={dataSource}
+      data={data}
       width={width * 0.4}
       height={height * 0.18}
       resizeMode={"cover"}

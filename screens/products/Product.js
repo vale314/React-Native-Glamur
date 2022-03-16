@@ -150,7 +150,7 @@ const Product = (props) => {
   };
 
   useEffect(() => {
-    // console.log("Producto: " + params.productId);
+    console.log("Producto: " + params.productId);
 
     //if params doest exist return 404
     if (params == undefined || !params.hasOwnProperty("productId")) {
@@ -265,47 +265,5 @@ const styles = StyleSheet.create({
     height: height * 0.021,
   },
 });
-
-export const screenOptions = (navData) => {
-  return {
-    title: "Info",
-    headerShown: true,
-    headerTitleAlign: "center",
-
-    headerLeft: () => (
-      <HeaderButtons HeaderButtonComponent={HeaderButton}>
-        <Item
-          title="Back"
-          iconName={"chevron-back-outline"}
-          buttonStyle={{ color: "black" }}
-          onPress={() => {
-            navData.navigation.goBack();
-          }}
-        />
-      </HeaderButtons>
-    ),
-
-    headerRight: () => (
-      <HeaderButtons HeaderButtonComponent={HeaderButton} left={true}>
-        <Item
-          title="Search"
-          iconName={"cart-outline"}
-          buttonStyle={{ color: "black" }}
-          onPress={() => {
-            // navData.navigation.navigate("Search");
-          }}
-        />
-        <Item
-          title="Search"
-          iconName={"ellipsis-horizontal-sharp"}
-          buttonStyle={{ color: "black" }}
-          onPress={() => {
-            // navData.navigation.navigate("Search");
-          }}
-        />
-      </HeaderButtons>
-    ),
-  };
-};
 
 export default Product;

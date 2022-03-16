@@ -97,7 +97,19 @@ export const screenOptions = (navData) => {
           iconName={"chevron-back-outline"}
           buttonStyle={{ color: "black" }}
           onPress={() => {
-            navData.navigation.goBack();
+            if (navData.navigation.canGoBack()) {
+              navData.navigation.goBack();
+            } else {
+              navData.navigation.reset({
+                index: 0,
+                routes: [
+                  {
+                    name: "IndexNavigator",
+                    params: {},
+                  },
+                ],
+              });
+            }
           }}
         />
       </HeaderButtons>

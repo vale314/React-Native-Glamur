@@ -72,7 +72,8 @@ const dataResultProductsStatic = [
 
 const { width, height } = Dimensions.get("screen");
 
-const Result = () => {
+const Result = (props) => {
+  const { params } = props.route;
   // Style
   const [optionOpen, setOptionOpen] = useState(0);
   const [queryOrder, setQueryOrder] = useState("recom");
@@ -81,7 +82,7 @@ const Result = () => {
   const [data, setData] = useState([]);
 
   const getUrlResult = () => {
-    let url = `${getUrl()}/getpost.php?offset=0&queryOrder=${queryOrder}&queryStyle=${queryStyle}&queryMaterial=${queryMaterial}`;
+    let url = `${getUrl()}/api/search?offset=0&queryOrder=${queryOrder}&queryStyle=${queryStyle}&queryMaterial=${queryMaterial}`;
     return url;
   };
 
@@ -89,6 +90,12 @@ const Result = () => {
     getData();
     setOptionOpen(0);
   }, [queryOrder, queryStyle, queryMaterial]);
+
+  useEffect(() => {
+    props.navigation.setOptions({
+      title: params.title ? params.title : "Glamur",
+    });
+  }, [params.title, props.navigation]);
 
   //Fetch Initial Data
   useEffect(() => {
@@ -174,19 +181,22 @@ const Result = () => {
       <Dividers style={styles.subDividers1} />
 
       {optionOpen == 1 ? (
-        <Order setQueryOrder={setQueryOrder} />
+        <Order queryOrder={queryOrder} setQueryOrder={setQueryOrder} />
       ) : (
         <View></View>
       )}
 
       {optionOpen == 2 ? (
-        <Style setQueryStyle={setQueryStyle} />
+        <Style queryStyle={queryStyle} setQueryStyle={setQueryStyle} />
       ) : (
         <View></View>
       )}
 
       {optionOpen == 3 ? (
-        <Material setQueryMaterial={setQueryMaterial} />
+        <Material
+          queryMaterial={queryMaterial}
+          setQueryMaterial={setQueryMaterial}
+        />
       ) : (
         <View></View>
       )}
@@ -197,6 +207,7 @@ const Result = () => {
           queryOrder={queryOrder}
           queryStyle={queryStyle}
           queryMaterial={queryMaterial}
+          {...props}
         />
       ) : (
         <Text>Cargando...</Text>
@@ -209,7 +220,6 @@ export const screenOptions = (navData) => {
   return {
     // headerBackTitleVisible: false,
     headerShown: true,
-    headerTitle: "ResultOverview",
     headerTitleAlign: "center",
 
     headerLeft: () => (
