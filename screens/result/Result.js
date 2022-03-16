@@ -1,12 +1,206 @@
-import React from "react";
-import { View, Text } from "react-native";
+import React, { useState, useEffect } from "react";
+import {
+  View,
+  Text,
+  Dimensions,
+  StyleSheet,
+  TouchableHighlight,
+} from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
+
 import HeaderButton from "../../components/UI/HeaderButton";
+import Dividers from "../../components/UI/Dividers";
+import Order from "../../components/result/Order";
+import Style from "../../components/result/Style";
+import Material from "../../components/result/Material";
+import ResultProducts from "../../components/result/ResultProducts";
+import getUrl from "../../utils/url";
+
+const dataResultProductsStatic = [
+  {
+    id: 10,
+    img: "https://i.imgur.com/yAdsj5q.png",
+    price: "1,498.00",
+  },
+  {
+    id: 20,
+    img: "https://i.imgur.com/BiRttSD.png",
+    price: "165",
+  },
+  {
+    id: 30,
+    img: "https://i.imgur.com/sbSDXJP.png",
+    price: "390",
+  },
+  {
+    id: 40,
+    img: "https://i.imgur.com/oTKMLWO.png",
+    price: "390",
+  },
+  {
+    id: 50,
+    img: "https://i.imgur.com/TSur9xm.png",
+    price: "328",
+  },
+  {
+    id: 60,
+    img: "https://i.imgur.com/FCeIufY.png",
+    price: "454",
+  },
+  {
+    id: 70,
+    img: "https://i.imgur.com/i4ookYe.png",
+    price: "348",
+  },
+  {
+    id: 80,
+    img: "https://i.imgur.com/ZEthunu.png",
+    price: "404",
+  },
+  {
+    id: 90,
+    img: "https://i.imgur.com/OGTswXR.png",
+    price: "284",
+  },
+  {
+    id: 100,
+    img: "https://i.imgur.com/YoL2QCc.png",
+    price: "292",
+  },
+];
+
+const { width, height } = Dimensions.get("screen");
 
 const Result = () => {
+  // Style
+  const [optionOpen, setOptionOpen] = useState(0);
+  const [queryOrder, setQueryOrder] = useState("recom");
+  const [queryStyle, setQueryStyle] = useState("all");
+  const [queryMaterial, setQueryMaterial] = useState("all");
+  const [data, setData] = useState([]);
+
+  const getUrlResult = () => {
+    let url = `${getUrl()}/getpost.php?offset=0&queryOrder=${queryOrder}&queryStyle=${queryStyle}&queryMaterial=${queryMaterial}`;
+    return url;
+  };
+
+  useEffect(() => {
+    getData();
+    setOptionOpen(0);
+  }, [queryOrder, queryStyle, queryMaterial]);
+
+  //Fetch Initial Data
+  useEffect(() => {
+    getData();
+  }, []);
+
+  const getData = () => {
+    let url = getUrlResult();
+    setData(dataResultProductsStatic);
+  };
+
+  //Style
+  const onPress = (itemN) => {
+    if (optionOpen != itemN) setOptionOpen(itemN);
+    else setOptionOpen(0);
+  };
+
   return (
-    <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-      <Text>Result Screen</Text>
+    <View style={{ flex: 1, backgroundColor: "white" }}>
+      <View style={styles.viewMain}>
+        <View style={styles.viewRowFirst}>
+          <View style={styles.viewRowOption}>
+            <TouchableHighlight
+              style={styles.touchableButton}
+              onPress={() => onPress(1)}
+              underlayColor="#fff"
+            >
+              <Text style={styles.text}>
+                Ordenar{" "}
+                <Ionicons
+                  name={"chevron-down-outline"}
+                  size={12}
+                  color={"black"}
+                />
+              </Text>
+            </TouchableHighlight>
+
+            <TouchableHighlight
+              style={styles.touchableButton}
+              onPress={() => onPress(2)}
+              underlayColor="#fff"
+            >
+              <Text style={styles.text}>
+                Estilo{" "}
+                <Ionicons
+                  name={"chevron-down-outline"}
+                  size={12}
+                  color={"black"}
+                />
+              </Text>
+            </TouchableHighlight>
+
+            <TouchableHighlight
+              style={styles.touchableButton}
+              onPress={() => onPress(3)}
+              underlayColor="#fff"
+            >
+              <Text style={styles.text}>
+                Material{" "}
+                <Ionicons
+                  name={"chevron-down-outline"}
+                  size={12}
+                  color={"black"}
+                />
+              </Text>
+            </TouchableHighlight>
+          </View>
+          <View style={styles.viewRowFilters}>
+            <TouchableHighlight
+              style={styles.touchableButton}
+              onPress={() => onPress(4)}
+              underlayColor="#fff"
+            >
+              <Text style={styles.text}>
+                Filtro{" "}
+                <Ionicons name={"funnel-outline"} size={12} color={"black"} />
+              </Text>
+            </TouchableHighlight>
+          </View>
+        </View>
+      </View>
+
+      <Dividers style={styles.subDividers1} />
+
+      {optionOpen == 1 ? (
+        <Order setQueryOrder={setQueryOrder} />
+      ) : (
+        <View></View>
+      )}
+
+      {optionOpen == 2 ? (
+        <Style setQueryStyle={setQueryStyle} />
+      ) : (
+        <View></View>
+      )}
+
+      {optionOpen == 3 ? (
+        <Material setQueryMaterial={setQueryMaterial} />
+      ) : (
+        <View></View>
+      )}
+
+      {data.length != 0 ? (
+        <ResultProducts
+          data={data}
+          queryOrder={queryOrder}
+          queryStyle={queryStyle}
+          queryMaterial={queryMaterial}
+        />
+      ) : (
+        <Text>Cargando...</Text>
+      )}
     </View>
   );
 };
@@ -14,7 +208,7 @@ const Result = () => {
 export const screenOptions = (navData) => {
   return {
     // headerBackTitleVisible: false,
-    // headerShown: false,
+    headerShown: true,
     headerTitle: "ResultOverview",
     headerTitleAlign: "center",
 
@@ -25,7 +219,7 @@ export const screenOptions = (navData) => {
           iconName={"chevron-back-outline"}
           buttonStyle={{ color: "black" }}
           onPress={() => {
-            navData.navigation.goBack();
+            navData.navigation.navigate("Home");
           }}
         />
       </HeaderButtons>
@@ -42,9 +236,61 @@ export const screenOptions = (navData) => {
             // console.log("search");
           }}
         />
+        <Item
+          title="Search"
+          iconName={"cart-outline"}
+          buttonStyle={{ color: "black" }}
+          onPress={() => {
+            navData.navigation.navigate("Search");
+            // console.log("search");
+          }}
+        />
       </HeaderButtons>
     ),
   };
 };
+
+const styles = StyleSheet.create({
+  subDividers1: {
+    height: height * 0.0009,
+    opacity: 0.1,
+  },
+
+  viewMain: {
+    flex: 0.07,
+    backgroundColor: "white",
+  },
+
+  viewRowOption: {
+    flex: 0.8,
+    flexDirection: "row",
+    justifyContent: "space-around",
+    alignItems: "center",
+  },
+
+  viewRowFirst: {
+    flex: 1,
+    flexDirection: "row",
+    paddingVertical: height * 0.012,
+  },
+
+  viewRowFilters: {
+    flex: 0.2,
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  touchableButton: {
+    flex: 0,
+  },
+
+  text: {
+    fontSize: width * 0.037,
+    textTransform: "capitalize",
+    fontWeight: "500",
+    opacity: 0.6,
+  },
+});
 
 export default Result;

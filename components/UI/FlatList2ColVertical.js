@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import {
   StyleSheet,
   View,
@@ -27,13 +27,14 @@ const FlatList2ColVertical = (props) => {
     onPress,
     getData,
     onEndReachedThreshold,
+    headerComponent,
+    flatListRef,
   } = props;
-
-  // console.log(getData)
 
   return (
     <SafeAreaView style={styles.rowProductRecommend}>
       <FlatList
+        ref={flatListRef}
         data={data}
         keyExtractor={(_, i) => {
           _.id.toString();
@@ -45,6 +46,7 @@ const FlatList2ColVertical = (props) => {
         showsHorizontalScrollIndicator={false}
         onEndReached={getData}
         onEndReachedThreshold={onEndReachedThreshold}
+        ListHeaderComponent={headerComponent}
         renderItem={({ item }) => (
           <TouchableHighlight
             onPress={(e) => onPress(e, item.id)}

@@ -1,0 +1,166 @@
+import React, { useEffect, useState, useRef } from "react";
+import { StyleSheet, Dimensions, View, Text, LogBox } from "react-native";
+
+import getUrl from "../../utils/url";
+
+import FlatList2ColVertical from "../UI/FlatList2ColVertical";
+
+const { width, height } = Dimensions.get("screen");
+
+const dataResultProducts = [
+  {
+    id: 10,
+    img: "https://i.imgur.com/yAdsj5q.png",
+    price: "1,498.00",
+  },
+  {
+    id: 20,
+    img: "https://i.imgur.com/BiRttSD.png",
+    price: "165",
+  },
+  {
+    id: 30,
+    img: "https://i.imgur.com/sbSDXJP.png",
+    price: "390",
+  },
+  {
+    id: 40,
+    img: "https://i.imgur.com/oTKMLWO.png",
+    price: "390",
+  },
+  {
+    id: 50,
+    img: "https://i.imgur.com/TSur9xm.png",
+    price: "328",
+  },
+  {
+    id: 60,
+    img: "https://i.imgur.com/FCeIufY.png",
+    price: "454",
+  },
+  {
+    id: 70,
+    img: "https://i.imgur.com/i4ookYe.png",
+    price: "348",
+  },
+  {
+    id: 80,
+    img: "https://i.imgur.com/ZEthunu.png",
+    price: "404",
+  },
+  {
+    id: 90,
+    img: "https://i.imgur.com/OGTswXR.png",
+    price: "284",
+  },
+  {
+    id: 100,
+    img: "https://i.imgur.com/YoL2QCc.png",
+    price: "292",
+  },
+];
+
+const headerComponent = () => <Text style={styles.titleRecommend}></Text>;
+
+const ResultProducts = (props) => {
+  const { data, queryOrder, queryStyle, queryMaterial } = props;
+  const [loading, setLoading] = useState(false);
+  const [dataSource, setDataSource] = useState([]);
+  const [offset, setOffset] = useState(1);
+  const [isListEnd, setIsListEnd] = useState(false);
+
+  const flatListRef = useRef(null);
+
+  useEffect(() => {}, [flatListRef]);
+
+  useEffect(() => {
+    setDataSource(data);
+  }, []);
+
+  useEffect(() => {
+    setDataSource(data);
+
+    setOffset(1);
+    setIsListEnd(false);
+
+    if (dataSource.length != 0) {
+      flatListRef.current.scrollToIndex({
+        index: 0,
+      });
+    }
+  }, [queryOrder, queryStyle, queryMaterial]);
+
+  const onPress = (e, id) => {
+    console.log(id);
+  };
+
+  const getUrlResult = () => {
+    let url = `${getUrl()}/getpost.php?offset=${offset}&queryOrder=${queryOrder}&queryStyle=${queryStyle}&queryMaterial=${queryMaterial}`;
+    return url;
+  };
+
+  const getData = () => {
+    if (!loading && !isListEnd) {
+      console.log("getData Offset:" + offset);
+      setLoading(true);
+
+      let url = getUrlResult();
+
+      if (offset * 3 < 9) {
+        setOffset(offset + 1);
+
+        setDataSource([...dataSource, ...dataResultProducts]);
+        setLoading(false);
+      } else {
+        setIsListEnd(true);
+        setLoading(false);
+      }
+    }
+  };
+
+  return (
+    <View style={styles.productsRecommend}>
+      <FlatList2ColVertical
+        flatListRef={flatListRef}
+        headerComponent={headerComponent}
+        data={dataSource}
+        justifyContent={"space-around"}
+        width={width * 0.47}
+        height={height * 0.29}
+        productRecommend={styles.productRecommend}
+        resizeMode={"cover"}
+        productRecommendPrice={styles.productRecommendPrice}
+        productRecommendAux={styles.productRecommendAux}
+        onPress={onPress}
+        getData={getData}
+        onEndReachedThreshold={0.5}
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  productRecommend: {
+    width: width * 0.47,
+    height: height * 0.33,
+  },
+
+  productRecommendPrice: {
+    fontSize: width * 0.036,
+  },
+
+  productRecommendAux: {
+    display: "none",
+  },
+
+  productsRecommend: {
+    flex: 1,
+  },
+
+  titleRecommend: {
+    height: height * 0.013,
+    display: "flex",
+  },
+});
+
+export default ResultProducts;

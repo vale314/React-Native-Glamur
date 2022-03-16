@@ -59,6 +59,10 @@ const dataRecommendProductsProduct = [
   },
 ];
 
+const headerComponent = () => (
+  <Text style={styles.titleRecommend}>Talvez te interese</Text>
+);
+
 const RecommendProductsProduct = (props) => {
   const { tags } = props;
 
@@ -104,9 +108,8 @@ const RecommendProductsProduct = (props) => {
 
   return (
     <View style={styles.productsRecommend}>
-      <Text style={styles.titleRecommend}>Talvez te interese</Text>
-
       <FlatList2ColVertical
+        headerComponent={headerComponent}
         data={dataSource}
         justifyContent={"space-between"}
         width={width * 0.45}
