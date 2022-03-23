@@ -11,10 +11,10 @@ import { Ionicons } from "@expo/vector-icons";
 const { width } = Dimensions.get("screen");
 
 const HeaderReviews = (props) => {
-  const { numReviews } = props;
+  const { numReviews, navigation } = props;
 
   const onPress = () => {
-    console.log("Reviews");
+    navigation.jumpTo("ReviewsOverview");
   };
 
   return (

@@ -100,7 +100,6 @@ const ReviewsScreen = (props) => {
   }, []);
 
   const getData = () => {
-    console.log(offset);
     if (!loading && !isListEnd) {
       // console.log('getData');
       setLoading(true);
@@ -109,25 +108,24 @@ const ReviewsScreen = (props) => {
       // console.log('https://aboutreact.herokuapp.com/getpost.php?offset='
       // + offset);
 
-          if (offset * 3 < 9) {
-            setOffset(offset + 1);
+      if (offset * 3 < 9) {
+        setOffset(offset + 1);
 
-            setDataSource([...dataSource, ...reviews]);
-            setLoading(false);
-          } else {
-            setIsListEnd(true);
-            setLoading(false);
-          }
-
+        setDataSource([...dataSource, ...reviews]);
+        setLoading(false);
+      } else {
+        setIsListEnd(true);
+        setLoading(false);
+      }
     }
   };
-  
+
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-     <Dividers style={styles.subDividers1} />
-        <View style={styles.viewTitle}>
-          <Reviews reviews={dataSource} {...props} getData={getData}/>
-        </View>
+      <Dividers style={styles.subDividers1} />
+      <View style={styles.viewTitle}>
+        <Reviews reviews={dataSource} {...props} getData={getData} />
+      </View>
     </View>
   );
 };
@@ -163,6 +161,6 @@ const styles = StyleSheet.create({
   subDividers1: {
     height: height * 0.003,
   },
-})
+});
 
 export default ReviewsScreen;

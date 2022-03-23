@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   View,
   StyleSheet,
@@ -8,18 +8,57 @@ import {
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import { useDispatch } from "react-redux";
 
+import getEnvVars from "../../environment";
 import * as adActions from "../../store/actions/ad";
 
 import HeaderButton from "../../components/UI/HeaderButton";
-import Colors from "../../constants/Colors";
+
+const { apiUrl } = getEnvVars();
 
 const Add = () => {
   const dispatch = useDispatch();
 
+  const [img, setImg] = useState({
+    url: null,
+    title: "",
+    query: "",
+    store: false,
+  });
+
   const onPress = (e) => {
-    console.log("add");
+    if (img.url != null) {
+      var action = adActions.setParams(img.title, img.query, img.store);
+
+      dispatch(action);
+
+      dispatch(adActions.check_add());
+    }
   };
 
+  useEffect(async () => {
+    fetch(`${apiUrl}/api/ad`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    })
+      .then((response) => response.json())
+      .then((resData) => {
+        if (!resData.error) {
+          var aux = {
+            url: apiUrl + resData.ad.url,
+            title: resData.ad.title,
+            query: resData.ad.query,
+            store: resData.ad.store,
+          };
+
+          setImg(aux);
+        }
+      })
+      .catch((err) => console.error(err));
+  }, []);
+
+  // "https://i.imgur.com/f6OJd7J.png"
   return (
     <TouchableHighlight
       onPress={onPress}
@@ -28,7 +67,7 @@ const Add = () => {
     >
       <View style={styles.view}>
         <ImageBackground
-          source={{ uri: "https://i.imgur.com/f6OJd7J.png" }}
+          source={{ uri: img.url }}
           resizeMode="cover"
           style={styles.image}
         ></ImageBackground>
@@ -44,18 +83,6 @@ export const screenOptions = (navData) => {
     // headerBackTitleVisible: false,
     // headerShown: false,
     headerTitle: "",
-
-    // headerLeft: () => (
-    //   <HeaderButtons HeaderButtonComponent={HeaderButton}>
-    //     <Item
-    //       title="Menu"
-    //       iconName={"ios-menu"}
-    //       onPress={() => {
-    //         navData.navigation.toggleDrawer();
-    //       }}
-    //     />
-    //   </HeaderButtons>
-    // ),
     headerTransparent: true,
     headerStyle: {
       backgroundColor: "transparent",

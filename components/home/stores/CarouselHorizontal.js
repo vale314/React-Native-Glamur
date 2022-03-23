@@ -15,6 +15,9 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    type: "list",
+    store: true,
+    query: "glamurstore",
     id: 1,
   },
   {
@@ -25,6 +28,9 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    type: "list",
+    store: true,
+    query: "glamurstore",
     id: 2,
   },
   {
@@ -35,6 +41,9 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    type: "list",
+    store: true,
+    query: "glamurstore",
     id: 3,
   },
   {
@@ -45,6 +54,9 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    type: "list",
+    store: true,
+    query: "glamurstore",
     id: 4,
   },
   {
@@ -55,6 +67,9 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    type: "list",
+    store: true,
+    query: "glamurstore",
     id: 5,
   },
   {
@@ -65,6 +80,9 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    type: "list",
+    store: true,
+    query: "glamurstore",
     id: 6,
   },
   {
@@ -75,6 +93,9 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    type: "list",
+    store: true,
+    query: "glamurstore",
     id: 7,
   },
   {
@@ -85,6 +106,9 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    type: "list",
+    store: true,
+    query: "glamurstore",
     id: 8,
   },
   {
@@ -95,6 +119,9 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    type: "list",
+    store: true,
+    query: "glamurstore",
     id: 9,
   },
   {
@@ -105,6 +132,9 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    type: "list",
+    store: true,
+    query: "glamurstore",
     id: 10,
   },
   {
@@ -115,7 +145,62 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    type: "list",
+    store: true,
+    query: "glamurstore",
     id: 11,
+  },
+  {
+    srcImage: "https://i.imgur.com/rCLewBg.jpg",
+    nameStore: "Glamur's store",
+    lowPrice: 30,
+    highPrice: 500,
+    currencySimbol: "$",
+    isDeluxe: "deluxe",
+    numberStar: "4.9",
+    type: "list",
+    store: true,
+    query: "glamurstore",
+    id: 12,
+  },
+  {
+    srcImage: "https://i.imgur.com/rCLewBg.jpg",
+    nameStore: "Glamur's store",
+    lowPrice: 30,
+    highPrice: 500,
+    currencySimbol: "$",
+    isDeluxe: "deluxe",
+    numberStar: "4.9",
+    type: "list",
+    store: true,
+    query: "glamurstore",
+    id: 13,
+  },
+  {
+    srcImage: "https://i.imgur.com/rCLewBg.jpg",
+    nameStore: "Glamur's store",
+    lowPrice: 30,
+    highPrice: 500,
+    currencySimbol: "$",
+    isDeluxe: "deluxe",
+    numberStar: "4.9",
+    type: "list",
+    store: true,
+    query: "glamurstore",
+    id: 14,
+  },
+  {
+    srcImage: "https://i.imgur.com/rCLewBg.jpg",
+    nameStore: "Glamur's store",
+    lowPrice: 30,
+    highPrice: 500,
+    currencySimbol: "$",
+    isDeluxe: "deluxe",
+    numberStar: "4.9",
+    type: "list",
+    store: true,
+    query: "glamurstore",
+    id: 15,
   },
 ];
 
@@ -124,11 +209,15 @@ const CarouselHorizontal = (props) => {
   const [data, setData] = useState([]);
 
   const onPress = (item) => {
-    navigation.navigate("ResultNavigator", { title: item.nameStore });
+    navigation.navigate("ResultNavigator", {
+      title: item.nameStore,
+      store: item.store,
+      query: item.query,
+    });
   };
 
   const getUrlResult = () => {
-    let url = `${getUrl()}/api/stores?premium=true`;
+    let url = `${getUrl()}/api/stores?premium=true&nummax=10`;
     return url;
   };
 

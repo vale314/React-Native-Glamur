@@ -115,7 +115,7 @@ export const screenOptions = (navData) => {
     // headerBackTitleVisible: false,
     // headerShown: false,
     headerTitle: "GLAMUR",
-    title: "Home",
+    title: "Inicio",
     headerTitleAlign: "center",
 
     tabBarIcon: () => {

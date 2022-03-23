@@ -16,6 +16,8 @@ import Style from "../../components/result/Style";
 import Material from "../../components/result/Material";
 import ResultProducts from "../../components/result/ResultProducts";
 import getUrl from "../../utils/url";
+import usePrevious from "../../utils/functions";
+import Loading from "../../components/utils/Loading";
 
 const dataResultProductsStatic = [
   {
@@ -79,16 +81,31 @@ const Result = (props) => {
   const [queryOrder, setQueryOrder] = useState("recom");
   const [queryStyle, setQueryStyle] = useState("all");
   const [queryMaterial, setQueryMaterial] = useState("all");
+  const [query, setQuery] = useState("");
+  const [store, setStore] = useState(undefined);
   const [data, setData] = useState([]);
 
+  const prevOrder = usePrevious(queryOrder);
+  const prevStyle = usePrevious(queryStyle);
+  const prevMaterial = usePrevious(queryMaterial);
+  const prevQuery = usePrevious(query);
+  const prevStore = usePrevious(store);
+
   const getUrlResult = () => {
-    let url = `${getUrl()}/api/search?offset=0&queryOrder=${queryOrder}&queryStyle=${queryStyle}&queryMaterial=${queryMaterial}`;
+    let url = `${getUrl()}/api/search?offset=0&store=${store}&query=${query}&queryOrder=${queryOrder}&queryStyle=${queryStyle}&queryMaterial=${queryMaterial}`;
     return url;
   };
 
   useEffect(() => {
-    getData();
-    setOptionOpen(0);
+    if (
+      prevOrder != undefined &&
+      (prevOrder != queryOrder ||
+        prevStyle != queryStyle ||
+        prevMaterial != queryMaterial)
+    ) {
+      getData();
+      setOptionOpen(0);
+    } else return;
   }, [queryOrder, queryStyle, queryMaterial]);
 
   useEffect(() => {
@@ -99,11 +116,25 @@ const Result = (props) => {
 
   //Fetch Initial Data
   useEffect(() => {
-    getData();
+    if (params != undefined) {
+      if (params.hasOwnProperty("store")) {
+        setStore(params.store);
+      }
+      if (params.hasOwnProperty("query")) {
+        setQuery(params.query);
+      }
+      getData();
+    }
+    return null;
   }, []);
+
+  useEffect(() => {
+    if (prevStore != store && prevQuery != query) getData();
+  }, [store, query]);
 
   const getData = () => {
     let url = getUrlResult();
+    console.log(url);
     setData(dataResultProductsStatic);
   };
 
@@ -207,10 +238,12 @@ const Result = (props) => {
           queryOrder={queryOrder}
           queryStyle={queryStyle}
           queryMaterial={queryMaterial}
+          query={query}
+          store={store}
           {...props}
         />
       ) : (
-        <Text>Cargando...</Text>
+        <Loading />
       )}
     </View>
   );

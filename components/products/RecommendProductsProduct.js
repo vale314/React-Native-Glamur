@@ -59,12 +59,12 @@ const dataRecommendProductsProduct = [
   },
 ];
 
-const headerComponent = () => (
+const headerComponentAux = () => (
   <Text style={styles.titleRecommend}>Talvez te interese</Text>
 );
 
 const RecommendProductsProduct = (props) => {
-  const { tags, navigation } = props;
+  const { tags, navigation, headerComponent, setScrollY } = props;
 
   const [loading, setLoading] = useState(false);
   const [dataSource, setDataSource] = useState([]);
@@ -79,18 +79,6 @@ const RecommendProductsProduct = (props) => {
 
     setDataSource(dataRecommendProductsProduct);
   }, []);
-
-  // const reset = () => {
-  //   props.navigation.reset({
-  //     index: 0,
-  //     routes: [
-  //       {
-  //         name: "ProductNavigator",
-  //         params: {},
-  //       },
-  //     ],
-  //   });
-  // };
 
   const onPress = (e, item) => {
     navigation.push("ProductNavigator", {
@@ -120,12 +108,19 @@ const RecommendProductsProduct = (props) => {
     }
   };
 
+  const onScroll = (e) => {
+    if (setScrollY) setScrollY(e.nativeEvent.contentOffset.y);
+  };
+
   return (
     <View style={styles.productsRecommend}>
       <FlatList2ColVertical
-        headerComponent={headerComponent}
+        headerComponent={
+          headerComponent == undefined ? headerComponentAux : headerComponent
+        }
         data={dataSource}
-        justifyContent={"space-between"}
+        onScroll={onScroll}
+        justifyContent={"space-around"}
         width={width * 0.45}
         height={height * 0.24}
         sizeStar={12}

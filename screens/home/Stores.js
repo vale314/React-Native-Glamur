@@ -27,7 +27,7 @@ export const screenOptions = (navData) => {
     // headerBackTitleVisible: false,
     // headerShown: false,
     headerTitle: "Tiendas",
-    title: "Stores",
+    title: "Tiendas",
     headerTitleAlign: "center",
 
     tabBarIcon: () => {

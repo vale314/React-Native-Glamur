@@ -63,7 +63,15 @@ const dataResultProducts = [
 const headerComponent = () => <Text style={styles.titleRecommend}></Text>;
 
 const ResultProducts = (props) => {
-  const { data, queryOrder, queryStyle, queryMaterial, navigation } = props;
+  const {
+    data,
+    query,
+    store,
+    queryOrder,
+    queryStyle,
+    queryMaterial,
+    navigation,
+  } = props;
   const [loading, setLoading] = useState(false);
   const [dataSource, setDataSource] = useState([]);
   const [offset, setOffset] = useState(1);
@@ -97,16 +105,17 @@ const ResultProducts = (props) => {
   };
 
   const getUrlResult = () => {
-    let url = `${getUrl()}/api/search?offset=${offset}&queryOrder=${queryOrder}&queryStyle=${queryStyle}&queryMaterial=${queryMaterial}`;
+    let url = `${getUrl()}/api/search?offset=${offset}&store=${store}&query=${query}&queryOrder=${queryOrder}&queryStyle=${queryStyle}&queryMaterial=${queryMaterial}`;
     return url;
   };
 
   const getData = () => {
     if (!loading && !isListEnd) {
-      console.log("getData Offset:" + offset);
+      // console.log("getData Offset:" + offset);
       setLoading(true);
 
       let url = getUrlResult();
+      console.log(url);
 
       if (offset * 3 < 9) {
         setOffset(offset + 1);

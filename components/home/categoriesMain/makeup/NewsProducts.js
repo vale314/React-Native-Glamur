@@ -68,7 +68,7 @@ const NewsProducts = () => {
   };
 
   const onPress = (e, id) => {
-    console.log(id);
+    console.log(item.id);
   };
 
   const onPressTitle = () => {

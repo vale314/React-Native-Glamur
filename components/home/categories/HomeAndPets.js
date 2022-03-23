@@ -9,53 +9,67 @@ const dataBrands = [
   {
     id: 1,
     img: "https://i.imgur.com/aDaPzYz.png",
-    categorie: "SHEGLAM",
+    categorie: "Dormitorio",
+    query: "dormitorio",
   },
   {
     id: 2,
     img: "https://i.imgur.com/K04kqOD.png",
-    categorie: "MOTF",
+    categorie: "Cocina",
+    query: "cocina",
   },
   {
     id: 3,
     img: "https://i.imgur.com/uzBkCph.png",
-    categorie: "EMERY ROSE",
+    categorie: "Baño",
+    query: "baño",
   },
   {
     id: 4,
     img: "https://i.imgur.com/KpW1ztS.png",
-    categorie: "DAZY",
+    categorie: "Sala",
+    query: "sala",
   },
   {
     id: 5,
     img: "https://i.imgur.com/ZvPVZrV.png",
-    categorie: "CUCCO",
+    categorie: "Exterior",
+    query: "exterior",
   },
   {
     id: 6,
     img: "https://i.imgur.com/j5OXbKn.png",
-    categorie: "LUVLETTE",
+    categorie: "Cojines",
+    query: "cojines",
   },
   {
     id: 7,
     img: "https://i.imgur.com/UKqtfjD.png",
-    categorie: "PETSIN",
+    categorie: "Decoracion",
+    query: "decoracion",
   },
   {
     id: 8,
     img: "https://i.imgur.com/UwpDwFB.png",
-    categorie: "SLOWW SUNDAY",
+    categorie: "Mural",
+    query: "mural",
   },
   {
     id: 8,
     img: "https://i.imgur.com/MqeXzei.png",
-    categorie: "GLOWMODE",
+    categorie: "Cortinas",
+    query: "cortinas",
   },
 ];
 
 const HomeAndPets = (props) => {
-  const onPress = (e, id) => {
-    console.log(id);
+  const { navigation } = props;
+  const onPress = (e, item) => {
+    navigation.navigate("ResultNavigator", {
+      title: item.categorie,
+      store: false,
+      query: item.query,
+    });
   };
 
   return (

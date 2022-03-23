@@ -9,6 +9,7 @@ import {
 } from "react-native";
 import { useSelector } from "react-redux";
 import AppLoading from "expo-app-loading";
+import { useDispatch } from "react-redux";
 
 import ImagesCarousel from "../../../components/home/categoriesMain/women/ImagesCarousel";
 import SubcategoriesHome from "../../../components/home/categoriesMain/women/Subcategories";
@@ -23,7 +24,28 @@ import NewsProducts from "../../../components/home/categoriesMain/women/NewsProd
 import GlamurCampaingsBanners from "../../../components/home/categoriesMain/women/GlamurCampaingsBanners";
 import RecommendProducts from "../../../components/home/categoriesMain/women/RecommendProducts";
 
+import * as adActions from "../../../store/actions/ad";
+
 const Women = (props) => {
+  const { navigation } = props;
+  const dispatch = useDispatch();
+
+  const adProps = useSelector((state) => state.ad);
+
+  useEffect(() => {
+    if (adProps.title != "") {
+      setTimeout(() => {
+        navigation.navigate("ResultNavigator", {
+          title: adProps.title,
+          store: adProps.store,
+          query: adProps.query,
+        });
+
+        dispatch(adActions.removeParams());
+      }, 1000);
+    }
+  }, [adProps]);
+
   // Usado solo cuando se sepa utilizar la carga por pestaña adecuada de
   // momento se cargara todas las ventanas de categories completas
 
@@ -87,7 +109,7 @@ export const screenOptions = (navData) => {
     // headerBackTitleVisible: false,
     // headerShown: false,
 
-    title: "Women",
+    title: "Mujer",
   };
 };
 

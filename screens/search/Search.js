@@ -26,13 +26,18 @@ const Busqueda = (props) => {
 
   const [isBestResult, setIsBestResult] = useState(true);
   const [isMostNew, setIsMostNew] = useState(false);
+  const [isStore, setIsStore] = useState(false);
 
   const onPress = () => {
     navigation.toggleDrawer();
   };
 
   const onPressSearch = () => {
-    navigation.navigate("ResultNavigator", { title: searchPhrase });
+    navigation.navigate("ResultNavigator", {
+      title: searchPhrase,
+      store: isStore,
+      query: searchPhrase,
+    });
   };
 
   return (
@@ -93,11 +98,11 @@ const Busqueda = (props) => {
                 <Dividers style={styles.subDividers1} />
 
                 <View style={styles.viewBlockRow}>
-                  <Text style={styles.itemBlock}>Estrellas</Text>
+                  <Text style={styles.itemBlock}>Tienda</Text>
                   <View style={styles.viewItemCheckbox}>
                     <Checkbox
-                      value={isMostNew}
-                      onValueChange={setIsMostNew}
+                      value={isStore}
+                      onValueChange={setIsStore}
                       style={styles.checkbox}
                       color={"#5A7BEF"}
                     />

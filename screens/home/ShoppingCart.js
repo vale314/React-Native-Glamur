@@ -19,8 +19,8 @@ export const screenOptions = (navData) => {
   return {
     // headerBackTitleVisible: false,
     // headerShown: false,
-    headerTitle: "ShoppingCartOverview",
-    title: "Cart",
+    headerTitle: "Carrito",
+    title: "Carrito",
     headerTitleAlign: "center",
 
     tabBarIcon: () => {

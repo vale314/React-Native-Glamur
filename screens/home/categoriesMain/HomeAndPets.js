@@ -48,7 +48,7 @@ export const screenOptions = (navData) => {
     // headerBackTitleVisible: false,
     // headerShown: false,
 
-    title: "Home and pets",
+    title: "Hogas y Mascotas",
   };
 };
 

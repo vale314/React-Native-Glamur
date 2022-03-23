@@ -9,53 +9,61 @@ const dataBrands = [
   {
     id: 1,
     img: "https://i.imgur.com/aDaPzYz.png",
-    categorie: "SHEGLAM",
+    categorie: "Maquillaje Para Ojos",
+    query: "ojos",
   },
   {
     id: 2,
     img: "https://i.imgur.com/K04kqOD.png",
-    categorie: "MOTF",
+    categorie: "Labios",
+    query: "labios",
   },
   {
     id: 3,
     img: "https://i.imgur.com/uzBkCph.png",
-    categorie: "EMERY ROSE",
+    categorie: "Rostro",
+    query: "rostro",
   },
   {
     id: 4,
     img: "https://i.imgur.com/KpW1ztS.png",
-    categorie: "DAZY",
+    categorie: "Rubor",
+    query: "rubor",
   },
   {
     id: 5,
     img: "https://i.imgur.com/ZvPVZrV.png",
-    categorie: "CUCCO",
+    categorie: "Brochas",
+    query: "brochas",
   },
   {
     id: 6,
     img: "https://i.imgur.com/j5OXbKn.png",
-    categorie: "LUVLETTE",
+    categorie: "Uñas",
+    query: "uñas",
   },
   {
     id: 7,
     img: "https://i.imgur.com/UKqtfjD.png",
-    categorie: "PETSIN",
+    categorie: "Pestañas",
+    query: "pestañas",
   },
   {
     id: 8,
     img: "https://i.imgur.com/UwpDwFB.png",
-    categorie: "SLOWW SUNDAY",
-  },
-  {
-    id: 8,
-    img: "https://i.imgur.com/MqeXzei.png",
-    categorie: "GLOWMODE",
+    categorie: "Baño y Cuerpo",
+    query: "bañoycuerpo",
   },
 ];
 
 const Makeup = (props) => {
-  const onPress = (e, id) => {
-    console.log(id);
+  const { navigation } = props;
+  const onPress = (e, item) => {
+    navigation.navigate("ResultNavigator", {
+      title: item.categorie,
+      store: false,
+      query: item.query,
+    });
   };
 
   return (

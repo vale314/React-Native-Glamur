@@ -89,16 +89,19 @@ const SignUp = (props) => {
     [dispatchFormState]
   );
 
-  useEffect(() => {
-    if (error) {
-      Alert.alert("An Error Occurred!", error, [{ text: "Okay" }]);
-    }
-  }, [error]);
+  // useEffect(() => {
+  //   if (error) {
+  //     console.log(error);
+  //     Alert.alert("A ocurrido un error!", error, [{ text: "Okay" }]);
+  //   }
+  // }, [error]);
 
   const authHandler = async () => {
-    var action = authActions.login(
+    var action = authActions.signup(
       formState.inputValues.email,
-      formState.inputValues.password
+      formState.inputValues.password,
+      formState.inputValues.name,
+      formState.inputValues.last_name
     );
 
     setError(null);
@@ -107,7 +110,7 @@ const SignUp = (props) => {
     try {
       await dispatch(action);
     } catch (err) {
-      setError(err.message);
+      setError(err);
       setIsLoading(false);
     }
   };
@@ -149,7 +152,7 @@ const SignUp = (props) => {
                 label="Apellidos"
                 keyboardType="default"
                 required
-                minLength={5}
+                minLength={3}
                 autoCapitalize="words"
                 errorText="Ingresa un apellido valido"
                 onInputChange={inputChangeHandler}

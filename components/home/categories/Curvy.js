@@ -9,53 +9,67 @@ const dataBrands = [
   {
     id: 1,
     img: "https://i.imgur.com/aDaPzYz.png",
-    categorie: "SHEGLAM",
+    categorie: "Vestidos",
+    query: "Vestidos",
   },
   {
     id: 2,
     img: "https://i.imgur.com/K04kqOD.png",
-    categorie: "MOTF",
+    categorie: "Tops",
+    query: "tops",
   },
   {
     id: 3,
     img: "https://i.imgur.com/uzBkCph.png",
-    categorie: "EMERY ROSE",
+    categorie: "Blusas",
+    query: "blusas",
   },
   {
     id: 4,
     img: "https://i.imgur.com/KpW1ztS.png",
-    categorie: "DAZY",
+    categorie: "Camisetas",
+    query: "camisetas",
   },
   {
     id: 5,
     img: "https://i.imgur.com/ZvPVZrV.png",
-    categorie: "CUCCO",
+    categorie: "Comoda",
+    query: "comoda",
   },
   {
     id: 6,
     img: "https://i.imgur.com/j5OXbKn.png",
-    categorie: "LUVLETTE",
+    categorie: "Lenceria",
+    query: "lenceria",
   },
   {
     id: 7,
     img: "https://i.imgur.com/UKqtfjD.png",
-    categorie: "PETSIN",
+    categorie: "Conjuntos",
+    query: "conjuntos",
   },
   {
     id: 8,
     img: "https://i.imgur.com/UwpDwFB.png",
-    categorie: "SLOWW SUNDAY",
+    categorie: "Sudaderas",
+    query: "sudaderas",
   },
   {
     id: 8,
     img: "https://i.imgur.com/MqeXzei.png",
-    categorie: "GLOWMODE",
+    categorie: "Jerseis",
+    query: "jerseis",
   },
 ];
 
 const Cury = (props) => {
-  const onPress = (e, id) => {
-    console.log(id);
+  const { navigation } = props;
+  const onPress = (e, item) => {
+    navigation.navigate("ResultNavigator", {
+      title: item.categorie,
+      store: false,
+      query: item.query,
+    });
   };
 
   return (

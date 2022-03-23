@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Text, Dimensions, StyleSheet } from "react-native";
 import getUrl from "../../../utils/url";
 import FlatList2ColVerticalStores from "../../../components/UI/FlatList2ColVerticalStores";
+import Loading from "../../utils/Loading";
 
 const { width, height } = Dimensions.get("screen");
 
@@ -14,6 +15,7 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    query: "glamurstore",
     id: 1,
   },
   {
@@ -24,6 +26,7 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    query: "glamurstore",
     id: 2,
   },
   {
@@ -34,6 +37,7 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    query: "glamurstore",
     id: 3,
   },
   {
@@ -44,6 +48,7 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    query: "glamurstore",
     id: 4,
   },
   {
@@ -54,6 +59,7 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    query: "glamurstore",
     id: 5,
   },
   {
@@ -64,6 +70,7 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    query: "glamurstore",
     id: 6,
   },
   {
@@ -74,6 +81,7 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    query: "glamurstore",
     id: 7,
   },
   {
@@ -84,6 +92,7 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    query: "glamurstore",
     id: 8,
   },
   {
@@ -94,6 +103,7 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    query: "glamurstore",
     id: 9,
   },
   {
@@ -104,6 +114,7 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    query: "glamurstore",
     id: 10,
   },
   {
@@ -114,6 +125,7 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    query: "glamurstore",
     id: 11,
   },
   {
@@ -124,6 +136,7 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    query: "glamurstore",
     id: 12,
   },
   {
@@ -134,6 +147,7 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    query: "glamurstore",
     id: 13,
   },
   {
@@ -144,6 +158,7 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    query: "glamurstore",
     id: 14,
   },
   {
@@ -154,6 +169,7 @@ const dataStatic = [
     currencySimbol: "$",
     isDeluxe: "deluxe",
     numberStar: "4.9",
+    query: "glamurstore",
     id: 15,
   },
 ];
@@ -167,7 +183,11 @@ const FlatListHorizontal = (props) => {
   const [isListEnd, setIsListEnd] = useState(false);
 
   const onPress = (item) => {
-    navigation.navigate("ResultNavigator", { title: item.nameStore });
+    navigation.navigate("ResultNavigator", {
+      title: item.nameStore,
+      store: true,
+      query: item.query,
+    });
   };
 
   const getUrlResult = () => {
@@ -176,7 +196,7 @@ const FlatListHorizontal = (props) => {
   };
 
   const getDataInitial = () => {
-    let url = getUrlResult();
+    console.log(getUrlResult());
     setDataSource(dataStatic);
   };
 
@@ -186,11 +206,10 @@ const FlatListHorizontal = (props) => {
 
   const getData = () => {
     if (!loading && !isListEnd) {
-      console.log("getData Offset:" + offset);
-
       setLoading(true);
 
       let url = getUrlResult();
+      console.log(url);
 
       if (offset * 3 < 15) {
         setOffset(offset + 1);
@@ -204,12 +223,12 @@ const FlatListHorizontal = (props) => {
     }
   };
 
-  if (data.length < 1) return <Text>Cargando</Text>;
+  if (data.length < 1) return <Loading />;
 
   return (
     <FlatList2ColVerticalStores
       data={data}
-      width={width * 0.4}
+      width={width * 0.43}
       height={height * 0.18}
       resizeMode={"cover"}
       getData={getData}

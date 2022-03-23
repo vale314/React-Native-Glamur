@@ -89,7 +89,7 @@ const FlatListProductsHorizontal = (props) => {
         )}
         renderItem={({ item }) => (
           <TouchableHighlight
-            onPress={(e) => onPress(e, item.id)}
+            onPress={(e) => onPress(e, item)}
             underlayColor="#fff"
           >
             <View style={styles.productNews}>

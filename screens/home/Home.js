@@ -158,7 +158,9 @@ const dataBrands = [
 ];
 
 const Home = (props) => {
-  var active = useSelector(
+  const { navigation } = props;
+
+  const active = useSelector(
     (state) => state.navigation.current_page_home_categories
   );
 
@@ -233,8 +235,7 @@ export const screenOptions = (navData) => {
   return {
     // headerBackTitleVisible: false,
     // headerShown: false,
-
-    title: "Overview",
+    // title: "Overview",
   };
 };
 

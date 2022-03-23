@@ -31,7 +31,7 @@ const Categories = (props) => {
         nestedScrollEnabled={true}
       >
         <View style={styles.viewTitle}>
-          <Text style={styles.titleSubCategoria}> Women </Text>
+          <Text style={styles.titleSubCategoria}> Mujer </Text>
           <Women {...props} />
           <Dividers style={styles.subDividers1} />
         </View>
@@ -43,19 +43,19 @@ const Categories = (props) => {
         </View>
 
         <View style={styles.viewTitle}>
-          <Text style={styles.titleSubCategoria}> Men </Text>
+          <Text style={styles.titleSubCategoria}> Hombre </Text>
           <Men {...props} />
           <Dividers style={styles.subDividers1} />
         </View>
 
         <View style={styles.viewTitle}>
-          <Text style={styles.titleSubCategoria}> Makeup </Text>
+          <Text style={styles.titleSubCategoria}> Bellaza </Text>
           <Makeup {...props} />
           <Dividers style={styles.subDividers1} />
         </View>
 
         <View style={styles.viewTitle}>
-          <Text style={styles.titleSubCategoria}> Home And Pets </Text>
+          <Text style={styles.titleSubCategoria}> Casa y Mascotas </Text>
           <HomeAndPets {...props} />
           <Dividers style={styles.subDividers1} />
         </View>
@@ -68,8 +68,8 @@ export const screenOptions = (navData) => {
   return {
     // headerBackTitleVisible: false,
     // headerShown: false,
-    headerTitle: "Categories",
-    title: "Categories",
+    headerTitle: "Categorias",
+    title: "Categorias",
     headerTitleAlign: "center",
 
     tabBarIcon: () => {
@@ -145,6 +145,7 @@ const styles = StyleSheet.create({
     fontSize: width * 0.038,
     fontWeight: "bold",
     marginBottom: 5,
+    textTransform: "capitalize",
   },
 });
 

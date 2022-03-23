@@ -131,19 +131,10 @@ const product = {
   ],
 };
 
-const Product = (props) => {
+const HeaderComponent = (props) => {
   const { params } = props.route;
-  const scroll = useRef(null);
 
   const [currentSize, setCurrentSize] = useState("");
-  const [scrollY, setScrollY] = useState(0);
-
-  const dispatch = useDispatch();
-
-  useEffect(() => {
-    if (scrollY > 450) dispatch(navigationAction.show_header());
-    else dispatch(navigationAction.unshow_header());
-  }, [scrollY]);
 
   const onPressSizes = (size) => {
     setCurrentSize(size);
@@ -160,83 +151,97 @@ const Product = (props) => {
   }, []);
 
   return (
+    <View style={{ flex: 1 }}>
+      <View style={styles.viewImagesCarouselProducts}>
+        <ImagesCarouselProducts imgArray={product.imgArray} {...props} />
+      </View>
+      <View style={styles.viewTitle}>
+        <Title title={product.title} />
+        <Price
+          price={product.price}
+          currency={product.currency}
+          numStars={product.numStars}
+          numComments={product.numComments}
+        />
+        <Size
+          onPressSizes={onPressSizes}
+          currentSize={currentSize}
+          sizes={product.sizes}
+        />
+      </View>
+      <FloatButton id={product.id} />
+      <Dividers />
+      <View style={styles.viewTitle}>
+        <ShippingInfo daysToDelivery={product.daysToDelivery} />
+      </View>
+
+      <Dividers style={styles.subDividers1} />
+      <View style={styles.viewTitle}>
+        <PolicyReturns />
+      </View>
+
+      <Dividers style={styles.subDividers1} />
+      <View style={styles.viewTitle}>
+        <Guarantee />
+      </View>
+
+      <Dividers style={styles.subDividers1} />
+      <View style={styles.viewTitle}>
+        <Description tags={product.tags} />
+      </View>
+
+      <Dividers style={styles.subDividers1} />
+      <View style={styles.viewTitle}>
+        <SizeGuide />
+      </View>
+
+      <Dividers style={styles.subDividers1} />
+      <View style={styles.viewTitle}>
+        <ExampleModel model={product.model} />
+      </View>
+
+      <Dividers />
+      <View style={styles.viewTitle}>
+        <HeaderReviews numReviews={product.numReviews} {...props} />
+      </View>
+
+      <Dividers style={styles.subDividers1} />
+      <View style={styles.viewTitle}>
+        <Reviews reviews={product.reviews} {...props} showMore={true} />
+      </View>
+
+      <Dividers style={styles.subDividers2} />
+      <View style={styles.viewTitle}>
+        <Banner
+          srcImage={product.banner.srcImage}
+          codeBanner={product.banner.codeBanner}
+        />
+      </View>
+
+      <Dividers style={styles.subDividers2} />
+      <View style={styles.viewTitle}></View>
+    </View>
+  );
+};
+
+const Product = (props) => {
+  const [scrollY, setScrollY] = useState(0);
+
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (scrollY > 450) dispatch(navigationAction.show_header());
+    else dispatch(navigationAction.unshow_header());
+  }, [scrollY]);
+
+  return (
     <View style={styles.view}>
-      <ScrollView
-        ref={scroll}
-        scrollEventThrottle={16}
-        onScroll={(event) => setScrollY(event.nativeEvent.contentOffset.y)}
-      >
-        <View style={styles.viewImagesCarouselProducts}>
-          <ImagesCarouselProducts imgArray={product.imgArray} {...props} />
-        </View>
-        <View style={styles.viewTitle}>
-          <Title title={product.title} />
-          <Price
-            price={product.price}
-            currency={product.currency}
-            numStars={product.numStars}
-            numComments={product.numComments}
-          />
-          <Size
-            onPressSizes={onPressSizes}
-            currentSize={currentSize}
-            sizes={product.sizes}
-          />
-        </View>
-        <FloatButton id={product.id} />
-        <Dividers />
-        <View style={styles.viewTitle}>
-          <ShippingInfo daysToDelivery={product.daysToDelivery} />
-        </View>
-
-        <Dividers style={styles.subDividers1} />
-        <View style={styles.viewTitle}>
-          <PolicyReturns />
-        </View>
-
-        <Dividers style={styles.subDividers1} />
-        <View style={styles.viewTitle}>
-          <Guarantee />
-        </View>
-
-        <Dividers style={styles.subDividers1} />
-        <View style={styles.viewTitle}>
-          <Description tags={product.tags} />
-        </View>
-
-        <Dividers style={styles.subDividers1} />
-        <View style={styles.viewTitle}>
-          <SizeGuide />
-        </View>
-
-        <Dividers style={styles.subDividers1} />
-        <View style={styles.viewTitle}>
-          <ExampleModel model={product.model} />
-        </View>
-
-        <Dividers />
-        <View style={styles.viewTitle}>
-          <HeaderReviews numReviews={product.numReviews} />
-        </View>
-
-        <Dividers style={styles.subDividers1} />
-        <View style={styles.viewTitle}>
-          <Reviews reviews={product.reviews} {...props} showMore={true} />
-        </View>
-
-        <Dividers style={styles.subDividers2} />
-        <View style={styles.viewTitle}>
-          <Banner
-            srcImage={product.banner.srcImage}
-            codeBanner={product.banner.codeBanner}
-          />
-        </View>
-
-        <Dividers style={styles.subDividers2} />
-        <View style={styles.viewTitle}>
-          <RecommendProductsProduct tags={product.tags} />
-        </View>
-      </ScrollView>
+      <RecommendProductsProduct
+        headerComponent={<HeaderComponent {...props} />}
+        {...props}
+        setScrollY={setScrollY}
+        tags={product.tags}
+      />
     </View>
   );
 };

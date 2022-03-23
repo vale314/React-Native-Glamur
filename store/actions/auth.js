@@ -8,6 +8,8 @@ export const SET_DID_TRY_AL = "SET_DID_TRY_AL";
 
 let timer;
 
+const path = "http://localhost:3000";
+
 export const setDidTryAL = () => {
   return { type: SET_DID_TRY_AL };
 };
@@ -19,90 +21,78 @@ export const authenticate = (userId, token, expiryTime) => {
   };
 };
 
-export const signup = (email, password) => {
+export const signup = (email, password, firstname, lastname) => {
   return async (dispatch) => {
-    const response = await fetch(
-      "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=AIzaSyAwgME943HeTkyX9QJak260PNbYZfQI58Q",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: email,
-          password: password,
-          returnSecureToken: true,
-        }),
-      }
-    );
-
-    if (!response.ok) {
-      const errorResData = await response.json();
-      const errorId = errorResData.error.message;
-      let message = "Something went wrong!";
-      if (errorId === "EMAIL_EXISTS") {
-        message = "This email exists already!";
-      }
-      throw new Error(message);
-    }
+    const response = await fetch(`${path}/api/auth/register`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email: email,
+        pass: password,
+        firstName: firstname,
+        lastName: lastname,
+      }),
+    });
 
     const resData = await response.json();
 
+    if (resData.error) {
+      const error = resData.msg;
+      // Dispatch error
+
+      alert(error, [{ text: "Okay" }]);
+      throw error(error);
+    }
+
     dispatch(
-      authenticate(
-        resData.localId,
-        resData.idToken,
-        parseInt(resData.expiresIn) * 1000
-      )
+      authenticate(resData.localId, resData.token, parseInt(resData.expires))
     );
     const expirationDate = new Date(
-      new Date().getTime() + parseInt(resData.expiresIn) * 1000
+      new Date().getTime() + parseInt(resData.expires)
     );
-    saveDataToStorage(resData.idToken, resData.localId, expirationDate);
+    saveDataToStorage(resData.token, resData.localId, expirationDate);
   };
 };
 
 export const login = (email, password) => {
   return async (dispatch) => {
-    // console.log(`email: ${email} \npassword: ${password}`);
+    const response = await fetch(`${path}/api/auth/login`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email: email,
+        pass: password,
+      }),
+    });
 
-    let result = await USERS.find((user) => user.email == email);
+    const resData = await response.json();
 
-    // let result = true;
+    if (resData.error) {
+      const error = resData.msg;
+      // Dispatch error
 
-    // console.log("result:" + result);
-
-    if (!result) {
-      let message = "Usuario No Encontrado";
-      throw new Error(message);
+      alert(error, [{ text: "Okay" }]);
+      throw error(error);
     }
 
-    const resData = {
-      id: result.id,
-      idToken: "resData.idToken",
-      expiresIn: parseInt(3600000) * 1000,
-    };
-
     dispatch(
-      authenticate(
-        result.id,
-        resData.idToken,
-        parseInt(resData.expiresIn) * 1000
-      )
+      authenticate(resData.localId, resData.token, parseInt(resData.expires))
     );
     const expirationDate = new Date(
-      new Date().getTime() + parseInt(resData.expiresIn) * 1000
+      new Date().getTime() + parseInt(resData.expires)
     );
-    saveDataToStorage(resData.id, resData.localId, expirationDate);
+    saveDataToStorage(resData.token, resData.localId, expirationDate);
   };
 };
 
 export const logout = () => {
-
-    clearLogoutTimer();
-    AsyncStorage.removeItem("userData");
-    return { type: LOGOUT };
-
+  clearLogoutTimer();
+  AsyncStorage.removeItem("userData");
+  return { type: LOGOUT };
 };
 
 const clearLogoutTimer = () => {

@@ -29,12 +29,14 @@ const FlatList2ColVertical = (props) => {
     onEndReachedThreshold,
     headerComponent,
     flatListRef,
+    onScroll,
   } = props;
 
   return (
     <SafeAreaView style={styles.rowProductRecommend}>
       <FlatList
         ref={flatListRef}
+        onScroll={onScroll}
         data={data}
         keyExtractor={(_, i) => {
           _.id.toString();

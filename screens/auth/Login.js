@@ -83,11 +83,11 @@ const Login = (props) => {
     [dispatchFormState]
   );
 
-  useEffect(() => {
-    if (error) {
-      Alert.alert("An Error Occurred!", error, [{ text: "Okay" }]);
-    }
-  }, [error]);
+  // useEffect(() => {
+  //   if (error) {
+  //     Alert.alert("An Error Occurred!", error, [{ text: "Okay" }]);
+  //   }
+  // }, [error]);
 
   const authHandler = async () => {
     var action = authActions.login(

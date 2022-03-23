@@ -21,7 +21,7 @@ const ImagesCaruselMain = (props) => {
           height={height}
           resizeMode={"cover"}
           id={item.id}
-          onPress={onPress}
+          onPress={(e) => onPress(e, item)}
         />
       )}
     />
