@@ -54,8 +54,8 @@ const dataBrands = [
 ];
 
 const BrandFlexList = (props) => {
-  const onPress = (e, id) => {
-    console.log(item.id);
+  const onPress = (e, item) => {
+    console.log(item);
   };
 
   return (

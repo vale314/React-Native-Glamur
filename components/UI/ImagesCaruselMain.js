@@ -1,5 +1,5 @@
 import React from "react";
-import { FlatList, Dimensions } from "react-native";
+import { FlatList } from "react-native";
 import BannerImgText from "../UI/BannerImgText";
 
 const ImagesCaruselMain = (props) => {
@@ -16,10 +16,10 @@ const ImagesCaruselMain = (props) => {
       showsHorizontalScrollIndicator={false}
       renderItem={({ item }) => (
         <BannerImgText
-          srcImage={item.img}
+          srcImage={item.srcImage}
           width={width}
           height={height}
-          resizeMode={"cover"}
+          resizeMode={"stretch"}
           id={item.id}
           onPress={(e) => onPress(e, item)}
         />

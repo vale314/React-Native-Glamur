@@ -55,7 +55,7 @@ const dataBrands = [
     query: "jerseis",
   },
   {
-    id: 8,
+    id: 9,
     img: "https://i.imgur.com/MqeXzei.png",
     categorie: "Abrigos",
     query: "abrigos",

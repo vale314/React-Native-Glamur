@@ -1,27 +1,45 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, Dimensions } from "react-native";
 
 import BannerImgText from "../../../UI/BannerImgText";
+import { concatItemUrl } from "../../../../utils/concatUrl";
+import { fetchJson } from "../../../../utils/fetchApi";
 
 const { width } = Dimensions.get("screen");
 
-const banner = {
-  text: "",
-  srcImage: "https://i.imgur.com/KRGGpyK.png",
+const initialState = {
+  title: "",
+  srcImage: "",
 };
 
 const FirstBanner = (props) => {
+  const [banner, setBanner] = useState(initialState);
+
+  useEffect(() => {
+    fetchJson("/api/banner?pageBanner=women&componentBanner=banner-1", "GET")
+      .then((res) => {
+        if (res.result.length > 0) {
+          let updateArr = concatItemUrl(res.result[0]);
+
+          setBanner(updateArr);
+        }
+      })
+      .catch((e) => {
+        console.log(e);
+      });
+  }, []);
+
   const onPress = (e) => {
-    // console.log(props);
+    console.log(banner);
   };
 
   return (
     <BannerImgText
       srcImage={banner.srcImage}
       width={width * 1}
-      height={width * 0.2}
+      height={banner.srcImage == "" ? 0 : width * 0.2}
       resizeMode={"cover"}
-      text={banner.text == "" ? undefined : banner.text}
+      text={banner.title == "" ? undefined : banner.title}
       bannerOffers={styles.bannerOffers}
       titleSubCategoria={styles.titleSubCategoria}
       onPress={onPress}

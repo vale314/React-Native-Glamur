@@ -1,14 +1,6 @@
-import React, { useEffect, useState } from "react";
-import {
-  SafeAreaView,
-  StyleSheet,
-  View,
-  ScrollView,
-  Text,
-  ActivityIndicator,
-} from "react-native";
+import React, { useEffect } from "react";
+import { StyleSheet, View, Dimensions } from "react-native";
 import { useSelector } from "react-redux";
-import AppLoading from "expo-app-loading";
 import { useDispatch } from "react-redux";
 
 import ImagesCarousel from "../../../components/home/categoriesMain/women/ImagesCarousel";
@@ -25,8 +17,11 @@ import GlamurCampaingsBanners from "../../../components/home/categoriesMain/wome
 import RecommendProducts from "../../../components/home/categoriesMain/women/RecommendProducts";
 
 import * as adActions from "../../../store/actions/ad";
+import HeaderRecommend from "./utils/HeaderRecommend";
 
-const Women = (props) => {
+const { width } = Dimensions.get("screen");
+
+const HeaderComponent = (props) => {
   const { navigation } = props;
   const dispatch = useDispatch();
 
@@ -46,6 +41,36 @@ const Women = (props) => {
     }
   }, [adProps]);
 
+  return (
+    <View style={styles.view}>
+      <ImagesCarousel {...props} />
+
+      <FirstBanner {...props} />
+
+      <SubcategoriesHome {...props} />
+
+      <SecondBanner {...props} />
+
+      <FlashListProducts {...props} />
+
+      <TwoCardsHome {...props} />
+
+      <BrandHeader {...props} />
+
+      <BrandFlexList {...props} />
+
+      <ThirdBanner {...props} />
+
+      <NewsProducts {...props} />
+
+      <GlamurCampaingsBanners {...props} />
+
+      <HeaderRecommend />
+    </View>
+  );
+};
+
+const Women = (props) => {
   // Usado solo cuando se sepa utilizar la carga por pestaña adecuada de
   // momento se cargara todas las ventanas de categories completas
 
@@ -69,46 +94,15 @@ const Women = (props) => {
   // }
 
   return (
-    <View style={styles.view}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        nestedScrollEnabled={true}
-      >
-        <SafeAreaView contentContainerStyle={styles.container}>
-          <ImagesCarousel {...props} />
-
-          <FirstBanner {...props} />
-
-          <SubcategoriesHome {...props} />
-
-          <SecondBanner {...props} />
-
-          <FlashListProducts {...props} />
-
-          <TwoCardsHome {...props} />
-
-          <BrandHeader {...props} />
-
-          <BrandFlexList {...props} />
-
-          <ThirdBanner {...props} />
-
-          <NewsProducts {...props} />
-
-          <GlamurCampaingsBanners {...props} />
-
-          <RecommendProducts {...props} />
-        </SafeAreaView>
-      </ScrollView>
-    </View>
+    <RecommendProducts
+      HeaderComponent={<HeaderComponent {...props} />}
+      {...props}
+    />
   );
 };
 
-export const screenOptions = (navData) => {
+export const screenOptions = () => {
   return {
-    // headerBackTitleVisible: false,
-    // headerShown: false,
-
     title: "Mujer",
   };
 };

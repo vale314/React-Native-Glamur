@@ -74,7 +74,7 @@ const ResultProducts = (props) => {
   } = props;
   const [loading, setLoading] = useState(false);
   const [dataSource, setDataSource] = useState([]);
-  const [offset, setOffset] = useState(1);
+  const [offset, setOffset] = useState(0);
   const [isListEnd, setIsListEnd] = useState(false);
 
   const flatListRef = useRef(null);
@@ -117,7 +117,7 @@ const ResultProducts = (props) => {
       let url = getUrlResult();
       console.log(url);
 
-      if (offset * 3 < 9) {
+      if (offset < 3) {
         setOffset(offset + 1);
 
         setDataSource([...dataSource, ...dataResultProducts]);

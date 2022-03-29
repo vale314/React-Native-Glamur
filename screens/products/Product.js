@@ -54,12 +54,14 @@ const product = {
     size: "XS",
   },
   numReviews: 739,
+  // El banner se une en la consulta se trae uno al azar y del tamano horizontal
   banner: {
     srcImage: "https://i.imgur.com/8Ww2tGM.png",
     codeBanner: "women22",
   },
   reviews: [
     {
+      id: 0,
       imgArray: [
         "https://i.imgur.com/v8iOidg.jpg",
         "https://i.imgur.com/v8iOidg.jpg",
@@ -80,7 +82,6 @@ const product = {
       uofl: "cm",
       uofm: "kg",
       helpful: 504,
-      id: 0,
     },
     {
       imgArray: [

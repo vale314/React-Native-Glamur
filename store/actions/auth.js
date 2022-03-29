@@ -1,14 +1,13 @@
 import { AsyncStorage } from "react-native";
-import { USERS } from "../../data/dummy-data";
-import * as add from "./ad";
 
 export const AUTHENTICATE = "AUTHENTICATE";
 export const LOGOUT = "LOGOUT";
 export const SET_DID_TRY_AL = "SET_DID_TRY_AL";
 
 let timer;
+const { apiUrl } = getEnvVars();
 
-const path = "http://localhost:3000";
+import getEnvVars from "../../environment";
 
 export const setDidTryAL = () => {
   return { type: SET_DID_TRY_AL };
@@ -23,7 +22,7 @@ export const authenticate = (userId, token, expiryTime) => {
 
 export const signup = (email, password, firstname, lastname) => {
   return async (dispatch) => {
-    const response = await fetch(`${path}/api/auth/register`, {
+    const response = await fetch(`${apiUrl}/api/auth/register`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -58,7 +57,7 @@ export const signup = (email, password, firstname, lastname) => {
 
 export const login = (email, password) => {
   return async (dispatch) => {
-    const response = await fetch(`${path}/api/auth/login`, {
+    const response = await fetch(`${apiUrl}/api/auth/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

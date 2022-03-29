@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { Dimensions } from "react-native";
+import { Dimensions, View } from "react-native";
+import { concatUrlAtrr } from "../../../../utils/concatUrl";
+import { fetchJson } from "../../../../utils/fetchApi";
 
 import SubCategoriesTwoList from "../../../UI/SubCategoriesTwoList";
 
 const { width } = Dimensions.get("screen");
 
-const dataSubCategories = [
+const initialState = [
   {
     categorie: "Camisetas",
     img: "https://i.imgur.com/ZNVBXkg.png",
@@ -49,19 +51,46 @@ const dataSubCategories = [
 ];
 
 const SubcategoriesHome = (props) => {
+
+  const [dataSubCategories, setdataSubCategories] = useState([]);
+
+  useEffect(() => {
+    fetchJson("/api/categorie?pageCategorie=women", "GET")
+      .then((res) => {
+        if (res.result.length > 0) {
+          let updateArr = concatUrlAtrr(res.result, "nameFileIcon", "img");
+          
+          setdataSubCategories(updateArr);
+        }
+      })
+      .catch((e) => {
+        console.log(e);
+      });
+  }, []);
+
+  // useEffect(()=>{
+  //   console.log(dataSubCategories)
+  // },[dataSubCategories])
+
   const onPress = (e, categorie) => {
     console.log(categorie);
   };
 
-  return (
-    <SubCategoriesTwoList
-      data={dataSubCategories}
-      height={width * 0.15}
-      width={width * 0.15}
-      onPress={onPress}
-      title={"Compra Por Categoría"}
-    />
-  );
+    return (
+      (dataSubCategories.length > 0 ? 
+        <SubCategoriesTwoList
+          data={dataSubCategories}
+          height={width * 0.15}
+          width={width * 0.15}
+          onPress={onPress}
+          title={"Compra Por Categoría"}
+        /> :
+        <View></View>
+      )
+      
+      
+    ); 
+
 };
 
 export default SubcategoriesHome;

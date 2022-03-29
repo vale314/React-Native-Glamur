@@ -1,7 +1,5 @@
 import React, { useEffect } from "react";
 import { StyleSheet, Dimensions, View, Text, LogBox } from "react-native";
-
-import { Ionicons } from "@expo/vector-icons";
 import FlatList2ColVertical from "../../../UI/FlatList2ColVertical";
 
 const { width, height } = Dimensions.get("screen");
@@ -59,7 +57,9 @@ const dataRecommendProducts = [
   },
 ];
 
-const RecommendProducts = () => {
+const RecommendProducts = (props) => {
+  const { HeaderComponent } = props;
+
   useEffect(() => {
     LogBox.ignoreLogs([
       "VirtualizedLists should never be nested",
@@ -73,15 +73,10 @@ const RecommendProducts = () => {
 
   return (
     <View style={styles.productsRecommend}>
-      <Text style={styles.titleRecommend}>
-        <Ionicons name={"color-filter"} size={12} color={"black"} />
-        &nbsp;Recomendados&nbsp;
-        <Ionicons name={"color-filter"} size={12} color={"black"} />
-      </Text>
-
       <FlatList2ColVertical
+        headerComponent={HeaderComponent}
         data={dataRecommendProducts}
-        justifyContent={"space-between"}
+        justifyContent={"space-around"}
         width={width * 0.45}
         height={height * 0.24}
         productRecommend={styles.productRecommend}
@@ -111,21 +106,13 @@ const styles = StyleSheet.create({
   },
 
   productsRecommend: {
-    marginTop: 30,
+    marginTop: 0,
     flex: 1,
-    marginBottom: 25,
+    marginBottom: 0,
     backgroundColor: "#F0F0F0",
-    paddingLeft: 10,
-    paddingRight: 10,
-    paddingBottom: 15,
-  },
-
-  titleRecommend: {
-    textAlign: "center",
-    fontSize: width * 0.04,
-    fontWeight: "bold",
-    paddingTop: 15,
-    paddingBottom: 25,
+    paddingLeft: 0,
+    paddingRight: 0,
+    paddingBottom: 0,
   },
 });
 

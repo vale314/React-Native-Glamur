@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useEffect, useState} from "react";
 import {
   FlatList,
   Dimensions,
@@ -7,11 +7,13 @@ import {
   StyleSheet,
   Text,
 } from "react-native";
+import concarUrl from "../../../../utils/concatUrl";
+import { fetchJson } from "../../../../utils/fetchApi";
 import FlatListBannersHorizontal from "../../../UI/FlatListBannersHorizontal";
 
 const { width } = Dimensions.get("screen");
 
-const dataCampaingProducts = [
+const initialState1 = [
   {
     id: 1,
     img: "https://i.imgur.com/ONDsz5L.png",
@@ -42,7 +44,7 @@ const dataCampaingProducts = [
   },
 ];
 
-const dataCampaingProducts2 = [
+const initialState2 = [
   {
     id: 1,
     img: "https://i.imgur.com/8K1RTZ0.png",
@@ -54,17 +56,50 @@ const dataCampaingProducts2 = [
 ];
 
 const GlamurCampaingsBanners = () => {
-  const onPressBanner = (e, id) => {};
+  const [dataCampaingProducts, setdataCampaingProducts] = useState(initialState1);
+  const [dataCampaingProducts2, setdataCampaingProducts2] = useState(initialState2);
 
-  const onPressTouchable = (e) => {
-    console.log("Banners Campaings Products");
+  useEffect(() => {
+    fetchJson("/api/banner?pageBanner=women&componentBanner=list-1", "GET")
+      .then((res) => {
+        if (res.result.length > 0) {
+          let updateArr = concarUrl(res.result);
+
+          setdataCampaingProducts(updateArr);
+        }
+      })
+      .catch((e) => {
+        console.log(e);
+      });
+  }, []);
+
+  useEffect(() => {
+    fetchJson("/api/banner?pageBanner=women&componentBanner=list-2", "GET")
+      .then((res) => {
+        if (res.result.length > 0) {
+          let updateArr = concarUrl(res.result);
+
+          setdataCampaingProducts2(updateArr);
+        }
+      })
+      .catch((e) => {
+        console.log(e);
+      });
+  }, []);
+
+  const onPress = (e, item) => {
+    console.log(item);
   };
+
+  const onPressBanners = () => {
+    console.log("Glamur")
+  }
 
   return (
     <View>
       <TouchableHighlight
         style={styles.touchable}
-        onPress={(e) => onPressBanner(e)}
+        onPress={(e) => onPressBanners(e)}
         underlayColor="#fff"
       >
         <Text style={styles.titleCampaings}>#GlamurCampaings</Text>
@@ -75,7 +110,7 @@ const GlamurCampaingsBanners = () => {
         titleSubCategoria={styles.titleSubCategoria}
         bannerOffers={styles.bannerOffers}
         resizeMode={"cover"}
-        onPressBanner={onPressTouchable}
+        onPressBanner={onPress}
         width={width}
         height={width * 0.4}
       />
@@ -85,7 +120,7 @@ const GlamurCampaingsBanners = () => {
           data={dataCampaingProducts2}
           titleSubCategoria={styles.titleSubCategoria}
           resizeMode={"cover"}
-          onPressBanner={onPressTouchable}
+          onPressBanner={onPress}
           width={width}
           height={width * 0.4}
         />

@@ -2,7 +2,8 @@ import Constants from "expo-constants";
 
 const ENV = {
   dev: {
-    apiUrl: "http://localhost:3000",
+    // apiUrl: "http://localhost:3000",
+    apiUrl: "http://192.168.1.98:3000",
   },
   staging: {
     apiUrl: "",

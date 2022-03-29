@@ -45,7 +45,7 @@ const Subcategories = ({
             title={item.categorie}
             id={item.id}
             active={false}
-            onPress={onPress}
+            onPress={(e)=>onPress(e, item)}
           >
             <ImageBanner
               source={{ uri: item.img }}

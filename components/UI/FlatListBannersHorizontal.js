@@ -13,6 +13,7 @@ const FlatListBannersHorizontal = (props) => {
     height,
   } = props;
 
+  console.log(data)
   return (
     <FlatList
       data={data}
@@ -25,11 +26,12 @@ const FlatListBannersHorizontal = (props) => {
       renderItem={({ item }) => (
         <View style={styles.campaingView}>
           <BannerImgText
-            srcImage={item.img}
+            srcImage={item.srcImage}
             width={width}
             height={height}
             resizeMode={resizeMode}
             text={""}
+            item={item}
             bannerOffers={[styles.bannerOffers, bannerOffers]}
             titleSubCategoria={[styles.titleSubCategoria, titleSubCategoria]}
             onPress={onPressBanner}

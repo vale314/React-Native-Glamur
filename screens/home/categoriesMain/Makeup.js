@@ -11,43 +11,44 @@ import SixthBanner from "../../../components/home/categoriesMain/makeup/SixthBan
 import SubcategoriesHome from "../../../components/home/categoriesMain/makeup/Subcategories";
 import ThirdBanner from "../../../components/home/categoriesMain/makeup/ThirdBanner";
 import RecommendProducts from "../../../components/home/categoriesMain/makeup/RecommendProducts";
+import HeaderRecommend from "./utils/HeaderRecommend";
+const HeaderComponent = (props) => {
+  return (
+    <View style={styles.view}>
+      <FirstBanner {...props} />
+
+      <SubcategoriesHome {...props} />
+
+      <SecondBanner {...props} />
+
+      <FlashListProducts {...props} />
+
+      <ThirdBanner {...props} />
+
+      <FourthBanner {...props} />
+
+      <FifthBanner {...props} />
+
+      <SixthBanner {...props} />
+
+      <NewsProducts {...props} />
+
+      <HeaderRecommend />
+    </View>
+  );
+};
 
 const Makeup = (props) => {
   return (
-    <View style={styles.view}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        nestedScrollEnabled={true}
-      >
-        <FirstBanner {...props} />
-
-        <SubcategoriesHome {...props} />
-
-        <SecondBanner {...props} />
-
-        <FlashListProducts {...props} />
-
-        <ThirdBanner {...props} />
-
-        <FourthBanner {...props} />
-
-        <FifthBanner {...props} />
-
-        <SixthBanner {...props} />
-
-        <NewsProducts {...props} />
-
-        <RecommendProducts {...props} />
-      </ScrollView>
-    </View>
+    <RecommendProducts
+      HeaderComponent={<HeaderComponent {...props} />}
+      {...props}
+    />
   );
 };
 
 export const screenOptions = (navData) => {
   return {
-    // headerBackTitleVisible: false,
-    // headerShown: false,
-
     title: "Belleza",
   };
 };

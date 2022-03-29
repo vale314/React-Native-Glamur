@@ -1,65 +1,59 @@
-import React from "react";
+import React, {useState, useEffect} from "react";
 import {
   View,
   Text,
-  Button,
   ScrollView,
   StyleSheet,
   Dimensions,
+  FlatList
 } from "react-native";
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import { Ionicons } from "@expo/vector-icons";
 
-import Colors from "../../constants/Colors";
-
 import HeaderButton from "../../components/UI/HeaderButton";
 import Dividers from "../../components/UI/Dividers";
 
-import Women from "../../components/home/categories/Women";
-import Cury from "../../components/home/categories/Curvy";
-import Men from "../../components/home/categories/Men";
-import Makeup from "../../components/home/categories/Makeup";
-import HomeAndPets from "../../components/home/categories/HomeAndPets";
+import { fetchJson } from "../../utils/fetchApi";
+import Categorie from "../../components/home/categories/Categorie";
 
 const { width, height } = Dimensions.get("screen");
 
 const Categories = (props) => {
+
+  const [categories, setCategories] = useState([]);
+
+  useEffect(() => {
+    fetchJson("/api/categorie/categories", "GET")
+      .then((res) => {
+
+        setCategories(res.result);
+      })
+      .catch((e) => {
+        console.log(e);
+      });
+  }, []);
+
   return (
     <View style={styles.view}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        nestedScrollEnabled={true}
-      >
-        <View style={styles.viewTitle}>
-          <Text style={styles.titleSubCategoria}> Mujer </Text>
-          <Women {...props} />
-          <Dividers style={styles.subDividers1} />
-        </View>
 
-        <View style={styles.viewTitle}>
-          <Text style={styles.titleSubCategoria}> Curvy </Text>
-          <Cury {...props} />
-          <Dividers style={styles.subDividers1} />
-        </View>
+        <FlatList 
+          data={categories}
+          keyExtractor={(_, i) => {
+            i.toString();
+          }}
+          showsVerticalScrollIndicator={false}
+          showsHorizontalScrollIndicator={false}
 
-        <View style={styles.viewTitle}>
-          <Text style={styles.titleSubCategoria}> Hombre </Text>
-          <Men {...props} />
-          <Dividers style={styles.subDividers1} />
-        </View>
+          renderItem={({ item }) => (
 
-        <View style={styles.viewTitle}>
-          <Text style={styles.titleSubCategoria}> Bellaza </Text>
-          <Makeup {...props} />
-          <Dividers style={styles.subDividers1} />
-        </View>
+            <View style={styles.viewTitle}>
+            <Text style={styles.titleSubCategoria}> {item.categorie} </Text>
+            <Categorie {...props} categorie={item.categorie}/>
+            <Dividers style={styles.subDividers1} />
+          </View>
+          )}
+        />
 
-        <View style={styles.viewTitle}>
-          <Text style={styles.titleSubCategoria}> Casa y Mascotas </Text>
-          <HomeAndPets {...props} />
-          <Dividers style={styles.subDividers1} />
-        </View>
-      </ScrollView>
     </View>
   );
 };

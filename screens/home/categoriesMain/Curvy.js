@@ -1,5 +1,5 @@
 import React from "react";
-import { SafeAreaView, StyleSheet, View, ScrollView, Text } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import FifthBanner from "../../../components/home/categoriesMain/curvy/FifthBanner";
 import FirstBanner from "../../../components/home/categoriesMain/curvy/FirstBanner";
@@ -11,43 +11,45 @@ import SixthBanner from "../../../components/home/categoriesMain/curvy/SixthBann
 import SubcategoriesHome from "../../../components/home/categoriesMain/curvy/Subcategories";
 import ThirdBanner from "../../../components/home/categoriesMain/curvy/ThirdBanner";
 import RecommendProducts from "../../../components/home/categoriesMain/curvy/RecommendProducts";
+import HeaderRecommend from "./utils/HeaderRecommend";
+
+const HeaderComponent = (props) => {
+  return (
+    <View style={styles.view}>
+      <FirstBanner {...props} />
+
+      <SubcategoriesHome {...props} />
+
+      <SecondBanner {...props} />
+
+      <FlashListProducts {...props} />
+
+      <ThirdBanner {...props} />
+
+      <FourthBanner {...props} />
+
+      <FifthBanner {...props} />
+
+      <SixthBanner {...props} />
+
+      <NewsProducts {...props} />
+
+      <HeaderRecommend />
+    </View>
+  );
+};
 
 const Curvy = (props) => {
   return (
-    <View style={styles.view}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        nestedScrollEnabled={true}
-      >
-        <FirstBanner {...props} />
-
-        <SubcategoriesHome {...props} />
-
-        <SecondBanner {...props} />
-
-        <FlashListProducts {...props} />
-
-        <ThirdBanner {...props} />
-
-        <FourthBanner {...props} />
-
-        <FifthBanner {...props} />
-
-        <SixthBanner {...props} />
-
-        <NewsProducts {...props} />
-
-        <RecommendProducts {...props} />
-      </ScrollView>
-    </View>
+    <RecommendProducts
+      HeaderComponent={<HeaderComponent {...props} />}
+      {...props}
+    />
   );
 };
 
 export const screenOptions = (navData) => {
   return {
-    // headerBackTitleVisible: false,
-    // headerShown: false,
-
     title: "Curvy",
   };
 };
