@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react";
+import React, { useEffect, useState } from "react";
 import { Dimensions, StyleSheet } from "react-native";
 import { concatUrlAtrr } from "../../../utils/concatUrl";
 import { fetchJson } from "../../../utils/fetchApi";
@@ -83,10 +83,11 @@ const Categorie = (props) => {
   }, []);
 
   const onPress = (e, item) => {
+    let query = item.query ? item.query : "";
     navigation.navigate("ResultNavigator", {
       title: item.categorie,
-      store: false,
-      query: `${item.query}&pageCategorie=${categorie}`,
+      store: 0,
+      query: `${query.toLowerCase()}&pageCategorie=${categorie}`,
     });
   };
 

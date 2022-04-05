@@ -13,7 +13,6 @@ const FlatListBannersHorizontal = (props) => {
     height,
   } = props;
 
-  console.log(data)
   return (
     <FlatList
       data={data}

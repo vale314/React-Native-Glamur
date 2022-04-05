@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { StyleSheet, Dimensions, View, Text, LogBox } from "react-native";
+import { fetchJson } from "../../utils/fetchApi";
 
 import getUrl from "../../utils/url";
 
@@ -74,7 +75,7 @@ const ResultProducts = (props) => {
   } = props;
   const [loading, setLoading] = useState(false);
   const [dataSource, setDataSource] = useState([]);
-  const [offset, setOffset] = useState(0);
+  const [offset, setOffset] = useState(1);
   const [isListEnd, setIsListEnd] = useState(false);
 
   const flatListRef = useRef(null);
@@ -105,12 +106,12 @@ const ResultProducts = (props) => {
   };
 
   const getUrlResult = () => {
-    let url = `${getUrl()}/api/search?offset=${offset}&store=${store}&query=${query}&queryOrder=${queryOrder}&queryStyle=${queryStyle}&queryMaterial=${queryMaterial}`;
+    let url = `/api/search?offset=${offset}&store=${store}&query=${query}&queryOrder=${queryOrder}&queryStyle=${queryStyle}&queryMaterial=${queryMaterial}`;
     return url;
   };
 
   const getData = () => {
-    if (!loading && !isListEnd) {
+    if (!loading && !isListEnd && offset != 0) {
       // console.log("getData Offset:" + offset);
       setLoading(true);
 
@@ -120,7 +121,20 @@ const ResultProducts = (props) => {
       if (offset < 3) {
         setOffset(offset + 1);
 
-        setDataSource([...dataSource, ...dataResultProducts]);
+        fetchJson(url, "GET")
+          .then((res) => {
+            const { result } = res;
+
+            if (result.length > 0) {
+              let updateArr = concatUrlAtrr(result, "nameFile", "img");
+
+              setDataSource([...dataSource, ...updateArr]);
+            }
+          })
+          .catch((e) => {
+            console.log(e);
+          });
+
         setLoading(false);
       } else {
         setIsListEnd(true);
@@ -144,7 +158,7 @@ const ResultProducts = (props) => {
         productRecommendAux={styles.productRecommendAux}
         onPress={onPress}
         getData={getData}
-        onEndReachedThreshold={0.5}
+        onEndReachedThreshold={0.2}
       />
     </View>
   );

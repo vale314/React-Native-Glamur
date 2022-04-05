@@ -5,9 +5,10 @@ export const LOGOUT = "LOGOUT";
 export const SET_DID_TRY_AL = "SET_DID_TRY_AL";
 
 let timer;
-const { apiUrl } = getEnvVars();
 
 import getEnvVars from "../../environment";
+
+const { apiUrl } = getEnvVars();
 
 export const setDidTryAL = () => {
   return { type: SET_DID_TRY_AL };

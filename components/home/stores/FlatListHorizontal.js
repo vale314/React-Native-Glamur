@@ -185,7 +185,7 @@ const FlatListHorizontal = (props) => {
   const onPress = (item) => {
     navigation.navigate("ResultNavigator", {
       title: item.nameStore,
-      store: true,
+      store: 1,
       query: item.query,
     });
   };
@@ -196,7 +196,7 @@ const FlatListHorizontal = (props) => {
   };
 
   const getDataInitial = () => {
-    console.log(getUrlResult());
+    // console.log(getUrlResult());
     setDataSource(dataStatic);
   };
 

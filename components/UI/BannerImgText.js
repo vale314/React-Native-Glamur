@@ -23,7 +23,7 @@ const BannerImgText = (props) => {
     onPress,
     id,
     underlayColor,
-    item
+    item,
   } = props;
 
   const [hiddenTitle, setHiddenTitle] = useState(false);
@@ -37,7 +37,7 @@ const BannerImgText = (props) => {
   return (
     <TouchableHighlight
       style={[bannerOffers, styles.bannerOffers]}
-      onPress={(e) => onPress(e, item)}
+      onPress={(e) => onPress(e, item, id)}
       underlayColor={underlayColor ? underlayColor : "#fff"}
     >
       <View>

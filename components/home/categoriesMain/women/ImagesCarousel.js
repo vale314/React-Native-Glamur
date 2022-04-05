@@ -82,7 +82,6 @@ const ImagesCarousel = (props) => {
     fetchJson("/api/banner?pageBanner=women&componentBanner=carousel", "GET")
       .then((res) => {
         let updateArr = concarUrl(res.result);
-
         setImgArray(updateArr);
       })
       .catch((e) => {

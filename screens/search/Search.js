@@ -35,7 +35,7 @@ const Busqueda = (props) => {
   const onPressSearch = () => {
     navigation.navigate("ResultNavigator", {
       title: searchPhrase,
-      store: isStore,
+      store: isStore ? 1 : 0,
       query: searchPhrase,
     });
   };

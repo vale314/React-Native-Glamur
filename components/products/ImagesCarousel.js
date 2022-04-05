@@ -8,7 +8,7 @@ const ImagesCarouselProducts = (props) => {
   const imgArray = props.imgArray;
   const [imgIndex, setImgIndex] = useState(0);
 
-  const onPress = (e, id) => {
+  const onPress = (e, _, id) => {
     props.navigation.navigate("ProductImagesFullNavigator", {
       imgId: id,
       imgArray: imgArray,
@@ -17,7 +17,6 @@ const ImagesCarouselProducts = (props) => {
 
   const sentIndex = (event) => {
     if (event.nativeEvent == undefined) return;
-
     let contentOffset = event.nativeEvent.contentOffset;
     let index = Math.floor((contentOffset.x / width) * 1.2);
 

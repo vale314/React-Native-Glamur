@@ -15,60 +15,72 @@ import Order from "../../components/result/Order";
 import Style from "../../components/result/Style";
 import Material from "../../components/result/Material";
 import ResultProducts from "../../components/result/ResultProducts";
-import getUrl from "../../utils/url";
 import usePrevious from "../../utils/functions";
 import Loading from "../../components/utils/Loading";
+import { fetchJson } from "../../utils/fetchApi";
+import { concatUrlAtrr } from "../../utils/concatUrl";
+import NotResult from "../../components/result/NotResult";
 
 const dataResultProductsStatic = [
   {
     id: 10,
     img: "https://i.imgur.com/yAdsj5q.png",
     price: "1,498.00",
+    idStore: 1,
   },
   {
     id: 20,
     img: "https://i.imgur.com/BiRttSD.png",
     price: "165",
+    idStore: 2,
   },
   {
     id: 30,
     img: "https://i.imgur.com/sbSDXJP.png",
     price: "390",
+    idStore: 3,
   },
   {
     id: 40,
     img: "https://i.imgur.com/oTKMLWO.png",
     price: "390",
+    idStore: 4,
   },
   {
     id: 50,
     img: "https://i.imgur.com/TSur9xm.png",
     price: "328",
+    idStore: 5,
   },
   {
     id: 60,
     img: "https://i.imgur.com/FCeIufY.png",
     price: "454",
+    idStore: 6,
   },
   {
     id: 70,
     img: "https://i.imgur.com/i4ookYe.png",
     price: "348",
+    idStore: 1,
   },
   {
     id: 80,
     img: "https://i.imgur.com/ZEthunu.png",
     price: "404",
+    idStore: 1,
   },
   {
     id: 90,
     img: "https://i.imgur.com/OGTswXR.png",
     price: "284",
+    idStore: 3,
   },
   {
     id: 100,
     img: "https://i.imgur.com/YoL2QCc.png",
     price: "292",
+    idStore: 2,
   },
 ];
 
@@ -84,6 +96,7 @@ const Result = (props) => {
   const [query, setQuery] = useState("");
   const [store, setStore] = useState(undefined);
   const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   const prevOrder = usePrevious(queryOrder);
   const prevStyle = usePrevious(queryStyle);
@@ -92,7 +105,8 @@ const Result = (props) => {
   const prevStore = usePrevious(store);
 
   const getUrlResult = () => {
-    let url = `${getUrl()}/api/search?offset=0&store=${store}&query=${query}&queryOrder=${queryOrder}&queryStyle=${queryStyle}&queryMaterial=${queryMaterial}`;
+    let url = `/api/search?offset=0&store=${store}&query=${query}&queryOrder=${queryOrder.toLowerCase()}&queryStyle=${queryStyle.toLowerCase()}&queryMaterial=${queryMaterial.toLowerCase()}`;
+
     return url;
   };
 
@@ -123,6 +137,7 @@ const Result = (props) => {
       if (params.hasOwnProperty("query")) {
         setQuery(params.query);
       }
+
       getData();
     }
     return null;
@@ -134,8 +149,28 @@ const Result = (props) => {
 
   const getData = () => {
     let url = getUrlResult();
+
+    if (store == undefined || query == "") return;
+
     console.log(url);
-    setData(dataResultProductsStatic);
+    setLoading(true);
+
+    fetchJson(url, "GET")
+      .then((res) => {
+        const { result } = res;
+        console.log(result);
+        if (result.length > 0) {
+          let updateArr = concatUrlAtrr(result, "nameFile", "img");
+          setData(updateArr);
+        } else {
+          setData([]);
+        }
+      })
+      .catch((e) => {
+        console.log(e);
+      });
+    setLoading(false);
+    // setData(dataResultProductsStatic);
   };
 
   //Style
@@ -242,8 +277,10 @@ const Result = (props) => {
           store={store}
           {...props}
         />
-      ) : (
+      ) : loading ? (
         <Loading />
+      ) : (
+        <NotResult />
       )}
     </View>
   );
