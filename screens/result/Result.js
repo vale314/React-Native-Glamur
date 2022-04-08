@@ -117,6 +117,7 @@ const Result = (props) => {
         prevStyle != queryStyle ||
         prevMaterial != queryMaterial)
     ) {
+      setData([]);
       getData();
       setOptionOpen(0);
     } else return;
@@ -158,7 +159,7 @@ const Result = (props) => {
     fetchJson(url, "GET")
       .then((res) => {
         const { result } = res;
-        console.log(result);
+
         if (result.length > 0) {
           let updateArr = concatUrlAtrr(result, "nameFile", "img");
           setData(updateArr);
@@ -275,6 +276,7 @@ const Result = (props) => {
           queryMaterial={queryMaterial}
           query={query}
           store={store}
+          isStart={true}
           {...props}
         />
       ) : loading ? (

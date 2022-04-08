@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { StyleSheet, Dimensions, View, Text, LogBox } from "react-native";
+import { concatUrlAtrr } from "../../utils/concatUrl";
 import { fetchJson } from "../../utils/fetchApi";
 
 import getUrl from "../../utils/url";
@@ -82,8 +83,16 @@ const ResultProducts = (props) => {
 
   // useEffect(() => {}, [flatListRef]);
 
+  // useEffect(() => {
+  //   console.log(flatListRef.current.flashScrollIndicators());
+  // }, [flatListRef.current.flashScrollIndicators()]);
+
   useEffect(() => {
     setDataSource(data);
+    if (data.length < 6) {
+      setIsListEnd(true);
+    }
+    // console.log(flatListRef.current.flashScrollIndicators());
   }, []);
 
   useEffect(() => {
@@ -111,7 +120,12 @@ const ResultProducts = (props) => {
   };
 
   const getData = () => {
-    if (!loading && !isListEnd && offset != 0) {
+    let fewData = false;
+    if (data.length < 6) {
+      fewData = true;
+    }
+
+    if (!loading && !isListEnd && offset != 0 && !fewData) {
       // console.log("getData Offset:" + offset);
       setLoading(true);
 

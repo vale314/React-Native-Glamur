@@ -7,6 +7,7 @@ import {
   TouchableHighlight,
   SafeAreaView,
   Dimensions,
+  ScrollView,
 } from "react-native";
 
 const { width, height } = Dimensions.get("screen");
@@ -29,6 +30,7 @@ const FlatList2ColVertical = (props) => {
     onEndReachedThreshold,
     headerComponent,
     flatListRef,
+    setScrollY,
     onScroll,
   } = props;
 
