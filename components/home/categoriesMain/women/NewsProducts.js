@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, Dimensions } from "react-native";
+import { fetchJson } from "../../../../utils/fetchApi";
 
 import FlatListProductsHorizontal from "../../../UI/FlatListProductsHorizontal";
 
@@ -62,13 +63,35 @@ const dataNewsProducts = [
 var widthImg = width * 0.29;
 var heightImg = height * 0.2;
 
-const NewsProducts = () => {
+const NewsProducts = (props) => {
+  const { navigation } = props;
+  const [dataNewsProducts, setDataNewsProducts] = useState([]);
+
+  useEffect(() => {
+    fetchJson("/api/search", "GET")
+      .then((res) => {
+        const { result } = res;
+        if (result.length > 0) {
+          setDataNewsProducts(result);
+        }
+      })
+      .catch((e) => {
+        console.log(e);
+      });
+  }, []);
+
   const onPressMore = (e) => {
-    console.log("122");
+    navigation.navigate("ResultNavigator", {
+      title: "",
+      store: 0,
+      query: ``,
+    });
   };
 
-  const onPress = (e, id) => {
-    console.log(item.id);
+  const onPress = (e, item) => {
+    navigation.navigate("ProductNavigator", {
+      productId: item.id,
+    });
   };
 
   const onPressTitle = () => {

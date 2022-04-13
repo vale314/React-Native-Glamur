@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { View, Dimensions, StyleSheet, FlatList } from "react-native";
+import { fetchJson } from "../../../../utils/fetchApi";
 import CardImg from "../../../UI/CardImg";
 import FlatListProductsHorizontal from "../../../UI/FlatListProductsHorizontal";
 
@@ -54,8 +55,29 @@ const dataBrands = [
 ];
 
 const BrandFlexList = (props) => {
+  const { navigation } = props;
+  const [dataBrands, setDataBrands] = useState([]);
+
+  useEffect(() => {
+    fetchJson("/api/brand", "GET")
+      .then((res) => {
+        const { result } = res;
+
+        if (result.length > 0) {
+          setDataBrands(result);
+        }
+      })
+      .catch((e) => {
+        console.log(e);
+      });
+  }, []);
+
   const onPress = (e, item) => {
-    console.log(item);
+    navigation.navigate("ResultNavigator", {
+      title: item.brand,
+      store: 0,
+      query: `${item.brand}`,
+    });
   };
 
   return (

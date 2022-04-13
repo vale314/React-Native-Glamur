@@ -18,13 +18,11 @@ const initialState = [
 ];
 
 const TwoCardsHome = (props) => {
+  const { navigation } = props;
   const [banners, setBanners] = useState(initialState);
 
   useEffect(() => {
-    fetchJson(
-      "/api/banner?pageBanner=women&componentBanner=banner-twocards",
-      "GET"
-    )
+    fetchJson("/api/banner?pageBanner=women&componentBanner=banner-twocards", "GET")
       .then((res) => {
         if (res.result.length > 1) {
           let updateArr = concarUrl(res.result);
@@ -38,7 +36,18 @@ const TwoCardsHome = (props) => {
   }, []);
 
   const onPress = (e, id) => {
-    console.log(banners[id]);
+    if (banners[id].type == "list") {
+      navigation.navigate("ResultNavigator", {
+        title: banners[id].title,
+        store: banners[id].store,
+        query: `${banners[id].query}`,
+      });
+    }
+    if (banners[id].type == "product") {
+      navigation.navigate("ProductNavigator", {
+        productId: banners[id].query,
+      });
+    }
   };
 
   return (

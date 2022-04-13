@@ -13,6 +13,7 @@ const initialState = {
 };
 
 const FirstBanner = (props) => {
+  const { navigation } = props;
   const [banner, setBanner] = useState(initialState);
 
   useEffect(() => {
@@ -29,9 +30,22 @@ const FirstBanner = (props) => {
       });
   }, []);
 
-  const onPress = (e) => {
-    console.log(banner);
+  const onPress = (_) => {
+    if (banner.type == "list") {
+      navigation.navigate("ResultNavigator", {
+        title: banner.title,
+        store: banner.store,
+        query: `${banner.query}`,
+      });
+    }
+    if (banner.type == "product") {
+      navigation.navigate("ProductNavigator", {
+        productId: banner.query,
+      });
+    }
   };
+
+  if (Object.keys(banner).length === 0) return <View></View>;
 
   return (
     <BannerImgText

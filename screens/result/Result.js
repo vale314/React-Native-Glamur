@@ -23,7 +23,7 @@ const Result = (props) => {
   const [queryOrder, setQueryOrder] = useState("recom");
   const [queryStyle, setQueryStyle] = useState("all");
   const [queryMaterial, setQueryMaterial] = useState("all");
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(undefined);
   const [store, setStore] = useState(undefined);
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -79,7 +79,7 @@ const Result = (props) => {
   const getData = () => {
     let url = getUrlResult();
 
-    if (store == undefined || query == "") return;
+    if (store == undefined || query == undefined) return;
 
     console.log(url);
     setLoading(true);

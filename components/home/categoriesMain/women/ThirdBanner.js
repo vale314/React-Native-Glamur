@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from "react";
+import React, { useState, useEffect } from "react";
 import { StyleSheet, Dimensions } from "react-native";
 import { concatItemUrl } from "../../../../utils/concatUrl";
 import { fetchJson } from "../../../../utils/fetchApi";
@@ -13,6 +13,7 @@ const initialState = {
 };
 
 const ThirdBanner = (props) => {
+  const { navigation } = props;
   const [banner, setBanner] = useState(initialState);
 
   useEffect(() => {
@@ -29,9 +30,23 @@ const ThirdBanner = (props) => {
       });
   }, []);
 
-  const onPress = (e) => {
-    console.log(banner);
+  const onPress = (_) => {
+    if (banner.type == "list") {
+      navigation.navigate("ResultNavigator", {
+        title: banner.title,
+        store: banner.store,
+        query: `${banner.query}`,
+      });
+    }
+    if (banner.type == "product") {
+      navigation.navigate("ProductNavigator", {
+        productId: banner.query,
+      });
+    }
   };
+
+  if (Object.keys(banner).length === 0) return <View></View>;
+
   return (
     <BannerImgText
       width={width * 1}

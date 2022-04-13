@@ -84,6 +84,7 @@ const Categorie = (props) => {
 
   const onPress = (e, item) => {
     let query = item.query ? item.query : "";
+
     navigation.navigate("ResultNavigator", {
       title: item.categorie,
       store: 0,

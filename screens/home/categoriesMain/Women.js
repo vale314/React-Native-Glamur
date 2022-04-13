@@ -93,12 +93,7 @@ const Women = (props) => {
   //   );
   // }
 
-  return (
-    <RecommendProducts
-      HeaderComponent={<HeaderComponent {...props} />}
-      {...props}
-    />
-  );
+  return <RecommendProducts HeaderComponent={<HeaderComponent {...props} />} {...props} />;
 };
 
 export const screenOptions = () => {
