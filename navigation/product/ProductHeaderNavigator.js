@@ -3,28 +3,22 @@ import { createMaterialTopTabNavigator } from "@react-navigation/material-top-ta
 
 import { Dimensions } from "react-native";
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 import HeaderButton from "../../components/UI/HeaderButton";
 
-import Product, {
-  screenOptions as screenOptionsProduct,
-} from "../../screens/products/Product";
-import Reviews, {
-  screenOptions as screenOptionsReviews,
-} from "../../screens/products/Reviews";
-import Recommend, {
-  screenOptions as screenOptionsRecommend,
-} from "../../screens/products/Recomend";
+import Product, { screenOptions as screenOptionsProduct } from "../../screens/products/Product";
+import Reviews, { screenOptions as screenOptionsReviews } from "../../screens/products/Reviews";
+import Recommend, { screenOptions as screenOptionsRecommend } from "../../screens/products/Recomend";
+
+import * as productActions from "../../store/actions/product";
 
 const CategoriesStackNavigator = createMaterialTopTabNavigator();
 
 const { width, height } = Dimensions.get("screen");
 
 export const ProductHeaderNavigator = (props) => {
-  const show_header_product = useSelector(
-    (state) => state.navigation.show_header_product
-  );
+  const show_header_product = useSelector((state) => state.navigation.show_header_product);
 
   return (
     <CategoriesStackNavigator.Navigator
@@ -85,6 +79,7 @@ export const ProductHeaderNavigator = (props) => {
 };
 
 export const screenOptions = (navData) => {
+  const dispatch = useDispatch();
   return {
     title: "",
     headerShown: true,
@@ -97,6 +92,8 @@ export const screenOptions = (navData) => {
           iconName={"chevron-back-outline"}
           buttonStyle={{ color: "black" }}
           onPress={() => {
+            let action = productActions.categorie_add(undefined);
+            dispatch(action);
             if (navData.navigation.canGoBack()) {
               navData.navigation.goBack();
             } else {

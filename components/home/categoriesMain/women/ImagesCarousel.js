@@ -98,7 +98,7 @@ const ImagesCarousel = (props) => {
       });
     } else
       navigation.navigate("ProductNavigator", {
-        productId: item.id,
+        productId: item.query,
       });
   };
 

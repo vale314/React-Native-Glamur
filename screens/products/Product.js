@@ -1,9 +1,6 @@
-import React, { useEffect, useState, useRef } from "react";
-import { View, Text, StyleSheet, Dimensions, ScrollView } from "react-native";
+import React, { useEffect, useState } from "react";
+import { View, StyleSheet, Dimensions } from "react-native";
 import { useDispatch } from "react-redux";
-
-import { HeaderButtons, Item } from "react-navigation-header-buttons";
-import HeaderButton from "../../components/UI/HeaderButton";
 
 import ImagesCarouselProducts from "../../components/products/ImagesCarousel";
 import Title from "../../components/products/Title";
@@ -23,133 +20,67 @@ import RecommendProductsProduct from "../../components/products/RecommendProduct
 import FloatButton from "../../components/products/FloatButton";
 
 import * as navigationAction from "../../store/actions/navigation";
+import { fetchJson } from "../../utils/fetchApi";
+import Loading from "../../components/utils/Loading";
+
+import * as productActions from "../../store/actions/product";
 
 const { width, height } = Dimensions.get("screen");
-
-const product = {
-  title: "Glammur self tie backless frill cami dress",
-  id: 1,
-  img: "https://i.imgur.com/Quzh9te.png",
-  price: 396.0,
-  currency: "$MXN",
-  sizes: ["XS", "S", "M", "L"],
-  tags: ["#rayon", "#regular fit", "#flouce"],
-  daysToDelivery: 5,
-  imgArray: [
-    "https://i.imgur.com/1h0zvIR.jpg",
-    "https://i.imgur.com/5y4ZTQo.jpg",
-    "https://i.imgur.com/mdISzri.jpg",
-    "https://i.imgur.com/xvMffB2.jpg",
-    "https://i.imgur.com/QmtoAWp.jpg",
-  ],
-  numStars: 5,
-  numComments: 728,
-  model: {
-    id: 1,
-    image: "https://i.imgur.com/hvPWzp4.jpg",
-    height: 170,
-    waist: 62,
-    bust: 81,
-    hips: 91,
-    size: "XS",
-  },
-  numReviews: 739,
-  // El banner se une en la consulta se trae uno al azar y del tamano horizontal
-  banner: {
-    srcImage: "https://i.imgur.com/8Ww2tGM.png",
-    codeBanner: "women22",
-  },
-  reviews: [
-    {
-      id: 0,
-      imgArray: [
-        "https://i.imgur.com/v8iOidg.jpg",
-        "https://i.imgur.com/v8iOidg.jpg",
-      ],
-      username: "Gise",
-      numStars: 5,
-      date: "24/02/2022",
-      color: "Azul",
-      size: "M",
-      review:
-        "Muy buena la prenda, me ha gustado bastante la verdad es que tiene mas caldiad de lo que yo me esperaba, la pedi en color azul y cabe señalar que fue lo maximo",
-      trueZise: true,
-      waist: 71,
-      bust: 28,
-      hips: 82,
-      weight: 59,
-      height: 171,
-      uofl: "cm",
-      uofm: "kg",
-      helpful: 504,
-    },
-    {
-      imgArray: [
-        "https://i.imgur.com/v8iOidg.jpg",
-        "https://i.imgur.com/v8iOidg.jpg",
-      ],
-      username: "Daniela",
-      numStars: 4,
-      date: "21/02/2022",
-      color: "Rojo",
-      size: "S",
-      review: "Muy buena la prenda, me ha gustado bastante la verdad",
-      trueZise: false,
-      waist: 21,
-      bust: 32,
-      hips: 82,
-      weight: 59,
-      height: 171,
-      uofl: "cm",
-      uofm: "kg",
-      helpful: 12,
-      id: 1,
-    },
-
-    {
-      imgArray: [
-        "https://i.imgur.com/v8iOidg.jpg",
-        "https://i.imgur.com/v8iOidg.jpg",
-      ],
-      username: "Corin",
-      numStars: 5,
-      date: "7/02/2022",
-      color: "Verde",
-      size: "M",
-      review:
-        "Muy buena la prenda, me ha gustado bastante la verdad, me quedo super bien",
-      trueZise: true,
-      waist: 80,
-      bust: 54,
-      hips: 82,
-      weight: 59,
-      height: 171,
-      uofl: "cm",
-      uofm: "kg",
-      helpful: 3,
-      id: 2,
-    },
-  ],
-};
 
 const HeaderComponent = (props) => {
   const { params } = props.route;
 
   const [currentSize, setCurrentSize] = useState("");
+  const [productId, setProductId] = useState(undefined);
+  const [product, setProduct] = useState({});
+  const [loading, setLoading] = useState(true);
 
   const onPressSizes = (size) => {
     setCurrentSize(size);
   };
 
-  useEffect(() => {
-    console.log("Producto: " + params.productId);
+  const dispatch = useDispatch();
 
+  const getData = () => {
+    fetchJson(`/api/product?ProductId=${productId}`, "GET")
+      .then((res) => {
+        const { result } = res;
+
+        if (result.length > 0) {
+          let action = productActions.categorie_add(result[0].fkCategorie);
+          dispatch(action);
+          setProduct(result[0]);
+        } else setProduct({});
+
+        setLoading(false);
+      })
+      .catch((e) => {
+        console.log(e);
+        setLoading(false);
+      });
+  };
+
+  useEffect(() => {
+    if (!productId) return;
+    getData();
+  }, [productId]);
+
+  useEffect(() => {
     //if params doest exist return 404
     if (params == undefined || !params.hasOwnProperty("productId")) {
       props.navigation.navigate("Product404Navigator");
       return null;
     }
+
+    setProductId(params.productId);
   }, []);
+
+  if (loading) return <Loading />;
+
+  if (Object.keys(product).length === 0 && product.constructor === Object && productId != undefined) {
+    props.navigation.navigate("Product404Navigator");
+    return null;
+  }
 
   return (
     <View style={{ flex: 1 }}>
@@ -164,13 +95,9 @@ const HeaderComponent = (props) => {
           numStars={product.numStars}
           numComments={product.numComments}
         />
-        <Size
-          onPressSizes={onPressSizes}
-          currentSize={currentSize}
-          sizes={product.sizes}
-        />
+        <Size onPressSizes={onPressSizes} currentSize={currentSize} sizes={product.sizes} />
       </View>
-      <FloatButton id={product.id} />
+      <FloatButton phone={product.phone} title={product.title} currentSize={currentSize} id={product.id} />
       <Dividers />
       <View style={styles.viewTitle}>
         <ShippingInfo daysToDelivery={product.daysToDelivery} />
@@ -208,14 +135,18 @@ const HeaderComponent = (props) => {
 
       <Dividers style={styles.subDividers1} />
       <View style={styles.viewTitle}>
-        <Reviews reviews={product.reviews} {...props} showMore={true} />
+        <Reviews
+          reviews={Array.isArray(product.reviews) ? product.reviews.slice(0, 3) : []}
+          {...props}
+          showMore={true}
+        />
       </View>
 
       <Dividers style={styles.subDividers2} />
       <View style={styles.viewTitle}>
         <Banner
-          srcImage={product.banner.srcImage}
-          codeBanner={product.banner.codeBanner}
+          srcImage={product.banner ? product.banner.srcImg : null}
+          codeBanner={product.banner ? product.banner.codeBanner : ""}
         />
       </View>
 
@@ -237,12 +168,7 @@ const Product = (props) => {
 
   return (
     <View style={styles.view}>
-      <RecommendProductsProduct
-        headerComponent={<HeaderComponent {...props} />}
-        {...props}
-        setScrollY={setScrollY}
-        tags={product.tags}
-      />
+      <RecommendProductsProduct headerComponent={<HeaderComponent {...props} />} {...props} setScrollY={setScrollY} />
     </View>
   );
 };

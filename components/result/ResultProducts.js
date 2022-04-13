@@ -65,15 +65,7 @@ const dataResultProducts = [
 const headerComponent = () => <Text style={styles.titleRecommend}></Text>;
 
 const ResultProducts = (props) => {
-  const {
-    data,
-    query,
-    store,
-    queryOrder,
-    queryStyle,
-    queryMaterial,
-    navigation,
-  } = props;
+  const { data, query, store, queryOrder, queryStyle, queryMaterial, navigation } = props;
   const [loading, setLoading] = useState(false);
   const [dataSource, setDataSource] = useState([]);
   const [offset, setOffset] = useState(1);
@@ -121,6 +113,7 @@ const ResultProducts = (props) => {
 
   const getData = () => {
     let fewData = false;
+
     if (data.length < 6) {
       fewData = true;
     }
@@ -140,9 +133,10 @@ const ResultProducts = (props) => {
             const { result } = res;
 
             if (result.length > 0) {
-              let updateArr = concatUrlAtrr(result, "nameFile", "img");
+              // let updateArr = concatUrlAtrr(result, "nameFile", "img");
 
-              setDataSource([...dataSource, ...updateArr]);
+              // setDataSource([...dataSource, ...updateArr]);
+              setDataSource([...dataSource, ...result]);
             }
           })
           .catch((e) => {

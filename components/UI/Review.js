@@ -1,13 +1,5 @@
 import React from "react";
-import {
-  Image,
-  View,
-  StyleSheet,
-  Text,
-  Dimensions,
-  TouchableHighlight,
-  FlatList,
-} from "react-native";
+import { Image, View, StyleSheet, Text, Dimensions, TouchableHighlight, FlatList } from "react-native";
 import BannerImgText from "./BannerImgText";
 
 import { Ionicons } from "@expo/vector-icons";
@@ -42,8 +34,7 @@ const Review = (props) => {
     <View style={styles.viewMain}>
       <View style={styles.viewSecond}>
         <Text style={styles.username}>
-          {username}{" "}
-          <ViewStars numStar={numStars} size={12} color={"#f1c232"} />
+          {username} <ViewStars numStar={numStars} size={12} color={"#f1c232"} />
         </Text>
         <Text style={styles.date}> {date}</Text>
       </View>
@@ -72,7 +63,9 @@ const Review = (props) => {
               width={width * 0.24}
               height={height * 0.12}
               resizeMode={"stretch"}
-              onPress={onPressImg}
+              onPress={(_) => {
+                onPressImg(_, id, index);
+              }}
               id={index}
               titleSubCategoria={{ display: "none" }}
             />
@@ -82,9 +75,7 @@ const Review = (props) => {
       <View style={styles.viewDescriptionTags}>
         <View style={styles.viewColumn}>
           <View style={styles.viewRow}>
-            <Text style={styles.textDescripction}>
-              Talla Pefecta: {trueZise ? "Si" : "No"}
-            </Text>
+            <Text style={styles.textDescripction}>Talla Pefecta: {trueZise ? "Si" : "No"}</Text>
             <Text style={styles.textDescripction}>
               Cintura: {waist} {uofl}
             </Text>
@@ -119,12 +110,7 @@ const Review = (props) => {
           underlayColor={"transparent"}
         >
           <View style={styles.viewInsideTocuh}>
-            <Ionicons
-              name={"thumbs-up-outline"}
-              size={14}
-              color={"black"}
-              style={styles.iconLike}
-            />
+            <Ionicons name={"thumbs-up-outline"} size={14} color={"black"} style={styles.iconLike} />
             <Text style={styles.textHelpFul}>Me Ayudo ({helpful})</Text>
           </View>
         </TouchableHighlight>

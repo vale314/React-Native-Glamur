@@ -4,15 +4,13 @@ import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import Reviews from "../../components/products/Reviews";
 import Dividers from "../../components/UI/Dividers";
 import HeaderButton from "../../components/UI/HeaderButton";
+import { fetchJson } from "../../utils/fetchApi";
 
 const { width, height } = Dimensions.get("screen");
 
 const reviews = [
   {
-    imgArray: [
-      "https://i.imgur.com/v8iOidg.jpg",
-      "https://i.imgur.com/v8iOidg.jpg",
-    ],
+    imgArray: ["https://i.imgur.com/v8iOidg.jpg", "https://i.imgur.com/v8iOidg.jpg"],
     username: "Gise",
     numStars: 5,
     date: "24/02/2022",
@@ -32,10 +30,7 @@ const reviews = [
     id: 0,
   },
   {
-    imgArray: [
-      "https://i.imgur.com/v8iOidg.jpg",
-      "https://i.imgur.com/v8iOidg.jpg",
-    ],
+    imgArray: ["https://i.imgur.com/v8iOidg.jpg", "https://i.imgur.com/v8iOidg.jpg"],
     username: "Daniela",
     numStars: 4,
     date: "21/02/2022",
@@ -55,17 +50,13 @@ const reviews = [
   },
 
   {
-    imgArray: [
-      "https://i.imgur.com/v8iOidg.jpg",
-      "https://i.imgur.com/v8iOidg.jpg",
-    ],
+    imgArray: ["https://i.imgur.com/v8iOidg.jpg", "https://i.imgur.com/v8iOidg.jpg"],
     username: "Corin",
     numStars: 5,
     date: "7/02/2022",
     color: "Verde",
     size: "M",
-    review:
-      "Muy buena la prenda, me ha gustado bastante la verdad, me quedo super bien",
+    review: "Muy buena la prenda, me ha gustado bastante la verdad, me quedo super bien",
     trueZise: true,
     waist: 80,
     bust: 54,
@@ -84,7 +75,8 @@ const ReviewsScreen = (props) => {
 
   const [loading, setLoading] = useState(false);
   const [dataSource, setDataSource] = useState([]);
-  const [offset, setOffset] = useState(1);
+  const [productId, setProductId] = useState(undefined);
+  const [offset, setOffset] = useState(0);
   const [isListEnd, setIsListEnd] = useState(false);
 
   useEffect(() => {
@@ -95,24 +87,36 @@ const ReviewsScreen = (props) => {
       props.navigation.navigate("Product404Navigator");
       return null;
     }
-
-    setDataSource(reviews);
+    setProductId(params.productId);
   }, []);
+
+  useEffect(() => {
+    if (!productId) return;
+
+    getData();
+  }, [productId]);
 
   const getData = () => {
     if (!loading && !isListEnd) {
-      // console.log('getData');
       setLoading(true);
-      // Service to get the data from the server to render https://aboutreact.com/infinite-list-view/
+      if (offset * 3 < 12) {
+        fetchJson(`/api/review?ProductId=${productId}&offset=${offset}`, "GET")
+          .then((res) => {
+            const { result } = res;
 
-      // console.log('https://aboutreact.herokuapp.com/getpost.php?offset='
-      // + offset);
+            if (result.length > 0) {
+              let auxArray = dataSource.concat(result);
 
-      if (offset * 3 < 9) {
-        setOffset(offset + 1);
+              setDataSource(auxArray);
+            }
 
-        setDataSource([...dataSource, ...reviews]);
-        setLoading(false);
+            setLoading(false);
+            setOffset(offset + 1);
+          })
+          .catch((e) => {
+            console.log(e);
+            setLoading(false);
+          });
       } else {
         setIsListEnd(true);
         setLoading(false);

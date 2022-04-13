@@ -1,14 +1,10 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
-import Product, {
-  screenOptions as screenOptionsProduct,
-} from "../../screens/products/Product";
+import Product, { screenOptions as screenOptionsProduct } from "../../screens/products/Product";
 import ProductImagesCarousel, {
   screenOptions as screenOptionsProductImagesCarousel,
 } from "../../screens/products/ProductImagesCarousel";
-import ProductHeaderNavigator, {
-  screenOptions as screenOptionsProductHeaderNavigator,
-} from "./ProductHeaderNavigator";
+import ProductHeaderNavigator, { screenOptions as screenOptionsProductHeaderNavigator } from "./ProductHeaderNavigator";
 
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import HeaderButton from "../../components/UI/HeaderButton";
@@ -17,9 +13,7 @@ const ProductStackNavigator = createNativeStackNavigator();
 
 const ProductNavigator = (props) => {
   return (
-    <ProductStackNavigator.Navigator
-      defaultScreenOptions={"ProductScreenNavigator"}
-    >
+    <ProductStackNavigator.Navigator defaultScreenOptions={"ProductScreenNavigator"}>
       <ProductStackNavigator.Screen
         name="ProductScreenNavigator"
         component={ProductHeaderNavigator}

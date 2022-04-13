@@ -1,11 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  View,
-  Text,
-  Dimensions,
-  StyleSheet,
-  TouchableHighlight,
-} from "react-native";
+import { View, Text, Dimensions, StyleSheet, TouchableHighlight } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
 
@@ -18,71 +12,7 @@ import ResultProducts from "../../components/result/ResultProducts";
 import usePrevious from "../../utils/functions";
 import Loading from "../../components/utils/Loading";
 import { fetchJson } from "../../utils/fetchApi";
-import { concatUrlAtrr } from "../../utils/concatUrl";
 import NotResult from "../../components/result/NotResult";
-
-const dataResultProductsStatic = [
-  {
-    id: 10,
-    img: "https://i.imgur.com/yAdsj5q.png",
-    price: "1,498.00",
-    idStore: 1,
-  },
-  {
-    id: 20,
-    img: "https://i.imgur.com/BiRttSD.png",
-    price: "165",
-    idStore: 2,
-  },
-  {
-    id: 30,
-    img: "https://i.imgur.com/sbSDXJP.png",
-    price: "390",
-    idStore: 3,
-  },
-  {
-    id: 40,
-    img: "https://i.imgur.com/oTKMLWO.png",
-    price: "390",
-    idStore: 4,
-  },
-  {
-    id: 50,
-    img: "https://i.imgur.com/TSur9xm.png",
-    price: "328",
-    idStore: 5,
-  },
-  {
-    id: 60,
-    img: "https://i.imgur.com/FCeIufY.png",
-    price: "454",
-    idStore: 6,
-  },
-  {
-    id: 70,
-    img: "https://i.imgur.com/i4ookYe.png",
-    price: "348",
-    idStore: 1,
-  },
-  {
-    id: 80,
-    img: "https://i.imgur.com/ZEthunu.png",
-    price: "404",
-    idStore: 1,
-  },
-  {
-    id: 90,
-    img: "https://i.imgur.com/OGTswXR.png",
-    price: "284",
-    idStore: 3,
-  },
-  {
-    id: 100,
-    img: "https://i.imgur.com/YoL2QCc.png",
-    price: "292",
-    idStore: 2,
-  },
-];
 
 const { width, height } = Dimensions.get("screen");
 
@@ -113,9 +43,7 @@ const Result = (props) => {
   useEffect(() => {
     if (
       prevOrder != undefined &&
-      (prevOrder != queryOrder ||
-        prevStyle != queryStyle ||
-        prevMaterial != queryMaterial)
+      (prevOrder != queryOrder || prevStyle != queryStyle || prevMaterial != queryMaterial)
     ) {
       setData([]);
       getData();
@@ -161,8 +89,9 @@ const Result = (props) => {
         const { result } = res;
 
         if (result.length > 0) {
-          let updateArr = concatUrlAtrr(result, "nameFile", "img");
-          setData(updateArr);
+          // let updateArr = concatUrlAtrr(result, "nameFile", "img");
+          // setData(updateArr);
+          setData(result);
         } else {
           setData([]);
         }
@@ -185,60 +114,28 @@ const Result = (props) => {
       <View style={styles.viewMain}>
         <View style={styles.viewRowFirst}>
           <View style={styles.viewRowOption}>
-            <TouchableHighlight
-              style={styles.touchableButton}
-              onPress={() => onPress(1)}
-              underlayColor="#fff"
-            >
+            <TouchableHighlight style={styles.touchableButton} onPress={() => onPress(1)} underlayColor="#fff">
               <Text style={styles.text}>
-                Ordenar{" "}
-                <Ionicons
-                  name={"chevron-down-outline"}
-                  size={12}
-                  color={"black"}
-                />
+                Ordenar <Ionicons name={"chevron-down-outline"} size={12} color={"black"} />
               </Text>
             </TouchableHighlight>
 
-            <TouchableHighlight
-              style={styles.touchableButton}
-              onPress={() => onPress(2)}
-              underlayColor="#fff"
-            >
+            <TouchableHighlight style={styles.touchableButton} onPress={() => onPress(2)} underlayColor="#fff">
               <Text style={styles.text}>
-                Estilo{" "}
-                <Ionicons
-                  name={"chevron-down-outline"}
-                  size={12}
-                  color={"black"}
-                />
+                Estilo <Ionicons name={"chevron-down-outline"} size={12} color={"black"} />
               </Text>
             </TouchableHighlight>
 
-            <TouchableHighlight
-              style={styles.touchableButton}
-              onPress={() => onPress(3)}
-              underlayColor="#fff"
-            >
+            <TouchableHighlight style={styles.touchableButton} onPress={() => onPress(3)} underlayColor="#fff">
               <Text style={styles.text}>
-                Material{" "}
-                <Ionicons
-                  name={"chevron-down-outline"}
-                  size={12}
-                  color={"black"}
-                />
+                Material <Ionicons name={"chevron-down-outline"} size={12} color={"black"} />
               </Text>
             </TouchableHighlight>
           </View>
           <View style={styles.viewRowFilters}>
-            <TouchableHighlight
-              style={styles.touchableButton}
-              onPress={() => onPress(4)}
-              underlayColor="#fff"
-            >
+            <TouchableHighlight style={styles.touchableButton} onPress={() => onPress(4)} underlayColor="#fff">
               <Text style={styles.text}>
-                Filtro{" "}
-                <Ionicons name={"funnel-outline"} size={12} color={"black"} />
+                Filtro <Ionicons name={"funnel-outline"} size={12} color={"black"} />
               </Text>
             </TouchableHighlight>
           </View>
@@ -247,26 +144,11 @@ const Result = (props) => {
 
       <Dividers style={styles.subDividers1} />
 
-      {optionOpen == 1 ? (
-        <Order queryOrder={queryOrder} setQueryOrder={setQueryOrder} />
-      ) : (
-        <View></View>
-      )}
+      {optionOpen == 1 ? <Order queryOrder={queryOrder} setQueryOrder={setQueryOrder} /> : <View></View>}
 
-      {optionOpen == 2 ? (
-        <Style queryStyle={queryStyle} setQueryStyle={setQueryStyle} />
-      ) : (
-        <View></View>
-      )}
+      {optionOpen == 2 ? <Style queryStyle={queryStyle} setQueryStyle={setQueryStyle} /> : <View></View>}
 
-      {optionOpen == 3 ? (
-        <Material
-          queryMaterial={queryMaterial}
-          setQueryMaterial={setQueryMaterial}
-        />
-      ) : (
-        <View></View>
-      )}
+      {optionOpen == 3 ? <Material queryMaterial={queryMaterial} setQueryMaterial={setQueryMaterial} /> : <View></View>}
 
       {data.length != 0 ? (
         <ResultProducts
