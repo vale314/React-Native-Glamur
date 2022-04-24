@@ -1,12 +1,5 @@
-import React, {useEffect, useState} from "react";
-import {
-  FlatList,
-  Dimensions,
-  View,
-  TouchableHighlight,
-  StyleSheet,
-  Text,
-} from "react-native";
+import React, { useEffect, useState } from "react";
+import { FlatList, Dimensions, View, TouchableHighlight, StyleSheet, Text } from "react-native";
 import concarUrl from "../../../../utils/concatUrl";
 import { fetchJson } from "../../../../utils/fetchApi";
 import FlatListBannersHorizontal from "../../../UI/FlatListBannersHorizontal";
@@ -55,9 +48,10 @@ const initialState2 = [
   },
 ];
 
-const GlamurCampaingsBanners = () => {
-  const [dataCampaingProducts, setdataCampaingProducts] = useState(initialState1);
-  const [dataCampaingProducts2, setdataCampaingProducts2] = useState(initialState2);
+const GlamurCampaingsBanners = (props) => {
+  const { navigation } = props;
+  const [dataCampaingProducts, setdataCampaingProducts] = useState([]);
+  const [dataCampaingProducts2, setdataCampaingProducts2] = useState([]);
 
   useEffect(() => {
     fetchJson("/api/banner?pageBanner=women&componentBanner=list-1", "GET")
@@ -88,20 +82,29 @@ const GlamurCampaingsBanners = () => {
   }, []);
 
   const onPress = (e, item) => {
-    console.log(item);
+    if (item.type == "list") {
+      navigation.navigate("ResultNavigator", {
+        title: item.title,
+        store: item.store,
+        query: `${item.query}`,
+      });
+    }
+    if (item.type == "product") {
+      navigation.navigate("ProductNavigator", {
+        productId: item.query,
+      });
+    }
   };
 
   const onPressBanners = () => {
-    console.log("Glamur")
-  }
+    console.log("Glamur");
+  };
+
+  if (dataCampaingProducts.length < 1) return <View></View>;
 
   return (
     <View>
-      <TouchableHighlight
-        style={styles.touchable}
-        onPress={(e) => onPressBanners(e)}
-        underlayColor="#fff"
-      >
+      <TouchableHighlight style={styles.touchable} onPress={(e) => onPressBanners(e)} underlayColor="#fff">
         <Text style={styles.titleCampaings}>#GlamurCampaings</Text>
       </TouchableHighlight>
 

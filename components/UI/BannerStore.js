@@ -1,11 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  View,
-  TouchableHighlight,
-  Text,
-  StyleSheet,
-  Dimensions,
-} from "react-native";
+import { View, TouchableHighlight, Text, StyleSheet, Dimensions } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 import Card from "./Card";
@@ -54,30 +48,20 @@ const BannerStore = (props) => {
         underlayColor={underlayColor ? underlayColor : "#fff"}
       >
         <Card>
-          <ImageBanner
-            srcImage={srcImage}
-            width={width}
-            height={height}
-            resizeMode={resizeMode}
-          />
+          <ImageBanner srcImage={srcImage} width={width} height={height} resizeMode={resizeMode} />
           <View style={styles.viewDesc}>
             <View style={styles.viewRowDeluxe}>
               {isDeluxe ? (
                 <View style={styles.viewDeluxe}>
                   <Text style={styles.textDeluxe}>
-                    <Ionicons name="star" size={sizeStar} color={colorStar} />{" "}
-                    {isDeluxe}
+                    <Ionicons name="star" size={sizeStar} color={colorStar} /> {"Premium"}
                   </Text>
                 </View>
               ) : (
                 <Text></Text>
               )}
 
-              <MiniStar
-                numberStar={numberStar}
-                sizeStar={sizeStar}
-                colorStar={colorStar}
-              />
+              <MiniStar numberStar={numberStar} sizeStar={sizeStar} colorStar={colorStar} />
             </View>
 
             <Text
@@ -91,11 +75,7 @@ const BannerStore = (props) => {
             </Text>
 
             <Text
-              style={[
-                styleTitlePrice,
-                styles.styleTitlePrice,
-                hiddenTitle ? { display: "none" } : { display: "flex" },
-              ]}
+              style={[styleTitlePrice, styles.styleTitlePrice, hiddenTitle ? { display: "none" } : { display: "flex" }]}
             >
               {currencySimbol}
               {lowPrice}

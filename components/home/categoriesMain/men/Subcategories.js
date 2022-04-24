@@ -26,7 +26,6 @@ const SubcategoriesHome = (props) => {
   }, []);
 
   const onPress = (e, item) => {
-    console.log(item);
     navigation.navigate("ResultNavigator", {
       title: item.categorie,
       store: 0,

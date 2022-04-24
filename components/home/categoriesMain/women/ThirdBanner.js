@@ -8,8 +8,8 @@ import BannerImgText from "../../../UI/BannerImgText";
 const { width } = Dimensions.get("screen");
 
 const initialState = {
-  srcImage: "https://i.imgur.com/gQSnsjS.png",
-  text: "#OTOÑO",
+  srcImage: "",
+  text: "",
 };
 
 const ThirdBanner = (props) => {

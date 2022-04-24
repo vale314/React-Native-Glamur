@@ -1,5 +1,6 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, Dimensions } from "react-native";
+import { fetchJson } from "../../../../utils/fetchApi";
 
 import FlashListProductsUi from "../../../UI/FlashListProducts";
 
@@ -18,51 +19,47 @@ const dataFlashProducts = [
     price: "230.08",
     priceOld: "290.00",
   },
-  {
-    id: 3,
-    img: "https://i.imgur.com/Vswe4c2.jpg",
-    price: "240.08",
-    priceOld: "370.00",
-  },
-  {
-    id: 4,
-    img: "https://i.imgur.com/eArIOli.jpg",
-    price: "390.08",
-    priceOld: "470.00",
-  },
-  {
-    id: 5,
-    img: "https://i.imgur.com/TLkDsXz.jpg",
-    price: "40.08",
-    priceOld: "70.00",
-  },
-  {
-    id: 6,
-    img: "https://i.imgur.com/0ElsAaE.jpg",
-    price: "223.08",
-    priceOld: "240.00",
-  },
-  {
-    id: 7,
-    img: "https://i.imgur.com/heiwNWd.jpg",
-    price: "530.08",
-    priceOld: "790.00",
-  },
-  {
-    id: 8,
-    img: "https://i.imgur.com/YHiScQZ.jpg",
-    price: "440.08",
-    priceOld: "970.00",
-  },
 ];
 
 const FlashListProducts = (props) => {
-  const onPress = (e, id) => {
-    console.log(id);
+  const { navigation } = props;
+  const [dataFlashProducts, setdataFlashProducts] = useState([]);
+
+  useEffect(() => {
+    fetchJson("/api/search?pageCategorie=curvy", "GET")
+      .then(async (res) => {
+        const { result } = res;
+        if (result.length > 0) {
+          let ansSearch = await Promise.all(
+            result.map((item) => {
+              const res = {
+                ...item,
+                priceOld: item.price + item.price * 0.2,
+              };
+
+              return res;
+            })
+          );
+          setdataFlashProducts(ansSearch);
+        }
+      })
+      .catch((e) => {
+        console.log(e);
+      });
+  }, []);
+
+  const onPressMore = (e) => {
+    navigation.navigate("ResultNavigator", {
+      title: "",
+      store: 0,
+      query: ``,
+    });
   };
 
-  const onPressMore = () => {
-    console.log("onPressMore");
+  const onPress = (e, item) => {
+    navigation.navigate("ProductNavigator", {
+      productId: item,
+    });
   };
 
   return (

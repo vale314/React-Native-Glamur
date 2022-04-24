@@ -1,12 +1,5 @@
 import React from "react";
-import {
-  View,
-  StyleSheet,
-  Text,
-  Dimensions,
-  TouchableHighlight,
-  Image,
-} from "react-native";
+import { View, StyleSheet, Text, Dimensions, TouchableHighlight, Image } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 const { width } = Dimensions.get("screen");
@@ -50,7 +43,7 @@ const ExampleModel = (props) => {
 
         <View style={styles.viewRow}>
           <Text style={styles.textDescripction}>Alto: {model.height} cm</Text>
-          <Text style={styles.textDescripction}>Busto {model.bust} cm</Text>
+          {model.bust == 0 ? <View></View> : <Text style={styles.textDescripction}>Busto {model.bust} cm</Text>}
         </View>
 
         <View style={styles.viewRow}>

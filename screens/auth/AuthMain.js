@@ -1,11 +1,5 @@
 import React from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  Dimensions,
-  TouchableHighlight,
-} from "react-native";
+import { View, Text, StyleSheet, Dimensions, TouchableHighlight } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Video } from "expo-av";
 
@@ -18,7 +12,7 @@ const AuthMain = ({ navigation }) => {
       <Video
         style={styles.backgroundVideo}
         source={{
-          uri: "https://valentinalejandror6.sg-host.com/video01.mp4",
+          uri: "http://valentinalejandror6.sg-host.com/video01.mp4",
         }}
         shouldPlay
         rate={1.0}
@@ -35,8 +29,7 @@ const AuthMain = ({ navigation }) => {
         <View style={styles.viewTextFooter}>
           <Text style={styles.textLoginFooter}>GLAMOUR</Text>
           <Text style={styles.textInfoFooter}>
-            Un mundo diferente de la moda, estas listo para ingresar a la
-            aplicación mas grande moda.
+            Un mundo diferente de la moda, estas listo para ingresar a la aplicación mas grande moda.
           </Text>
         </View>
 

@@ -1,208 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { View, Dimensions, Text, ScrollView, StyleSheet } from "react-native";
+import { fetchJson } from "../../../utils/fetchApi";
 import getUrl from "../../../utils/url";
 
 import CarouselHorizontalBannerStore from "../../UI/CarouselHorizontalBannerStore";
 
 const { width, height } = Dimensions.get("screen");
-
-const dataStatic = [
-  {
-    id: 1,
-    nameStore: "Glamur's store",
-    srcImage: "https://i.imgur.com/rCLewBg.jpg",
-    lowPrice: 30,
-    highPrice: 500,
-    currencySimbol: "$",
-    isDeluxe: "deluxe",
-    numberStar: "4.9",
-    type: "list",
-    store: 1,
-    query: "glamurstore",
-  },
-  {
-    srcImage: "https://i.imgur.com/rCLewBg.jpg",
-    nameStore: "Glamur's store",
-    lowPrice: 30,
-    highPrice: 500,
-    currencySimbol: "$",
-    isDeluxe: "deluxe",
-    numberStar: "4.9",
-    type: "list",
-    store: 1,
-    query: "glamurstore",
-    id: 2,
-  },
-  {
-    srcImage: "https://i.imgur.com/rCLewBg.jpg",
-    nameStore: "Glamur's store",
-    lowPrice: 30,
-    highPrice: 500,
-    currencySimbol: "$",
-    isDeluxe: "deluxe",
-    numberStar: "4.9",
-    type: "list",
-    store: 1,
-    query: "glamurstore",
-    id: 3,
-  },
-  {
-    srcImage: "https://i.imgur.com/rCLewBg.jpg",
-    nameStore: "Glamur's store",
-    lowPrice: 30,
-    highPrice: 500,
-    currencySimbol: "$",
-    isDeluxe: "deluxe",
-    numberStar: "4.9",
-    type: "list",
-    store: 1,
-    query: "glamurstore",
-    id: 4,
-  },
-  {
-    srcImage: "https://i.imgur.com/rCLewBg.jpg",
-    nameStore: "Glamur's store",
-    lowPrice: 30,
-    highPrice: 500,
-    currencySimbol: "$",
-    isDeluxe: "deluxe",
-    numberStar: "4.9",
-    type: "list",
-    store: 1,
-    query: "glamurstore",
-    id: 5,
-  },
-  {
-    srcImage: "https://i.imgur.com/rCLewBg.jpg",
-    nameStore: "Glamur's store",
-    lowPrice: 30,
-    highPrice: 500,
-    currencySimbol: "$",
-    isDeluxe: "deluxe",
-    numberStar: "4.9",
-    type: "list",
-    store: 1,
-    query: "glamurstore",
-    id: 6,
-  },
-  {
-    srcImage: "https://i.imgur.com/rCLewBg.jpg",
-    nameStore: "Glamur's store",
-    lowPrice: 30,
-    highPrice: 500,
-    currencySimbol: "$",
-    isDeluxe: "deluxe",
-    numberStar: "4.9",
-    type: "list",
-    store: 1,
-    query: "glamurstore",
-    id: 7,
-  },
-  {
-    srcImage: "https://i.imgur.com/rCLewBg.jpg",
-    nameStore: "Glamur's store",
-    lowPrice: 30,
-    highPrice: 500,
-    currencySimbol: "$",
-    isDeluxe: "deluxe",
-    numberStar: "4.9",
-    type: "list",
-    store: 1,
-    query: "glamurstore",
-    id: 8,
-  },
-  {
-    srcImage: "https://i.imgur.com/rCLewBg.jpg",
-    nameStore: "Glamur's store",
-    lowPrice: 30,
-    highPrice: 500,
-    currencySimbol: "$",
-    isDeluxe: "deluxe",
-    numberStar: "4.9",
-    type: "list",
-    store: 1,
-    query: "glamurstore",
-    id: 9,
-  },
-  {
-    srcImage: "https://i.imgur.com/rCLewBg.jpg",
-    nameStore: "Glamur's store",
-    lowPrice: 30,
-    highPrice: 500,
-    currencySimbol: "$",
-    isDeluxe: "deluxe",
-    numberStar: "4.9",
-    type: "list",
-    store: 1,
-    query: "glamurstore",
-    id: 10,
-  },
-  {
-    srcImage: "https://i.imgur.com/rCLewBg.jpg",
-    nameStore: "Glamur's store",
-    lowPrice: 30,
-    highPrice: 500,
-    currencySimbol: "$",
-    isDeluxe: "deluxe",
-    numberStar: "4.9",
-    type: "list",
-    store: 1,
-    query: "glamurstore",
-    id: 11,
-  },
-  {
-    srcImage: "https://i.imgur.com/rCLewBg.jpg",
-    nameStore: "Glamur's store",
-    lowPrice: 30,
-    highPrice: 500,
-    currencySimbol: "$",
-    isDeluxe: "deluxe",
-    numberStar: "4.9",
-    type: "list",
-    store: 1,
-    query: "glamurstore",
-    id: 12,
-  },
-  {
-    srcImage: "https://i.imgur.com/rCLewBg.jpg",
-    nameStore: "Glamur's store",
-    lowPrice: 30,
-    highPrice: 500,
-    currencySimbol: "$",
-    isDeluxe: "deluxe",
-    numberStar: "4.9",
-    type: "list",
-    store: 1,
-    query: "glamurstore",
-    id: 13,
-  },
-  {
-    srcImage: "https://i.imgur.com/rCLewBg.jpg",
-    nameStore: "Glamur's store",
-    lowPrice: 30,
-    highPrice: 500,
-    currencySimbol: "$",
-    isDeluxe: "deluxe",
-    numberStar: "4.9",
-    type: "list",
-    store: 1,
-    query: "glamurstore",
-    id: 14,
-  },
-  {
-    srcImage: "https://i.imgur.com/rCLewBg.jpg",
-    nameStore: "Glamur's store",
-    lowPrice: 30,
-    highPrice: 500,
-    currencySimbol: "$",
-    isDeluxe: "deluxe",
-    numberStar: "4.9",
-    type: "list",
-    store: 1,
-    query: "glamurstore",
-    id: 15,
-  },
-];
 
 const CarouselHorizontal = (props) => {
   const { styleViewCarousel, navigation } = props;
@@ -216,19 +19,14 @@ const CarouselHorizontal = (props) => {
     });
   };
 
-  const getUrlResult = () => {
-    let url = `${getUrl()}/api/stores?premium=true&nummax=10`;
-    return url;
-  };
-
   useEffect(() => {
-    getData();
+    fetchJson(`/api/store/all?offset=0&isDeluxe=1`, "GET").then((res) => {
+      const { result } = res;
+      if (result.length > 0) {
+        setData(result);
+      }
+    });
   }, []);
-
-  const getData = () => {
-    let url = getUrlResult();
-    setData(dataStatic);
-  };
 
   return (
     <View style={[styles.viewCarousel, styleViewCarousel]}>

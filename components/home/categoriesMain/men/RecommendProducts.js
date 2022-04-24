@@ -1,7 +1,7 @@
-import React, { useEffect } from "react";
-import { StyleSheet, Dimensions, View, Text, LogBox } from "react-native";
+import React, { useEffect, useState } from "react";
+import { StyleSheet, Dimensions, View, LogBox } from "react-native";
+import { fetchJson } from "../../../../utils/fetchApi";
 
-import { Ionicons } from "@expo/vector-icons";
 import FlatList2ColVertical from "../../../UI/FlatList2ColVertical";
 
 const { width, height } = Dimensions.get("screen");
@@ -62,15 +62,30 @@ const dataRecommendProducts = [
 const RecommendProducts = (props) => {
   const { HeaderComponent } = props;
 
+  const { navigation } = props;
+  const [dataRecommendProducts, setdataRecommendProducts] = useState([]);
+
   useEffect(() => {
-    LogBox.ignoreLogs([
-      "VirtualizedLists should never be nested",
-      "Encountered two children with the same key",
-    ]);
+    fetchJson("/api/search?pageCategorie=men", "GET")
+      .then((res) => {
+        const { result } = res;
+        if (result.length > 0) {
+          setdataRecommendProducts(result);
+        }
+      })
+      .catch((e) => {
+        console.log(e);
+      });
+  }, []);
+
+  useEffect(() => {
+    LogBox.ignoreLogs(["VirtualizedLists should never be nested", "Encountered two children with the same key"]);
   }, []);
 
   const onPress = (e, item) => {
-    console.log(item.id);
+    navigation.navigate("ProductNavigator", {
+      productId: item.id,
+    });
   };
 
   return (

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, Dimensions } from "react-native";
+import { StyleSheet, Dimensions, View } from "react-native";
 
 import BannerImgText from "../../../UI/BannerImgText";
 import { concatItemUrl } from "../../../../utils/concatUrl";
@@ -19,10 +19,12 @@ const FirstBanner = (props) => {
   useEffect(() => {
     fetchJson("/api/banner?pageBanner=women&componentBanner=banner-1", "GET")
       .then((res) => {
+        console.log(res);
         if (res.result.length > 0) {
           let updateArr = concatItemUrl(res.result[0]);
 
           setBanner(updateArr);
+          console.log(updateArr);
         }
       })
       .catch((e) => {
@@ -45,9 +47,9 @@ const FirstBanner = (props) => {
     }
   };
 
-  if (Object.keys(banner).length === 0) return <View></View>;
-
-  return (
+  return banner.srcImage == "" ? (
+    <View></View>
+  ) : (
     <BannerImgText
       srcImage={banner.srcImage}
       width={width * 1}

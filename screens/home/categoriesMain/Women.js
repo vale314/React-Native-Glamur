@@ -31,7 +31,7 @@ const HeaderComponent = (props) => {
     if (adProps.title != "") {
       setTimeout(() => {
         navigation.navigate("ResultNavigator", {
-          title: adProps.title,
+          title: adProps.query,
           store: adProps.store,
           query: adProps.query,
         });

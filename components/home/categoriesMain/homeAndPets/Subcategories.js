@@ -25,7 +25,7 @@ const SubcategoriesHome = (props) => {
   const [dataSubCategories, setdataSubCategories] = useState([]);
 
   useEffect(() => {
-    fetchJson("/api/categorie?pageCategorie=men", "GET")
+    fetchJson("/api/categorie?pageCategorie=home", "GET")
       .then((res) => {
         if (res.result.length > 0) {
           let updateArr = concatUrlAtrr(res.result, "nameFileIcon", "img");
