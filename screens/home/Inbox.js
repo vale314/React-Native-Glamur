@@ -1,15 +1,83 @@
-import React from "react";
-import { View, Text } from "react-native";
+import React, { useState, useEffect } from "react";
+import { Button, Image, View, Platform } from "react-native";
+import * as ImagePicker from "expo-image-picker";
+
 import { Ionicons } from "@expo/vector-icons";
 
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import HeaderButton from "../../components/UI/HeaderButton";
-import Colors from "../../constants/Colors";
+import { fetchJson, fetchJsonImgur, fetchJsonPy } from "../../utils/fetchApi";
 
 const Inbox = () => {
+  const [image, setImage] = useState(null);
+
+  const pickImage = async () => {
+    // No permissions request is necessary for launching the image library
+    let result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.All,
+      allowsEditing: true,
+      aspect: [2, 2],
+      quality: 1,
+    });
+
+    console.log(result);
+
+    if (!result.cancelled) {
+      setImage(result.uri);
+    }
+  };
+
+  useEffect(() => {
+    if (image == null || image == undefined) return;
+
+    var sendImg = new FormData();
+    sendImg.append("photo", {
+      uri: image,
+      name: "ia.jpg",
+      type: "image/jpeg",
+    });
+
+    fetchJson(`/api/ia`, "POST", sendImg)
+      .then((res) => {
+        console.log(res);
+      })
+      .catch((e) => {
+        console.log(e);
+      });
+
+    var sendImgImgur = new FormData();
+    sendImgImgur.append("image", {
+      uri: image,
+      name: "ia.jpg",
+      type: "image/jpg",
+    });
+
+    fetchJsonImgur(`https://api.imgur.com/3/image`, "POST", sendImgImgur)
+      .then((res) => {
+        fetchJsonPy(`http://137.184.150.122:9999/?url=https://i.imgur.com/ssRnOQZ.jpg`, "GET")
+          .then((res) => {
+            console.log(res);
+          })
+          .catch((e) => {
+            console.log(e);
+          });
+      })
+      .catch((e) => {
+        console.log(e);
+      });
+  }, [image]);
+
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-      <Text>Inbox Screen</Text>
+      {image ? (
+        <View>
+          <Image source={{ uri: image }} style={{ width: 200, height: 200 }} />
+
+          <Button title="Remover la imagen" style={{ marginTop: 10 }} onPress={() => setImage(null)} />
+        </View>
+      ) : (
+        <Button title="Seleciona una imagen" onPress={pickImage} />
+      )}
     </View>
   );
 };
@@ -18,8 +86,8 @@ export const screenOptions = (navData) => {
   return {
     // headerBackTitleVisible: false,
     // headerShown: false,
-    headerTitle: "Inbox",
-    title: "Inbox",
+    headerTitle: "Busqueda con imagen",
+    title: "Busqueda con i.a",
     headerTitleAlign: "center",
 
     tabBarIcon: () => {
@@ -28,13 +96,7 @@ export const screenOptions = (navData) => {
 
       actual = actual == "InboxOverview" ? true : false;
 
-      return (
-        <Ionicons
-          name={actual ? "file-tray" : "file-tray-outline"}
-          size={23}
-          color={"black"}
-        />
-      );
+      return <Ionicons name={actual ? "image" : "image-outline"} size={23} color={"black"} />;
     },
 
     headerLeft: () => (
