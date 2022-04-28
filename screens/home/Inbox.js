@@ -8,7 +8,9 @@ import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import HeaderButton from "../../components/UI/HeaderButton";
 import { fetchJson, fetchJsonImgur, fetchJsonPy } from "../../utils/fetchApi";
 
-const Inbox = () => {
+const Inbox = (props) => {
+  const { navigation } = props;
+
   const [image, setImage] = useState(null);
 
   const pickImage = async () => {
@@ -20,14 +22,12 @@ const Inbox = () => {
       quality: 1,
     });
 
-    console.log(result);
-
     if (!result.cancelled) {
       setImage(result.uri);
     }
   };
 
-  useEffect(() => {
+  useEffect(async () => {
     if (image == null || image == undefined) return;
 
     var sendImg = new FormData();
@@ -37,26 +37,43 @@ const Inbox = () => {
       type: "image/jpeg",
     });
 
-    fetchJson(`/api/ia`, "POST", sendImg)
-      .then((res) => {
-        console.log(res);
-      })
-      .catch((e) => {
-        console.log(e);
-      });
+    const resultImg = await fetchJson(`/api/ia`, "POST", sendImg);
+
+    if (resultImg.errors || resultImg.results < 2) return;
 
     var sendImgImgur = new FormData();
     sendImgImgur.append("image", {
-      uri: image,
+      uri: resultImg.results[1],
       name: "ia.jpg",
       type: "image/jpg",
     });
 
     fetchJsonImgur(`https://api.imgur.com/3/image`, "POST", sendImgImgur)
       .then((res) => {
-        fetchJsonPy(`http://137.184.150.122:9999/?url=https://i.imgur.com/ssRnOQZ.jpg`, "GET")
-          .then((res) => {
-            console.log(res);
+        fetchJsonPy(`http://137.184.150.122:9999/?url=${res.data.link}`, "GET")
+          .then((resPred) => {
+            setImage(null);
+            let clases = [
+              "playera",
+              "jean",
+              "sudadera",
+              "vestido",
+              "abrigo",
+              "calzado",
+              "playera",
+              "calzado",
+              "",
+              "calzado",
+            ];
+
+            console.log(resPred);
+            const title = resPred.prediction != 8 ? `${resPred.clase} / ${clases[resPred.prediction]}` : `Te todo`;
+
+            navigation.navigate("ResultNavigator", {
+              title: title,
+              store: 0,
+              query: clases[resPred.prediction],
+            });
           })
           .catch((e) => {
             console.log(e);
@@ -69,14 +86,11 @@ const Inbox = () => {
 
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-      {image ? (
-        <View>
-          <Image source={{ uri: image }} style={{ width: 200, height: 200 }} />
-
-          <Button title="Remover la imagen" style={{ marginTop: 10 }} onPress={() => setImage(null)} />
-        </View>
-      ) : (
+      <Image source={{ uri: image }} style={{ width: 200, height: 200 }} />
+      {!image ? (
         <Button title="Seleciona una imagen" onPress={pickImage} />
+      ) : (
+        <Button title="Remover la imagen" style={{ marginTop: 10 }} onPress={() => setImage(null)} />
       )}
     </View>
   );

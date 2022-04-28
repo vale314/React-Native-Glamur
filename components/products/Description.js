@@ -1,11 +1,5 @@
 import React from "react";
-import {
-  View,
-  StyleSheet,
-  Text,
-  Dimensions,
-  TouchableHighlight,
-} from "react-native";
+import { View, StyleSheet, Text, Dimensions, TouchableHighlight } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 const { width } = Dimensions.get("screen");
@@ -18,6 +12,8 @@ const Description = (props) => {
   };
 
   const returnTags = () => {
+    if (!Array.isArray(tags)) return;
+
     return tags.map((tag, i) => {
       return <Text style={styles.textTag}>{tag}</Text>;
     });
