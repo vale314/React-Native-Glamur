@@ -33,6 +33,8 @@ const ExampleModel = (props) => {
   //       </View>
   //     </View>
   //   </TouchableHighlight>
+  if (model == -1) <View></View>;
+
   return (
     <View style={styles.viewMain}>
       <View style={styles.viewColumnImage}>

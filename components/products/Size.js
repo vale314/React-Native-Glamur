@@ -1,11 +1,5 @@
-import React from "react";
-import {
-  View,
-  StyleSheet,
-  Text,
-  Dimensions,
-  TouchableHighlight,
-} from "react-native";
+import React, { useEffect } from "react";
+import { View, StyleSheet, Text, Dimensions, TouchableHighlight } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 const { width, height } = Dimensions.get("screen");
@@ -18,19 +12,12 @@ const Size = (props) => {
   };
 
   const returnSizes = () => {
+    if (sizes == undefined || sizes == null || sizes == -1) return <View></View>;
+
     return sizes.map((size, i) => {
       return (
-        <TouchableHighlight
-          underlayColor="#fff"
-          onPress={(e) => onPressSizes(size)}
-        >
-          <Text
-            style={[
-              styles.size,
-              size == currentSize ? styles.active : styles.empty,
-            ]}
-            key={i}
-          >
+        <TouchableHighlight underlayColor="#fff" onPress={(e) => onPressSizes(size)}>
+          <Text style={[styles.size, size == currentSize ? styles.active : styles.empty]} key={i}>
             {size}
           </Text>
         </TouchableHighlight>
@@ -39,21 +26,24 @@ const Size = (props) => {
   };
 
   return (
-    <View style={styles.viewMain}>
-      <View style={styles.viewRow}>
-        <Text style={styles.textSize}>Tallas</Text>
-        <TouchableHighlight
-          onPress={(e) => onPress(e)}
-          underlayColor="transparent"
-        >
-          <View style={styles.touchable}>
-            <Text style={styles.textCheckSize}>Checar mi talla</Text>
-            <Ionicons name="chevron-forward-outline" size={15} color="black" />
+    <View>
+      {sizes != -1 ? (
+        <View style={styles.viewMain}>
+          <View style={styles.viewRow}>
+            <Text style={styles.textSize}>Tallas</Text>
+            <TouchableHighlight onPress={(e) => onPress(e)} underlayColor="transparent">
+              <View style={styles.touchable}>
+                <Text style={styles.textCheckSize}>Checar mi talla</Text>
+                <Ionicons name="chevron-forward-outline" size={15} color="black" />
+              </View>
+            </TouchableHighlight>
           </View>
-        </TouchableHighlight>
-      </View>
 
-      <View style={styles.viewSizes}>{returnSizes()}</View>
+          <View style={styles.viewSizes}>{returnSizes()}</View>
+        </View>
+      ) : (
+        <View></View>
+      )}
     </View>
   );
 };

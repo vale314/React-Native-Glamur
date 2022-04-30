@@ -16,7 +16,7 @@ const RecommendProductsProduct = (props) => {
 
   const [loading, setLoading] = useState(false);
   const [dataSource, setDataSource] = useState([]);
-  const [offset, setOffset] = useState(1);
+  const [offset, setOffset] = useState(0);
   const [isListEnd, setIsListEnd] = useState(false);
   const [cat, setCat] = useState(undefined);
 
@@ -32,10 +32,10 @@ const RecommendProductsProduct = (props) => {
 
   useEffect(() => {
     if (!categorie) return;
-    if (cat != categorie) {
-      setCat(categorie);
-      getData();
-    }
+    // if (cat != categorie) {
+    setCat(categorie);
+    getData();
+    // }
   }, [categorie]);
 
   const getData = () => {

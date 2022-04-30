@@ -12,7 +12,7 @@ const FifthBanner = (props) => {
   const [banner, setBanner] = useState({});
 
   useEffect(() => {
-    fetchJson("/api/banner?pageBanner=home&componentBanner=banner-6", "GET")
+    fetchJson("/api/banner?pageBanner=home&componentBanner=banner-5", "GET")
       .then((res) => {
         if (res.result.length > 0) {
           let updateArr = concatItemUrl(res.result[0]);

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Button, Image, View, Platform } from "react-native";
+import { Button, Image, View, Dimensions } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 
 import { Ionicons } from "@expo/vector-icons";
@@ -7,6 +7,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { HeaderButtons, Item } from "react-navigation-header-buttons";
 import HeaderButton from "../../components/UI/HeaderButton";
 import { fetchJson, fetchJsonImgur, fetchJsonPy } from "../../utils/fetchApi";
+
+const { width, height } = Dimensions.get("screen");
 
 const Inbox = (props) => {
   const { navigation } = props;
@@ -67,7 +69,8 @@ const Inbox = (props) => {
             ];
 
             console.log(resPred);
-            const title = resPred.prediction != 8 ? `${resPred.clase} / ${clases[resPred.prediction]}` : `Te todo`;
+            // const title = resPred.prediction != 8 ? `${resPred.clase} / ${clases[resPred.prediction]}` : `Te todo`;
+            const title = resPred.prediction != 8 ? `${clases[resPred.prediction]}` : `Te todo`;
 
             navigation.navigate("ResultNavigator", {
               title: title,
@@ -86,7 +89,7 @@ const Inbox = (props) => {
 
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-      <Image source={{ uri: image }} style={{ width: 200, height: 200 }} />
+      <Image source={{ uri: image }} style={{ width: 300, height: 300 }} />
       {!image ? (
         <Button title="Seleciona una imagen" onPress={pickImage} />
       ) : (
